@@ -13,11 +13,16 @@ Para compilar los distintos proyectos que componen a DSpace, es necesario dispon
 
 Luego, se usan estos paquetes creados por maven para efectuar los procedimientos sobre la instalación final usando [Apache Ant](https://en.wikipedia.org/wiki/Apache_Ant). Ant se ocupa de tareas como migración de base de datos, test, instalación, actualización, entre otras tareas.
 
+### Tecnologías utilizadas en CIC-Digital
+
+En CIC-Digital se decidió utilizar la siguiente combinación de tecnologías para trabajar con DSpace:
+* **XMLUI** para la interfaz gráfica.
+* **PostgreSQL** como DBMS.
+* **Apache Solr** como motor de indexación.
+
 ***
 
-Para saber más acerca de las distintos componentes en DSpace leer el capítulo [Architechture](https://wiki.duraspace.org/display/DSDOC5x/Architecture) en la wiki de DSpace. 
-
-
+Para saber más acerca de las distintos componentes en DSpace leer el capítulo [Architechture](https://wiki.duraspace.org/display/DSDOC5x/Architecture) en la wiki de DSpace.
 
 
 
