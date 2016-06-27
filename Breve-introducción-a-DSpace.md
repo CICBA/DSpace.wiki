@@ -3,8 +3,6 @@
 * distribuir los activos digitales de una organización sobre la web a través de un sistema de búqueda y obtención
 * preservar los activos digitales a largo plazo.
 
-DSpace presenta varias capas, dónde se alojan distintas aplicaciones que implementan sus funcionalidades. La *capa de Aplicación* incluye todas las herramientas que permiten al exterior (usuarios u otros sistemas) hacer uso del repositorio; por ejemplo XMLUI, JSPUI, módulo OAI, SWORD Server, entre otros. La *capa intermedia* mantiene la lógica transversal a todas las aplicaciones y que rige el funcionamiento interno del repositorio. Finalmente la *capa de almacenamiento* se encarga de todas las tareas específicas de guardado y recuperación desde almacenamiento secundario, es decir, bases de datos y sistema de archivos.
-
 Entre sus funcionalidades y características básicas se encuentran:
 * Estructuración de contenidos en comunidades y colecciones.
 * Búsqueda a texto completo.
