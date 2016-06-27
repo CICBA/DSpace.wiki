@@ -2,12 +2,15 @@
 
 *¡Bienvenidos a CIC-Digital!*
 
-Este es el repositorio institucional de código abierto de la Comisión de Investigaciones Científicas de la provincia de Buenos Aires. Está basado en el software de repositorios más utilizado en el mundo: "DSpace":http://dspace.org/. 
+CIC-Digital es el repositorio institucional de código abierto de la Comisión de Investigaciones Científicas de la provincia de Buenos Aires. Está basado en el software de repositorios más utilizado en el mundo: "DSpace":http://dspace.org/. 
 
 
 *Índice*
-
 * *Introducción*
 ** "¿Qué es CIC-Digital?":https://github.com/CICBA/DSpace/wiki/¿Qué-es-CIC-Digital%3F
 ** "¿Qué es un repositorio institucional?":https://github.com/CICBA/DSpace/wiki/¿Qué-es-un-repositorio-institucional%3F
 ** "Breve introducción a DSpace":https://github.com/CICBA/DSpace/wiki/Breve-introducción-a-DSpace
+** "Tecnologías vinculadas a DSpace":https://github.com/CICBA/DSpace/wiki/Tecnologías-vinculadas-a-DSpace
+* *Producción*
+** Instalación del
+* *Desarrollo*
