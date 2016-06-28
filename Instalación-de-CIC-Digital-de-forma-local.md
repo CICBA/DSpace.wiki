@@ -109,7 +109,7 @@ Ahora se procede a instalar CICBA-DSpace a partir del instalador, que se encuent
 ```
 En éste paso se ejecuta la orden <code>ant fresh_install</code> definida en el archivo **build.xml** en _[dspace-source]/dspace/target/dspace-installer_.
 
-##### (10) Configurar Tomcat
+##### (9) Configurar Tomcat
 
 Al instalar DSpace, hay que configurar Tomcat para que levante las aplicaciones (DSpace, xoai, Solr, sword, lni, etc). Añadir dichas configuraciones en _[tomcat]/conf/Catalina/localhost_; cada configuración debe ser un archivo XML independiente. Leer la [documentación relacionada](https://tomcat.apache.org/tomcat-8.0-doc/config/context.html#Defining_a_context) en Apache Tomcat para mas información.
 
@@ -129,7 +129,7 @@ P.e: para levantar SOLR
 
 El **_context_name_** corresponde a la ruta luego de la dirección del servidor. P.e. si el nombre de contexto es _xmlui_cic_, entonces la ruta completa a la aplicación XMLUI sería _http://localhost:8080/xmlui_cic_.
 
-##### (8) Crear una cuenta de administrador DSpace inicial
+##### (10) Crear una cuenta de administrador DSpace inicial
 ```bash
 ~$ [dspace]/bin/dspace create-administrator
 ```
