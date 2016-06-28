@@ -1,6 +1,9 @@
 En ésta pagina se describe como instalar CICBA-DSpace v5.5.0 en un entorno de desarrollo. 
 
-### Requisitos de software
+### Requisitos del software
+
+Los siguientes son los [requisitos](https://wiki.duraspace.org/display/DSDOC5x/Installing+DSpace#InstallingDSpace-PrerequisiteSoftware) de DSpace en su v5.5. Antes de instalar CICBA-DSpace, verificar cuál es la última sincronización con DSpace/DSpace para instalar las dependencias correctas, p.e. el release [CICBA-DSpace v5.5.0](https://github.com/CICBA/DSpace/releases/tag/dspace-cic-5.5.0) está basado en DSpace v5.5. 
+
 * Sistema Operativo Unix-like
 * Oracle Java JDK 8 (ó OpenJDK 8)
   * Configurarlo desde Eclipse.
@@ -10,6 +13,7 @@ En ésta pagina se describe como instalar CICBA-DSpace v5.5.0 en un entorno de d
   * Internet Connection
 * Apache Ant 1.8
 * PostgreSQL 9.4 o superior
+  * A partir de DSpace 6.x se necesita esta versión con [pgcrypto](https://www.postgresql.org/docs/9.4/static/pgcrypto.html) instalado.
 * Tomcat 8.x
 
 ### Instalación de CICBA-DSpace
@@ -20,11 +24,14 @@ En ésta pagina se describe como instalar CICBA-DSpace v5.5.0 en un entorno de d
 * _[tomcat]_ → Directorio de instalación de Tomcat 8.
 
 
-##### (1) **Instalación de dependencias**
+##### (1) Instalación de dependencias
 ```bash
 sudo apt-get update; apt-get install maven ant openjdk-8-jdk git postgresql-9.4 eclipse tomcat8
 ```
-##### (2) **Instalar el repositorio git en nuestra máquina**
+
+Tener en cuenta que el nombre de algunos paquetes puede variar en distintas distribuciones Linux, además de que pueden cambiar las versiones explícitas en el nombre del paquete.
+
+##### (2) Instalar el repositorio git en nuestra máquina
 
 Para poder obtener el código fuente hay 2 alternativas.
 
@@ -42,7 +49,7 @@ b) Crear el directorio [dspace-source] y hacer un clone del repositorio CICBA/DS
 ~$ git clone https://github.com/CICBA/DSpace.git
 ```
 
-##### (3) **Preparación de la BBDD**
+##### (3) Preparación de la BBDD
 
 Se crea un usuario en Postgre que accederá a la base de datos de DSpace. En este caso de ejemplo, el usuario se llama _"dspace_user"_
 ```bash
@@ -51,7 +58,7 @@ Se crea un usuario en Postgre que accederá a la base de datos de DSpace. En est
 #Enter it again:
 ```
 
-##### (4) **Crear la BBDD**
+##### (4) Crear la BBDD
 
 Se crea la base de datos en Postgre que usará DSpace. El dueño de la misma es _"dspace_user"_.
 ```bash
@@ -61,26 +68,26 @@ Se crea la base de datos en Postgre que usará DSpace. El dueño de la misma es 
 
 *NOTA*: notar que las relaciones/tablas en la BBDD se crean (automáticamente) cuando se inicia por primera vez la aplicación de DSpace.
 
-##### (5) **Crear el directorio de instalación de Dspace**
+##### (5) Crear el directorio de instalación de Dspace
 
 El directorio de instalación de DSpace contendrá todo el código de DSpace ya montado, con las dependencias resueltas y configurado, luego de ejecutar maven.
 ```bash
 ~$ cd [dspace-source]
-~$ mkdir install</code></pre>
+~$ mkdir install
 ```
 
-##### (6) **Configurar el archivo build.properties**
+##### (6) Configurar el archivo build.properties
 
 Configurar todas las variables de éste archivo, que se encuentra en _[dspace-source]/build.properties_.
 Para una mejor referencia ir a la [Wiki de DSpace](https://wiki.duraspace.org/display/DSDOC5x/Configuration+Reference#ConfigurationReference-Thebuild.propertiesConfigurationPropertiesFile).
 
-##### (7) **Construir el paquete de instalación**
+##### (7) Construir el paquete de instalación
 
 Ahora se prosigue construir el instalador de DSpace. Simplemente se ejecutan los siguientes parámetros.
 
 ```bash
 ~$ cd [dspace-source]
-~$ mvn package</code></pre>
+~$ mvn package
 ```
 
 > Si hay problemas en ésta etapa (puede ser que salte [esta excepción maven](https://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException)), puede llegar a ser que maven NO está usando la JDK correcta (aunque cuando se ejecute <code>java -version</code> si se indique la versión correcta). En Dspace 5 se necesita instalar la *Java JDK 7* cómo requerimiento mínimo.
@@ -93,7 +100,7 @@ Si se tiene un problema similar al de éste [enlace](http://stackoverflow.com/qu
 
 **NOTA**: el directorio al que apunta *JAVA_HOME* debe ser el del entorno del desarrollo de java (es decir, debe contener todas las herramientas disponibles en JRE, como _tools.jar_).
 
-##### (8) **Instalar el fuente de CICBA-DSpace**
+##### (8) Instalar el fuente de CICBA-DSpace
 
 Ahora se procede a instalar CICBA-DSpace a partir del instalador, que se encuentra en el directorio _[dspace-source]/dspace/target/dspace-installer_. 
 ```bash
@@ -102,7 +109,7 @@ Ahora se procede a instalar CICBA-DSpace a partir del instalador, que se encuent
 ```
 En éste paso se ejecuta la orden <code>ant fresh_install</code> definida en el archivo *build.xml* en _[dspace-source]/dspace/target/dspace-installer_.
 
-##### (10) **Configurar Tomcat**
+##### (10) Configurar Tomcat
 
 Al instalar DSpace, hay que configurar Tomcat para que levante las aplicaciones (DSpace, xoai, Solr, sword, lni, etc). Añadir dichas configuraciones en _[tomcat]/conf/Catalina/localhost_; cada configuración debe ser un archivo XML independiente. Leer la [documentación relacionada](https://tomcat.apache.org/tomcat-8.0-doc/config/context.html#Defining_a_context) en Apache Tomcat para mas información.
 
@@ -111,3 +118,38 @@ P.e.: para levantar DSpace crear el siguente XML (llamado p.e. _dspace.xml_):
     <?xml version='1.0'?>
     <Context path="/${context_name}" docBase="[dspace]/webapps/xmlui"/>
 ```
+
+P.e: para levantar SOLR
+```xml
+<?xml version='1.0'?>
+<Context
+    path="/${context_name}" /* Cualquiera que querramos para acceder a SOLR*/
+    docBase="[dspace]/webapps/solr"/>
+```
+
+El **_context_name_** corresponde a la ruta luego de la dirección del servidor. P.e. si el nombre de contexto es _xmlui_cic_, entonces la ruta completa a la aplicación XMLUI sería _http://localhost:8080/xmlui_cic_.
+
+##### (8) Crear una cuenta de administrador DSpace inicial
+```bash
+~$ [dspace]/bin/dspace create-administrator
+```
+
+### Algunas Configuración GIT
+Las siguientes son algunas configuraciones de nuestro repositorio git que pueden servirnos para tener un mejor esquema de trabajo.
+
+##### core.editor
+Con esta configuración podremos decirle a git que cada vez que vaya a escribir el mensaje de un <code>git commit</code>, nos habra un editor de consola de nuestra preferencia. Por defecto usa _vi_. Si queremos cambiar el editor a _nano_, ejecutamos lo siguiente:
+```bash
+~$ cd [dspace-source]
+~$ git config --local core.editor nano
+``` 
+##### branch.master.rebase
+Para favorecer un ambiente de trabajo ordenado, vamos a configurar nuestro repositorio local para que siempre que hagamos un <code>git pull</code> se realice un <code>git rebase</code> automáticamente. De esta manera, git tratará de hacer un _rebase_ de nuestros commits locales sobre los commits recientemente traídos por el _pull_. ([Fuente](http://viget.com/extend/only-you-can-prevent-git-merge-commits)).
+
+```bash
+~$ cd [dspace-source]
+~$ git config --local branch.master.rebase true
+```
+Ejecutando este comando git modificamos la configuración local en [dspace-source]/git/config.
+
+
