@@ -107,7 +107,7 @@ Ahora se procede a instalar CICBA-DSpace a partir del instalador, que se encuent
 ~$ cd [dspace-source]/dspace/target/dspace-installer
 ~$ ant fresh_install
 ```
-En éste paso se ejecuta la orden <code>ant fresh_install</code> definida en el archivo *build.xml* en _[dspace-source]/dspace/target/dspace-installer_.
+En éste paso se ejecuta la orden <code>ant fresh_install</code> definida en el archivo **build.xml** en _[dspace-source]/dspace/target/dspace-installer_.
 
 ##### (10) Configurar Tomcat
 
@@ -137,6 +137,21 @@ El **_context_name_** corresponde a la ruta luego de la dirección del servidor.
 ### Algunas Configuración GIT
 Las siguientes son algunas configuraciones de nuestro repositorio git que pueden servirnos para tener un mejor esquema de trabajo.
 
+#### user.name y user.email
+Configura el nombre de usuario y tu email para que git asocie automáticamente los commits realizados con el  usuario configurado.
+```bash
+~$ cd [dspace-source]
+~$ git config --local user.name <your_name>
+~$ git config --local user.email <your_email>
+```
+
+##### push.default
+Configurar git para asegurarnos que cada vez que se realice un <code>git push</code> se envíen los cambios relativos a la rama actual, y no a todas las ramas del repositorio (comportamiento implícito en las primeras versiones de git).
+```bash
+~$ cd [dspace-source]
+~$ git config --local push.default simple
+```
+
 ##### core.editor
 Con esta configuración podremos decirle a git que cada vez que vaya a escribir el mensaje de un <code>git commit</code>, nos habra un editor de consola de nuestra preferencia. Por defecto usa _vi_. Si queremos cambiar el editor a _nano_, ejecutamos lo siguiente:
 ```bash
@@ -151,5 +166,4 @@ Para favorecer un ambiente de trabajo ordenado, vamos a configurar nuestro repos
 ~$ git config --local branch.master.rebase true
 ```
 Ejecutando este comando git modificamos la configuración local en [dspace-source]/git/config.
-
 
