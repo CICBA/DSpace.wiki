@@ -137,7 +137,7 @@ El **_context_name_** corresponde a la ruta luego de la dirección del servidor.
 ### Algunas Configuración GIT
 Las siguientes son algunas configuraciones de nuestro repositorio git que pueden servirnos para tener un mejor esquema de trabajo.
 
-#### user.name y user.email
+##### user.name y user.email
 Configura el nombre de usuario y tu email para que git asocie automáticamente los commits realizados con el  usuario configurado.
 ```bash
 ~$ cd [dspace-source]
