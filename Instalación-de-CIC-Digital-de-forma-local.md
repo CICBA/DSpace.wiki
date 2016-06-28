@@ -1,4 +1,4 @@
-En ésta pagina se describe como instalar CICBA-DSpace v5.5.0 en un entorno de desarrollo. 
+En ésta pagina se describe como instalar CICBA-DSpace en su entorno de desarrollo local.
 
 ### Requisitos del software
 
