@@ -1,0 +1,113 @@
+En ésta pagina se describe como instalar CICBA-DSpace v5.5.0 en un entorno de desarrollo. 
+
+### Requisitos de software
+* Sistema Operativo Unix-like
+* Oracle Java JDK 8 (ó OpenJDK 8)
+  * Configurarlo desde Eclipse.
+  * IMPORTANTE: si se instala la _OpenJDK_, instalar el paquete openjdk-8-jdk (_no_ instalar openjdk-8-jre, ya que necesitamos el paquete para desarrollo).
+* Apache Maven 3.x
+  * JDK 1.6 o superior
+  * Internet Connection
+* Apache Ant 1.8
+* PostgreSQL 9.4 o superior
+* Tomcat 8.x
+
+### Instalación de CICBA-DSpace
+
+> Constantes:
+* _[dspace-source]_ → Directorio donde se descomprimió/clonó el código fuente de Dspace; por ej: /home/user/dspace/cicba_DSpace_master
+* _[dspace]_ → Directorio donde se intalará la versión de desarrollo de CICBA-Dspace a partir del paquete de instalación creado (paso 5).
+* _[tomcat]_ → Directorio de instalación de Tomcat 8.
+
+
+##### (1) **Instalación de dependencias**
+```bash
+sudo apt-get update; apt-get install maven ant openjdk-8-jdk git postgresql-9.4 eclipse tomcat8
+```
+##### (2) **Instalar el repositorio git en nuestra máquina**
+
+Para poder obtener el código fuente hay 2 alternativas.
+
+a) Descargar y descomprimir el .zip con los archivos del repositorio de CICBA en Github, en el directorio [dspace-source]. Luego utilizar git para crear un repositorio local y configurar a CICBA/DSpace como repositorio remoto.
+```bash
+~$ cd [dspace-source]
+~$ git init
+~$ git remote origin https://github.com/CICBA/DSpace.git
+```    
+
+b) Crear el directorio [dspace-source] y hacer un clone del repositorio CICBA/DSpace en Github
+```bash
+~$ mkdir [dspace-source]
+~$ cd [dspace-source]
+~$ git clone https://github.com/CICBA/DSpace.git
+```
+
+##### (3) **Preparación de la BBDD**
+
+Se crea un usuario en Postgre que accederá a la base de datos de DSpace. En este caso de ejemplo, el usuario se llama _"dspace_user"_
+```bash
+~$ sudo su -c "createuser -d -P -R -S dspace_user" postgres
+#Enter password for new role:
+#Enter it again:
+```
+
+##### (4) **Crear la BBDD**
+
+Se crea la base de datos en Postgre que usará DSpace. El dueño de la misma es _"dspace_user"_.
+```bash
+~$ sudo su -c "createdb -U dspace_user -O dspace_user -E UNICODE dspace_cic -h localhost" postgres
+#password (de dspace_user)
+```
+
+*NOTA*: notar que las relaciones/tablas en la BBDD se crean (automáticamente) cuando se inicia por primera vez la aplicación de DSpace.
+
+##### (5) **Crear el directorio de instalación de Dspace**
+
+El directorio de instalación de DSpace contendrá todo el código de DSpace ya montado, con las dependencias resueltas y configurado, luego de ejecutar maven.
+```bash
+~$ cd [dspace-source]
+~$ mkdir install</code></pre>
+```
+
+##### (6) **Configurar el archivo build.properties**
+
+Configurar todas las variables de éste archivo, que se encuentra en _[dspace-source]/build.properties_.
+Para una mejor referencia ir a la [Wiki de DSpace](https://wiki.duraspace.org/display/DSDOC5x/Configuration+Reference#ConfigurationReference-Thebuild.propertiesConfigurationPropertiesFile).
+
+##### (7) **Construir el paquete de instalación**
+
+Ahora se prosigue construir el instalador de DSpace. Simplemente se ejecutan los siguientes parámetros.
+
+```bash
+~$ cd [dspace-source]
+~$ mvn package</code></pre>
+```
+
+> Si hay problemas en ésta etapa (puede ser que salte [esta excepción maven](https://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException)), puede llegar a ser que maven NO está usando la JDK correcta (aunque cuando se ejecute <code>java -version</code> si se indique la versión correcta). En Dspace 5 se necesita instalar la *Java JDK 7* cómo requerimiento mínimo.
+Si se tiene un problema similar al de éste [enlace](http://stackoverflow.com/questions/13752519/how-to-change-maven-java-home), ejecutar la siguiente linea:
+```bash
+~$ JAVA_HOME=path_to_jdk_8 mvn package
+```
+
+Ésto permitirá que durante el tiempo de ejecución de <code>mvn</code> se utilice la JDK indicada en la variable de entorno *JAVA_HOME* (p.e. _/usr/lib/jvm/java-1.8.0-openjdk-i386/_).
+
+**NOTA**: el directorio al que apunta *JAVA_HOME* debe ser el del entorno del desarrollo de java (es decir, debe contener todas las herramientas disponibles en JRE, como _tools.jar_).
+
+##### (8) **Instalar el fuente de CICBA-DSpace**
+
+Ahora se procede a instalar CICBA-DSpace a partir del instalador, que se encuentra en el directorio _[dspace-source]/dspace/target/dspace-installer_. 
+```bash
+~$ cd [dspace-source]/dspace/target/dspace-installer
+~$ ant fresh_install
+```
+En éste paso se ejecuta la orden <code>ant fresh_install</code> definida en el archivo *build.xml* en _[dspace-source]/dspace/target/dspace-installer_.
+
+##### (10) **Configurar Tomcat**
+
+Al instalar DSpace, hay que configurar Tomcat para que levante las aplicaciones (DSpace, xoai, Solr, sword, lni, etc). Añadir dichas configuraciones en _[tomcat]/conf/Catalina/localhost_; cada configuración debe ser un archivo XML independiente. Leer la [documentación relacionada](https://tomcat.apache.org/tomcat-8.0-doc/config/context.html#Defining_a_context) en Apache Tomcat para mas información.
+
+P.e.: para levantar DSpace crear el siguente XML (llamado p.e. _dspace.xml_):
+```xml
+    <?xml version='1.0'?>
+    <Context path="/${context_name}" docBase="[dspace]/webapps/xmlui"/>
+```
