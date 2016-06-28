@@ -20,7 +20,7 @@ Los siguientes son los [requisitos](https://wiki.duraspace.org/display/DSDOC5x/I
 
 > Constantes:
 * _[dspace-source]_ → Directorio donde se descomprimió/clonó el código fuente de Dspace; por ej: /home/user/dspace/cicba_DSpace_master
-* _[dspace]_ → Directorio donde se intalará la versión de desarrollo de CICBA-Dspace a partir del paquete de instalación creado (paso 5).
+* _[dspace]_ → Directorio donde se intalará la versión de desarrollo de CICBA-Dspace a partir del paquete de instalación creado.
 * _[tomcat]_ → Directorio de instalación de Tomcat 8.
 
 
