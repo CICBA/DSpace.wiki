@@ -1,0 +1,1 @@
+DSpace es una plataforma escrita en JAVA y dividido en una jerarquía de proyectos Maven.
