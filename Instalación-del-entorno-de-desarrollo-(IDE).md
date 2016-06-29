@@ -41,7 +41,7 @@ Una vez instalado, es necesario referenciar la instancia dónde tenemos instalad
 
 ![tomcat_plugin_panel](http://i570.photobucket.com/albums/ss142/adornofacundo/tomcat_plugin_zpsykqnf3lt.png)
 
-##### Configuración básica
+##### Configurando Eclipse
 
 Al iniciar por primera vez eclipse, se nos preguntará dónde queremos crear nuestro workspace. En éste se guardarán información relativa a eclipse, como configuraciones y demás. No es necesario que sea el directorio donde se encuentra el repositorio git de CICBA-DSpace, sino que puede ser cualquier directorio en nuestro filesystem.
 
