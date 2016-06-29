@@ -22,7 +22,7 @@ CIC-Digital es el repositorio institucional de código abierto de la Comisión d
 ** Instalación del entorno de desarrollo
 ** Prácticas y formas de trabajo
 ** Módulos principales
-*** XMLUI
+*** XMLUI:https://github.com/CICBA/DSpace/wiki/XMLUI
 *** Submission y Workflow
 **** Workflow en CIC-Digital
 *** OAI 2.1
