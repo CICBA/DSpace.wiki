@@ -20,6 +20,7 @@ CIC-Digital es el repositorio institucional de código abierto de la Comisión d
 * *Desarrollo*
 ** "Instalación de CIC-Digital de forma local":https://github.com/CICBA/DSpace/wiki/Instalación-de-CIC-Digital-de-forma-local
 ** Instalación del entorno de desarrollo
+** "Estructura de Proyecto DSpace":https://github.com/CICBA/DSpace/wiki/Estructura-de-Proyecto-DSpace
 ** Prácticas y formas de trabajo
 ** Módulos principales
 *** "XMLUI":https://github.com/CICBA/DSpace/wiki/XMLUI
