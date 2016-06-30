@@ -13,3 +13,55 @@ El módulo de Submission persiste datos en la base de datos cada vez que un env�
   * A su vez, se guarda en el sistema los bitstreams (archivos) que el usuario quiere depositar.
 
 ![workspaceitem_simple_model](http://i570.photobucket.com/albums/ss142/adornofacundo/submission_classes_2_zps49normra.png)
+
+#### Archivos de Configuración
+
+Este módulo se configura principalmente a través de 2 archivos.
+
+##### item-submission.xml
+
+El archivo [item-submission.xml](https://github.com/CICBA/DSpace/blob/master/dspace/config/item-submission.xml) es el principal archivo de configuración, ya que en él se definen el flujo de pasos a ejecutar para terminar el proceso de Submission. Éste se caracteriza por ser lineal, a diferencia del Workflow que tiene un flujo condicional.
+
+Este archivo XML consta de la siguiente estructura:
+
+```xml
+<item-submission>
+    <!-- Where submission processes are mapped to specific Collections -->
+    <submission-map>
+        <name-map collection-handle="default" submission-name="traditional" /> ...
+    </submission-map>
+    <!-- Where "steps" which are used across many submission processes can be defined in a
+       single place. They can then be referred to by ID later. -->
+    <step-definitions>
+        <step id="collection">
+            <processing-class>org.dspace.submit.step.SelectCollectionStep</process;/processing-class>
+            <workflow-editable>false</workflow-editable>
+        </step>
+        ...
+    </step-definitions>
+    <!-- Where actual submission processes are defined and given names. Each <submission-process> has
+       many <step> nodes which are in the order that the steps should be in.-->
+    <submission-definitions> 
+        <submission-process name="traditional">
+            <!-- Step definitions appear here! -->
+            <!-- step A -->
+            <!-- step B -->
+            ...
+        </submission-process>
+        ...
+    </submission-definitions>
+</item-submission>
+```
+###### submission-process
+Podemos definir varios &lt;submission-process&gt; y mapearlos con las colecciones que querramos en la sección &lt;submission-map&gt; (como por ejemplo un submission para una [colección de autoarchivo](https://github.com/CICBA/DSpace/blob/b16ffe7af50de7a8d50e9f2226ef2b661666bbef/dspace/config/item-submission.xml#L21)). Existe un mapeo por defecto llamado *traditional*, el cual fue diseñado para mapear con cualquier colección que no tenga definido un &lt;name-map&gt; específico.
+
+###### step
+Los &lt;steps&gt; pueden definirse tanto en la sección de &lt;step-definitions&gt; como dentro de cada &lt;submission-process&gt;. El orden en el que éstos aparecen en el &lt;submission-process&gt; definen el orden de ejecución que tendrán.
+
+Su estructura consta de los siguientes elementos:
+* **&lt;heading&gt;**: aquí se coloca una [clave i18n](https://github.com/CICBA/DSpace/wiki/Internacionalizaci%C3%B3n-(i18n)) y el texto relacionado a esta clave será utilizado para describir el nombre del paso en el trail que se visualiza durante el submission.
+* **&lt;xmlui-binding&gt;**: la ruta entera Java (paquete y clase) a la clase que define la *vista* de este &lt;step&gt; en XMLUI. Si no se define esta clase, el paso se considera como automático.
+* **&lt;jspui-binding&gt;**: ídem a &lt;xmlui-binding&gt; pero en JSPUI.
+* **&lt;processing-class&gt;**: la ruta entera Java (paquete y clase) a la clase que procesa la información contenida en el formulario enviado por el usuario cuando termina de ejecutar este paso. Este elemento es **obligatorio**.
+* **&lt;workflow-editable&gt;**: Si está en <code>true</code>, indica que los revisores pueden editar la información recolectada en éste paso durante el proceso de Workflow. Por defecto, siempre es <code>true</code>.
+ 
