@@ -19,7 +19,7 @@ CIC-Digital es el repositorio institucional de código abierto de la Comisión d
 ** Cronjobs
 * *Desarrollo*
 ** "Instalación de CIC-Digital de forma local":https://github.com/CICBA/DSpace/wiki/Instalación-de-CIC-Digital-de-forma-local
-** Instalación del entorno de desarrollo
+** "Instalación del entorno de desarrollo (IDE)":https://github.com/CICBA/DSpace/wiki/Instalación-del-entorno-de-desarrollo-(IDE)
 ** "Estructura de Proyecto DSpace":https://github.com/CICBA/DSpace/wiki/Estructura-de-Proyecto-DSpace
 ** Prácticas y formas de trabajo
 ** Módulos principales
