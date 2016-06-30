@@ -21,9 +21,9 @@ Para instalar Eclipse disponemos de distintas opciones, entre ellas:
 ```
 * **Instalar descargando el paquete**: también se puede descargar o el instalador o el paquete completo de la última versión de eclipse en su [página de descargas](https://www.eclipse.org/downloads/eclipse-packages/). Si obtenemos el paquete completo, tendremos que descomprimir el archivo descargado y ya estaría listo para usarse. Con esta opcion localizamos todo el código en el directorio de nuestra preferencia.
 ```bash
-wget <url_to_eclipse_package>
-tar -xvf <eclipse_package>
-./eclipse/eclipse
+~$ wget <url_to_eclipse_package>
+~$ tar -xvf <eclipse_package>
+~$ ./eclipse/eclipse
 ```
 
 ##### Plugin de Tomcat
@@ -32,7 +32,11 @@ Eclipse puede integrarse con un servidor web local, de tal forma de levantar apl
 
 Para levantar Tomcat desde Eclipse, existen 2 maneras: la primera es [configurar un server runtime para Tomcat](http://help.eclipse.org/kepler/index.jsp?topic=%2Forg.eclipse.jst.server.ui.doc.user%2Ftopics%2Ftwtomprf.html), y la segunda aún mas simple es instalar el _Eclipse Tomcat Plugin_.
 
-El **Eclipse Tomcat Plugin** es un controlador simple que permite iniciar, reiniciar y parar una instancia de Tomcat. Para poder instalarlo, agregarlo como un nuevo respositorio en la sección de _Help->Install New Software_ en Eclipse. Para agregar un nuevo "Software Site" en eclipse, leer ésta [guía]( http://help.eclipse.org/mars/index.jsp?topic=%2Forg.eclipse.platform.doc.user%2Ftasks%2Ftasks-128.htm.).
+El **Eclipse Tomcat Plugin** es un controlador simple que permite iniciar, reiniciar y parar una instancia de Tomcat. Para poder instalarlo, habría que:
+
+1. Agregar el repositorio <code>http://tomcatplugin.sf.net/update</code> como un nuevo respositorio en la sección de _Help->Install New Software_ en Eclipse (Para agregar un nuevo "Software Site" en eclipse, leer ésta [guía]( http://help.eclipse.org/mars/index.jsp?topic=%2Forg.eclipse.platform.doc.user%2Ftasks%2Ftasks-128.htm.))
+2. Luego, en el input de búsqueda, escribir _Eclipse Tomcat Plugin_.
+3. Seleccionar el resultado de la búsqueda, y seguir los pasos de instalación.
 
 Una vez instalado, es necesario referenciar la instancia dónde tenemos instalados Tomcat. Para realizar ésto, ir al menu _Window > Preferences_, ir al panel _Tomcat_. En este panel configurar lo siguiente:
 * Seleccionar la versión de Tomcat que estamos utilizando (p.e. _Version 8.x_).
@@ -49,7 +53,23 @@ Al iniciar por primera vez eclipse, se nos preguntará dónde queremos crear nue
 
 Luego, tendremos que importar los [proyectos de DSpace](https://github.com/CICBA/DSpace/wiki/Estructura-de-Proyecto-DSpace) sobre los que nos interese trabajar. Para esto usamos la opción *Import* en el tab de _Package Explorer_. Seleccionamos sólo aquellos proyectos sobre los que queremos desarrollar, por ejemplo: dspace-xmlui, dspace-api, etc.
 
+1. Sobre el panel _Package Explorer_, abrir el menú contextual y seleccionar **Import**.
+2. Seleccionar _Maven > Existing Maven Projects_.
+3. En el input _Root Directory_ localizar el directorio base sobre el que se encuentra el fuente de DSpace. Luego dejar seleccionado todos los proyectos reconocidos, o importar sólo aquellos sobre los que vamos a desarrollar.
+4. El siguiente paso es esperar a que Eclipse termine de configurar los proyectos y baje cualquier dependencia restante.
+
+
 ![Import_Menu_eclipse](http://i570.photobucket.com/albums/ss142/adornofacundo/Import_menu_eclipse_zpsj2oq5sj9.png)
 
+Luego, podremos visualizar en nuestro _Package Explorer_ todos los proyectos Maven importados.
+
+##### Atajos Eclipse
+
+Eclipse cuenta con varias combinaciones de teclas que permiten un desarrollo más rápido. Para ver una lista completa de todos los atajos, ver esta página en [eclipse shortcuts](https://www.shortcutworld.com/shortcuts.php?l=en&p=win&application=Eclipse). 
 
 ### Otras opciones de IDEs
+
+Una amplia [lista de IDEs](https://en.wikibooks.org/wiki/Java_Programming/Java_IDEs) pueden elegirse a la hora de desarrollar en JAVA, entre ellas:
+* [NetBeans](https://netbeans.org/)
+* [IntelliJ IDEA](https://www.jetbrains.com/idea/)
+* [BlueJ](http://www.bluej.org/about.html)
