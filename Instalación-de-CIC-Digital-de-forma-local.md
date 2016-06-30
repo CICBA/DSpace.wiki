@@ -134,7 +134,7 @@ El **_context_name_** corresponde a la ruta luego de la dirección del servidor.
 ~$ [dspace]/bin/dspace create-administrator
 ```
 
-### Algunas Configuración GIT
+### Algunas Configuraciones GIT
 Las siguientes son algunas configuraciones de nuestro repositorio git que pueden servirnos para tener un mejor esquema de trabajo.
 
 ##### user.name y user.email
