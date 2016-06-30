@@ -52,16 +52,26 @@ Este archivo XML consta de la siguiente estructura:
     </submission-definitions>
 </item-submission>
 ```
-###### submission-process
+###### submission-map
 Podemos definir varios &lt;submission-process&gt; y mapearlos con las colecciones que querramos en la sección &lt;submission-map&gt; (como por ejemplo un submission para una [colección de autoarchivo](https://github.com/CICBA/DSpace/blob/b16ffe7af50de7a8d50e9f2226ef2b661666bbef/dspace/config/item-submission.xml#L21)). Existe un mapeo por defecto llamado *traditional*, el cual fue diseñado para mapear con cualquier colección que no tenga definido un &lt;name-map&gt; específico.
 
 ###### step
 Los &lt;steps&gt; pueden definirse tanto en la sección de &lt;step-definitions&gt; como dentro de cada &lt;submission-process&gt;. El orden en el que éstos aparecen en el &lt;submission-process&gt; definen el orden de ejecución que tendrán.
 
 Su estructura consta de los siguientes elementos:
-* **&lt;heading&gt;**: aquí se coloca una [clave i18n](https://github.com/CICBA/DSpace/wiki/Internacionalizaci%C3%B3n-(i18n)) y el texto relacionado a esta clave será utilizado para describir el nombre del paso en el trail que se visualiza durante el submission.
+* **&lt;heading&gt;**: aquí se coloca una [clave i18n](https://github.com/CICBA/DSpace/wiki/Internacionalizaci%C3%B3n-(i18n)), y el texto relacionado a esta clave será utilizado para describir el nombre del paso en el trail que se visualiza durante el submission.
 * **&lt;xmlui-binding&gt;**: la ruta entera Java (paquete y clase) a la clase que define la *vista* de este &lt;step&gt; en XMLUI. Si no se define esta clase, el paso se considera como automático.
 * **&lt;jspui-binding&gt;**: ídem a &lt;xmlui-binding&gt; pero en JSPUI.
 * **&lt;processing-class&gt;**: la ruta entera Java (paquete y clase) a la clase que procesa la información contenida en el formulario enviado por el usuario cuando termina de ejecutar este paso. Este elemento es **obligatorio**.
 * **&lt;workflow-editable&gt;**: Si está en <code>true</code>, indica que los revisores pueden editar la información recolectada en éste paso durante el proceso de Workflow. Por defecto, siempre es <code>true</code>.
  
+DSpace ya ofrece una serie de _pasos por defecto_: SelectCollectionStep, DescribeStep, UploadStep, LicenseStep, etc. P.e. el *DescribeStep* es el encargado de recolectar los metadatos relativos a la publicación que el usuario quiere depositar en el repositorio.
+
+##### input-forms.xml
+
+En el archivo [input-forms.xml](https://github.com/CICBA/DSpace/blob/master/dspace/config/input-forms.xml) se definen los formularios utilizados por el DescribeStep. Se pueden definir una cantidad arbitraria de formularios, los cuales mapean con una colección particular. Al igual que en el item-submission.xml, existe un formulario por defecto llamado *traditional* que aplica para cualquier colección que no tenga definido un formulario.
+
+
+
+
+Para más información, ir a la página de [Submission User Interface](https://wiki.duraspace.org/display/DSDOC5x/Submission+User+Interface) en el wiki de DSpace.
