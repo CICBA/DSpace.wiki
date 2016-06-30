@@ -30,6 +30,7 @@ CIC-Digital es el repositorio institucional de código abierto de la Comisión d
 *** Estadísticas
 *** Discovery
 *** Embargo
+*** Authority Management
 ** Operaciones comunes
 *** Alta, baja y modificación de un metadato
 *** Modificación de la vista en XMLUI
