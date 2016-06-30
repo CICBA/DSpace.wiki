@@ -26,7 +26,7 @@ Los siguientes son los [requisitos](https://wiki.duraspace.org/display/DSDOC5x/I
 
 ##### (1) Instalación de dependencias
 ```bash
-sudo apt-get update; apt-get install maven ant openjdk-8-jdk git postgresql-9.4 tomcat8
+sudo apt-get update; sudo apt-get install maven ant openjdk-8-jdk git postgresql-9.4 tomcat8
 ```
 
 Tener en cuenta que el nombre de algunos paquetes puede variar en distintas distribuciones Linux, además de que pueden cambiar las versiones explícitas en el nombre del paquete.
