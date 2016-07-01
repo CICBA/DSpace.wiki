@@ -1,5 +1,7 @@
 El _Submission_ y el _Workflow_ son los mecanismos más importantes que provee para permitir el ingreso de bitstreams al repositorio de parte de los usuarios (E-Pêrson) vinculados al repositorio, a través de una interfaz web, amigable y guiada.
 
+======
+
 ### Submission
 
 El proceso de Submission en DSpace es un conjunto de pasos o _steps_, donde cada step se corresponde con una o más páginas de interfaz. Estos pasos permiten la interacción entre los usuarios y la aplicación a través del envio de formularios de datos. Tambien existen pasos automáticos que no requieren de una vista para ejecutarse, y por lo general, estos son ejecutados automáticamente por DSpace (p.e. un paso para agregar un determinado metadato dinámico). El proceso termina una vez todos los pasos fueron ejecutados, y tras su finalización, el item enviado por el usuario pasa al proceso de _Workflow_ para una revisión por parte de los administradores correspondientes.
@@ -20,7 +22,7 @@ Este módulo se configura principalmente a través de 2 archivos.
 
 ##### item-submission.xml
 
-El archivo [item-submission.xml](https://github.com/CICBA/DSpace/blob/master/dspace/config/item-submission.xml) es el principal archivo de configuración, ya que en él se definen el flujo de pasos a ejecutar para terminar el proceso de Submission. Éste se caracteriza por ser lineal, a diferencia del Workflow que tiene un flujo condicional.
+El archivo [item-submission.xml](https://github.com/CICBA/DSpace/blob/master/dspace/config/item-submission.xml) es el principal archivo de configuración, ya que en él se define el flujo de pasos a ejecutar para completar el proceso de Submission. Éste se caracteriza por ser lineal, a diferencia del Workflow que tiene un flujo con múltiples caminos de ejecución.
 
 Este archivo XML consta de la siguiente estructura:
 
@@ -52,10 +54,10 @@ Este archivo XML consta de la siguiente estructura:
     </submission-definitions>
 </item-submission>
 ```
-###### submission-map
+###### &lt;submission-map&gt;
 Podemos definir varios &lt;submission-process&gt; y mapearlos con las colecciones que querramos en la sección &lt;submission-map&gt; (como por ejemplo un submission para una [colección de autoarchivo](https://github.com/CICBA/DSpace/blob/b16ffe7af50de7a8d50e9f2226ef2b661666bbef/dspace/config/item-submission.xml#L21)). Existe un mapeo por defecto llamado *traditional*, el cual fue diseñado para mapear con cualquier colección que no tenga definido un &lt;name-map&gt; específico.
 
-###### step
+###### &lt;step&gt;
 Los &lt;steps&gt; pueden definirse tanto en la sección de &lt;step-definitions&gt; como dentro de cada &lt;submission-process&gt;. El orden en el que éstos aparecen en el &lt;submission-process&gt; definen el orden de ejecución que tendrán.
 
 Su estructura consta de los siguientes elementos:
@@ -69,9 +71,55 @@ DSpace ya ofrece una serie de _pasos por defecto_: SelectCollectionStep, Describ
 
 ##### input-forms.xml
 
-En el archivo [input-forms.xml](https://github.com/CICBA/DSpace/blob/master/dspace/config/input-forms.xml) se definen los formularios utilizados por el DescribeStep. Se pueden definir una cantidad arbitraria de formularios, los cuales mapean con una colección particular. Al igual que en el item-submission.xml, existe un formulario por defecto llamado *traditional* que aplica para cualquier colección que no tenga definido un formulario.
+En el archivo [input-forms.xml](https://github.com/CICBA/DSpace/blob/master/dspace/config/input-forms.xml) se definen los formularios utilizados por el DescribeStep.
 
+```xml
+<!-- Aquí se definen los mapeos entre formularios y colecciones. -->
+<form-map>
+   <name-map collection-handle="default" form-name="traditional" />
+   ... ... ...
+ </form-map>
+ 
+ <!-- Aquí se definen la estructura que tendrá cada formulario -->
+ <form-definitions>
+    <form name="traditional">
+        <!-- Un formulario puede dividirse en una cantidad ilimitada de páginas,
+             cada una con su definición propia de campos -->
+        <page number="1">
+           <field>  <!-- Primer campo -->
+           </field>
+           
+           <field>  <!-- Segundo campo -->
+           </field>
+           ... ... ...
+        </page>
+        <page number="2">
+           ...
+        </page>
+        ... ... ...
+        <page number="N">
+           ...
+        </page>
+    </form>
+ </form-definitions>
+ 
+ <!-- Aquí se definen los conjuntos de valores que se utilizan en los campos cuyo tipo "select" en los formularios -->
+ <form-value-pairs>
+   <value-pairs value-pairs-name="boolean_values" dc-term="">
+	   	   <pair>
+	         <displayed-value>YES</displayed-value>
+	         <stored-value>true</stored-value>
+	      </pair>
+	      <pair>
+			         <displayed-value>NO</displayed-value>
+			         <stored-value>false</stored-value>
+		      </pair>
+   </value-pairs>
+   ... ... ...
 
+ </form-value-pairs>
+```
 
+Se pueden definir una cantidad arbitraria de formularios, y cada uno mapea con una colección particular. Al igual que en el item-submission.xml, existe un formulario por defecto llamado *traditional* que aplica para cualquier colección que NO tenga definido un formulario.
 
 Para más información, ir a la página de [Submission User Interface](https://wiki.duraspace.org/display/DSDOC5x/Submission+User+Interface) en el wiki de DSpace.
