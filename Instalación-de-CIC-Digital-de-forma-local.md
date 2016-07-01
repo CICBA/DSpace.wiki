@@ -39,7 +39,7 @@ a) Descargar y descomprimir el .zip con los archivos del repositorio de CICBA en
 ```bash
 ~$ cd [dspace-source]
 ~$ git init
-~$ git remote origin https://github.com/CICBA/DSpace.git
+~$ git remote add origin https://github.com/CICBA/DSpace.git
 ```    
 
 b) Crear el directorio [dspace-source] y hacer un clone del repositorio CICBA/DSpace en Github
