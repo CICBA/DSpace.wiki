@@ -1,6 +1,6 @@
 El _Submission_ y el _Workflow_ son los mecanismos más importantes que provee para permitir el ingreso de bitstreams al repositorio de parte de los usuarios (E-Pêrson) vinculados al repositorio, a través de una interfaz web, amigable y guiada.
 
-======
+------
 
 ### Submission
 
@@ -74,8 +74,8 @@ DSpace ya ofrece una serie de _pasos por defecto_: SelectCollectionStep, Describ
 En el archivo [input-forms.xml](https://github.com/CICBA/DSpace/blob/master/dspace/config/input-forms.xml) se definen los formularios utilizados por el DescribeStep.
 
 ```xml
-<!-- Aquí se definen los mapeos entre formularios y colecciones. -->
-<form-map>
+ <!-- Aquí se definen los mapeos entre formularios y colecciones. -->
+ <form-map>
    <name-map collection-handle="default" form-name="traditional" />
    ... ... ...
  </form-map>
@@ -103,23 +103,47 @@ En el archivo [input-forms.xml](https://github.com/CICBA/DSpace/blob/master/dspa
     </form>
  </form-definitions>
  
- <!-- Aquí se definen los conjuntos de valores que se utilizan en los campos cuyo tipo "select" en los formularios -->
+ <!-- Aquí se definen los conjuntos de valores que se utilizan en los campos cuyo tipo "qualdrop_value" en los formularios -->
  <form-value-pairs>
-   <value-pairs value-pairs-name="boolean_values" dc-term="">
+   <value-pairs value-pairs-name="document_types" dc-term="">
 	   	   <pair>
-	         <displayed-value>YES</displayed-value>
-	         <stored-value>true</stored-value>
+	         <displayed-value>Scientific Article</displayed-value>
+	         <stored-value>article</stored-value>
 	      </pair>
-	      <pair>
-			         <displayed-value>NO</displayed-value>
-			         <stored-value>false</stored-value>
+	      <pair>  
+			         <displayed-value>Artistic Article</displayed-value>
+			         <stored-value>article</stored-value>
 		      </pair>
+      <pair>
+			         <displayed-value>Book</displayed-value>
+			         <stored-value>book</stored-value>         
+      </pair>
+      ... ...
    </value-pairs>
    ... ... ...
 
  </form-value-pairs>
 ```
-
+###### &lt;form-map&gt;
 Se pueden definir una cantidad arbitraria de formularios, y cada uno mapea con una colección particular. Al igual que en el item-submission.xml, existe un formulario por defecto llamado *traditional* que aplica para cualquier colección que NO tenga definido un formulario.
 
+
+###### &lt;field&gt;
+Los [&lt;field&gt;](https://wiki.duraspace.org/display/DSDOC5x/Submission+User+Interface#SubmissionUserInterface-CompositionofaField) son los elementos que permiten la interacción entre el usuario y DSpace. Definen la correspondencia entre un campo del formulario y un metadato del sistema, además de otras restricciones sobre el campo. Los elementos que componen un campo son:
+* **&lt;dc-schema&gt;, &lt;dc-element&gt;, &lt;dc-qualifier&gt;**: Definen el esquema, elemento y calificador de un metadato. P.e.: _dc.date.issued_. El único elemento opcional de estos es el &lt;dc-qualifier&gt;.
+* **&lt;repeteable&gt;**: indica si el campo admite múltiples instancias o no.
+* **&lt;label&gt;**: indica el texto con el que se visualizará el nombre del campo en el formulario. P.e. para el campo dc.date.issued el label correspondiente podría ser "Fecha de Publicación".
+* **&lt;input-type&gt;**: indica el tipo de campo (onebox, twobox, textarea, name, date, series dropdown, qualdrop_value, list). Si el campo es el _qualdrop_value_ (sería un &lt;select&gt; en HTML) hay que especificar el atributo "value_pairs_name" que hace referencia a un elemento &lt;value-pair&gt; específico.
+* **&lt;hint&gt;**: indica el mensaje de ayuda que se mostrará al usuario cuando complete el campo.
+* **&lt;required&gt;**: si este elemento está presente, indica que el campo en cuestión es obligatorio. Su contenido es un mensaje que se mostrará al usuario si es que no completa este campo obligatorio.
+* **&lt;type-bind&gt;**: indica una restricción a nivel de tipología documental (dc.type). Existen 2 tipos de patrones a incluir aquí:
+  * _Patrón positivo_: Si el tipo de documento seleccionado por el usuario coincide con el patrón incluido aquí adentro, entonces el campo es mostrado. P.e. si el patrón es ```<type-bind>Artículo,Objeto de conferencia</type-bind>``` entonces el campo se mostrará sólo para las tipologías *Artículo* y *Objeto de conferencia*.
+  * _Patrón negativo_: El patrón comienza con un "!". Si el tipo de documento seleccionado por el usuario coincide con el patrón incluido aquí adentro, entonces el campo NO es mostrado. P.e. si el patrón es ```<type-bind>!Artículo,Objeto de conferencia</type-bind>``` entonces el campo se mostrará para cualquier tipología que NO sea *Artículo* y *Objeto de conferencia*.
+* **&lt;i18n&gt;**: si está en ```true```, entonces despliega al lado del campo un selector de idioma, de tal forma que el campo pueda aceptar varias instancias del mismo campo en diferentes idiomas. Los idiomas a mostrar son tomados de la propiedad [webui.supported.locales](https://github.com/CICBA/DSpace/blob/master/dspace/config/dspace.cfg#L1414).
+
 Para más información, ir a la página de [Submission User Interface](https://wiki.duraspace.org/display/DSDOC5x/Submission+User+Interface) en el wiki de DSpace.
+
+------
+
+### Workflow
+
