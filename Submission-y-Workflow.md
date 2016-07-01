@@ -1,4 +1,4 @@
-El _Submission_ y el _Workflow_ son los mecanismos más importantes que provee para permitir el ingreso de bitstreams al repositorio de parte de los usuarios (E-Pêrson) vinculados al repositorio, a través de una interfaz web, amigable y guiada.
+El _Submission_ y el _Workflow_ son los mecanismos más importantes que provee para permitir el ingreso de bitstreams al repositorio de parte de los usuarios (E-Person) vinculados al repositorio, a través de una interfaz web, amigable y guiada.
 
 ------
 
@@ -146,4 +146,5 @@ Para más información, ir a la página de [Submission User Interface](https://w
 ------
 
 ### Workflow
+
 
