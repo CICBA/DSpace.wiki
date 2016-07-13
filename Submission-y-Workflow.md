@@ -153,4 +153,80 @@ Existen 2 variante para la implementación del Workflow en DSpace: "Legacy 3-ste
 
 #### XMLWorkflow
 
+El principal objetivo del XMLWorkflow es crear una solución flexible de configuración, basada en pasos, roles y flujos de ejecucion. Esta variante permite a un desarrollador implementar pasos y flujos de ejecución arbitrarios. A diferencia del antiguo modelo de Workflow en DSpace (basado en 3 pasos únicamente), aquí pueden existir una indefinida cantidad de pasos a ejecutar.
+
+##### Archivos de configuración
+
+Para verificar si el XMLWorkflow se encuentra activado, verificar que la siguiente configuración se encuentre de éste modo en el archivo **xmlui.xconf**:
+```xml
+<!-- =========================
+     Approval Workflow Systems
+     ========================= -->
+<!-- By default, DSpace uses a legacy 3-step approval workflow for new submissions -->
+<!-- <aspect name="Original Workflow" path="resource://aspects/Workflow/" /> -->
+
+<!-- If you prefer, a Configurable XML-based Workflow is available. To enable it, you can
+     uncomment the below aspect and comment out the "Original Workflow" aspect above.
+     PLEASE NOTE: in order to use the configurable workflow you must also run the
+     database migration scripts as detailed in the DSpace Documentation -->
+<aspect name="XMLWorkflow" path="resource://aspects/XMLWorkflow/" />
+```
+
+Además, la siguiente propiedad en el archivo **workflow.cfg** debe estar configurada:
+```
+workflow.framework=xmlworkflow
+```
+
+##### workflow.xml
+
+Éste es el principal archivo de configuración del XMLWorflow.
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<wf-config>
+    <workflow-map>
+        <name-map collection="default" workflow="default"/>
+        <name-map collection="11746/2" workflow="autoarchive"/>
+    </workflow-map>
+
+	   <workflow start="CIC-ADMIN_review" id="autoarchive">
+      		<roles>
+   			      <role id="Administrador_CIC" name="CIC-ADMIN" scope="repository" description="Rol asigando para las personas encargadas de gestionar el repositorio, principalmente a partir de la carga."/>
+		      </roles>
+		      <step id="CIC-ADMIN_review" role="Administrador_CIC" userSelectionMethod="claimaction">
+			         <actions>
+ 				           <action id="changecollection"/>
+				            <action id="editaction"/>
+			         </actions>
+		      </step>
+   	</workflow>
+	
+	   <workflow start="CIC-ADMIN_review" id="default">
+		      <roles>
+			         <role id="Administrador_CIC" name="CIC-ADMIN" scope="repository" description="Rol asigando para las personas encargadas de gestionar el repositorio, principalmente a partir de la carga."/>
+		      </roles>
+		      <step id="CIC-ADMIN_review" role="Administrador_CIC" userSelectionMethod="rejectrole">
+			         <actions>
+				            <action id="editaction"/>
+         			</actions>
+		      </step>
+	   </workflow>
+</wf-config>
+```
+###### &lt;workflow-map%gt;
+
+Acá se definen el mapeo de colecciones a workflows. Al igual que en el Submission, existe un mapeo genérico llamado ```workflow="default"``` que mapea con cualquier colección que no tenga definido un mapeo específico. También se pueden definir mapeos específicos para colecciones particulares, como la de autoarchivo con handle 11746/2. 
+
+###### &lt;workflow&gt;
+
+###### &lt;step&gt;
+
+Dentro de cada workflow se pueden escribir la serie de pasos a ejecutar, y el orden de ejecución no depende del orden de aparición en este archivo, sino del flujo definido. Un paso consta de:
+* **id**: string que identifica al paso.
+* **role**: define qué conjunto de usuarios podría ejecutar este paso. Cuando alguno de todo el conjunto de usuarios posibles se le adjudica la ejecución del paso, entonces este paso deja de ser visible para el resto de los usuarios hasta que éste último termine de ejecutarlo.
+* **userSelectionMethod**: define cómo los usuarios derivados del "role" pueden interactuar con el paso actual, por ejemplo, la interacción clásica es la elección del paso por algún usuario desde un taskpool. 
+* **nextStep**: si la ejecución de este paso termina correctamente, este atributo indica el paso siguiente a ejecutar.
+* **&lt;alternativeOutcome&gt;**: desde acá también se puede definir el próximo paso a ejecutarse, pero en esta sección se puede determinar el paso siguiente según el código de salida resultante de la ejecución del paso actual.
+
+###### &lt;roles&gt;
 
