@@ -11,7 +11,7 @@ CIC-Digital es el repositorio institucional de código abierto de la Comisión d
 ** "¿Qué es un repositorio institucional?":https://github.com/CICBA/DSpace/wiki/¿Qué-es-un-repositorio-institucional%3F
 ** "Breve introducción a DSpace":https://github.com/CICBA/DSpace/wiki/Breve-introducción-a-DSpace
 ** "Tecnologías vinculadas a DSpace":https://github.com/CICBA/DSpace/wiki/Tecnologías-vinculadas-a-DSpace
-*** "Tecnologías utilizadas en CIC-Digital":https://github.com/CICBA/DSpace/wiki/Tecnologías-vinculadas-a-DSpace/_edit#tecnolog%C3%ADas-utilizadas-en-cic-digital
+*** "Tecnologías utilizadas en CIC-Digital":https://github.com/CICBA/DSpace/wiki/Tecnologías-vinculadas-a-DSpace#tecnologías-utilizadas-en-cic-digital
 * *Producción*
 ** Instalación de CIC-Digital en el servidor
 *** Módulo de autoridades
