@@ -1,28 +1,32 @@
-En ésta pagina se describe como instalar CICBA-DSpace en su entorno de desarrollo local.
+En ésta pagina se describe cómo instalar CICBA-DSpace en su entorno de desarrollo local.
 
 ### Requisitos del software
 
-Los siguientes son los [requisitos](https://wiki.duraspace.org/display/DSDOC5x/Installing+DSpace#InstallingDSpace-PrerequisiteSoftware) de DSpace en su v5.5. Antes de instalar CICBA-DSpace, verificar cuál es la última sincronización con DSpace/DSpace para instalar las dependencias correctas, p.e. el release [CICBA-DSpace v5.5.0](https://github.com/CICBA/DSpace/releases/tag/dspace-cic-5.5.0) está basado en DSpace v5.5. 
+Los siguientes son los requisitos comúnes de DSpace en su [v5.5](https://wiki.duraspace.org/display/DSDOC5x/Installing+DSpace#InstallingDSpace-PrerequisiteSoftware) y en su [v6.0](https://wiki.duraspace.org/display/DSDOC6x/Installing+DSpace#InstallingDSpace-PrerequisiteSoftware). Antes de instalar CICBA-DSpace, verificar cuál es la última sincronización con DSpace/DSpace para instalar las dependencias correctas, p.e. el release [CICBA-DSpace v5.5.0](https://github.com/CICBA/DSpace/releases/tag/dspace-cic-5.5.0) está basado en DSpace v5.5, y el release de CICBA-DSpace v6.0 está basado en DSpace v6.0. 
 
 * Sistema Operativo Unix-like
 * Oracle Java JDK 8 (ó OpenJDK 8)
   * Configurarlo desde Eclipse.
   * IMPORTANTE: si se instala la _OpenJDK_, instalar el paquete openjdk-8-jdk (_no_ instalar openjdk-8-jre, ya que necesitamos el paquete para desarrollo).
-* Apache Maven 3.x
+* Apache Maven 3.0.5+
   * JDK 1.6 o superior
   * Internet Connection
-* Apache Ant 1.8
+* Apache Ant 1.8+
 * PostgreSQL 9.4 o superior
-  * A partir de DSpace 6.x se necesita esta versión con [pgcrypto](https://www.postgresql.org/docs/9.4/static/pgcrypto.html) instalado.
+  * A partir de DSpace 6.x se necesita esta versión de PostgreSQL para poder instalar [pgcrypto](https://www.postgresql.org/docs/9.4/static/pgcrypto.html) en la base de datos.
 * Tomcat 8.x
+  * Tener en cuenta que algunas versiones de Tomcat ocasionan algunos [problemas](https://wiki.duraspace.org/display/DSDOC6x/Installing+DSpace#InstallingDSpace-ServletEngine(ApacheTomcat7orlater,Jetty,CauchoResinorequivalent)) en DSpace.
 
 ### Instalación de CICBA-DSpace
+
+La mayoría de estos pasos de instalación son comunes a versiones previas y posteriores a CICBA-DSpace v6.0, sin embargo existen algunas diferencias.
 
 > Constantes:
 * _[dspace-source]_ → Directorio donde se descomprimió/clonó el código fuente de Dspace; por ej: /home/user/dspace/cicba_DSpace_master
 * _[dspace]_ → Directorio donde se intalará la versión de desarrollo de CICBA-Dspace a partir del paquete de instalación creado.
 * _[tomcat]_ → Directorio de instalación de Tomcat 8.
 
+#### Para versiones CICBA-DSpace v6.0 o mayor
 
 ##### (1) Instalación de dependencias
 ```bash
@@ -35,23 +39,19 @@ Tener en cuenta que el nombre de algunos paquetes puede variar en distintas dist
 
 Para poder obtener el código fuente hay 2 alternativas.
 
-a) Descargar y descomprimir el .zip con los archivos del repositorio de CICBA en Github, en el directorio [dspace-source]. Luego utilizar git para crear un repositorio local y configurar a CICBA/DSpace como repositorio remoto.
-```bash
-~$ cd [dspace-source]
-~$ git init
-~$ git remote add origin https://github.com/CICBA/DSpace.git
-```    
+a) Descargar y descomprimir el .zip con los archivos del repositorio de CICBA en Github, en el directorio [dspace-source]. Tener en cuenta que esta forma de conseguir el código fuente no nos sirve para el desarrollo a través de GIT.    
 
-b) Crear el directorio [dspace-source] y hacer un clone del repositorio CICBA/DSpace en Github
+b) Crear el directorio [dspace-source] y hacer un clone del repositorio [CICBA/DSpace](https://github.com/CICBA/DSpace.git) en Github
 ```bash
 ~$ mkdir [dspace-source]
 ~$ cd [dspace-source]
 ~$ git clone https://github.com/CICBA/DSpace.git
 ```
+Mediante esta forma, podemos mantener sincronizado el código con el repositorio remoto https://github.com/CICBA/DSpace.git a través de GIT.
 
 ##### (3) Preparación de la BBDD
 
-Se crea un usuario en Postgre que accederá a la base de datos de DSpace. En este caso de ejemplo, el usuario se llama _"dspace_user"_
+Se crea un usuario en PostgreSQL que accederá a la base de datos de DSpace. En este caso de ejemplo, el usuario se llama _"dspace_user"_
 ```bash
 ~$ sudo su -c "createuser -d -P -R -S dspace_user" postgres
 #Enter password for new role:
@@ -60,10 +60,15 @@ Se crea un usuario en Postgre que accederá a la base de datos de DSpace. En est
 
 ##### (4) Crear la BBDD
 
-Se crea la base de datos en Postgre que usará DSpace. El dueño de la misma es _"dspace_user"_.
+Se crea la base de datos en PostgreSQL que usará DSpace. El dueño de la misma es _"dspace_user"_.
 ```bash
 ~$ sudo su -c "createdb -U dspace_user -O dspace_user -E UNICODE dspace_cic -h localhost" postgres
 #password (de dspace_user)
+```
+Luego instalamos *pgcrypto* (sólo necesario para DSpace v6.0 o +)
+```bash
+# Login to the database as a superuser, and enable the pgcrypto extension on this database
+psql -U postgres -h localhost dspace_cic -c "CREATE EXTENSION pgcrypto;"
 ```
 
 *NOTA*: notar que las relaciones/tablas en la BBDD se crean (automáticamente) cuando se inicia por primera vez la aplicación de DSpace.
@@ -76,10 +81,15 @@ El directorio de instalación de DSpace contendrá todo el código de DSpace ya 
 ~$ mkdir install
 ```
 
-##### (6) Configurar el archivo build.properties
+##### (6) Crear y configurar el archivo **local.cfg**
 
-Configurar todas las variables de éste archivo, que se encuentra en _[dspace-source]/build.properties_.
-Para una mejor referencia ir a la [Wiki de DSpace](https://wiki.duraspace.org/display/DSDOC5x/Configuration+Reference#ConfigurationReference-Thebuild.propertiesConfigurationPropertiesFile).
+En este archivo se colocan todas las configuraciones propias de la instancia actual de DSpace, por ejemplo: los datos de conexión a la base de datos, la dirección donde levantaremos DSpace, la configuración del servidor de correo para enviar correos desde la aplicación, etc. Este archivo no se encuentra versionado, por lo que debemos hacer los siguiente:
+```bash
+cd [dspace-source]
+cp local.cfg.EXAMPLE local.cfg
+### Luego debemos editar este archivo con nuestras configuraciones particulares
+```
+Para más información ir a la [documentación de DSpace](https://wiki.duraspace.org/display/DSDOC6x/Configuration+Reference#ConfigurationReference-Thelocal.cfgConfigurationPropertiesFile).
 
 ##### (7) Construir el paquete de instalación
 
@@ -90,7 +100,7 @@ Ahora se prosigue construir el instalador de DSpace. Simplemente se ejecutan los
 ~$ mvn package
 ```
 
-> Si hay problemas en ésta etapa (puede ser que salte [esta excepción maven](https://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException)), puede llegar a ser que maven NO está usando la JDK correcta (aunque cuando se ejecute <code>java -version</code> si se indique la versión correcta). En Dspace 5 se necesita instalar la *Java JDK 7* cómo requerimiento mínimo.
+> Si hay problemas en ésta etapa (puede ser que salte [esta excepción maven](https://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException)), puede llegar a ser que maven NO está usando la JDK correcta (aunque cuando se ejecute <code>java -version</code> si se indique la versión correcta). En Dspace v6 se necesita instalar la *Java JDK 7* cómo requerimiento mínimo.
 Si se tiene un problema similar al de éste [enlace](http://stackoverflow.com/questions/13752519/how-to-change-maven-java-home), ejecutar la siguiente linea:
 ```bash
 ~$ JAVA_HOME=path_to_jdk_8 mvn package
@@ -134,6 +144,17 @@ El **_context_name_** corresponde a la ruta luego de la dirección del servidor.
 ~$ [dspace]/bin/dspace create-administrator
 ```
 
+#### Para versiones **anteriores** a CICBA-DSpace v6.0
+
+En versiones previas a CICBA-DSpace v6.0 algunas cuestiones varían durante la instalación.
+
+##### (6) Configurar el archivo build.properties
+
+Configurar todas las variables de éste archivo, que se encuentra en _[dspace-source]/build.properties_.
+Para una mejor referencia ir a la [Wiki de DSpace](https://wiki.duraspace.org/display/DSDOC5x/Configuration+Reference#ConfigurationReference-Thebuild.propertiesConfigurationPropertiesFile).
+
+---------------------
+
 ### Algunas Configuraciones GIT
 Las siguientes son algunas configuraciones de nuestro repositorio git que pueden servirnos para tener un mejor esquema de trabajo.
 
@@ -166,4 +187,3 @@ Para favorecer un ambiente de trabajo ordenado, vamos a configurar nuestro repos
 ~$ git config --local branch.master.rebase true
 ```
 Ejecutando este comando git modificamos la configuración local en [dspace-source]/git/config.
-
