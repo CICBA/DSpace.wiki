@@ -35,7 +35,7 @@ sudo apt-get update; sudo apt-get install maven ant openjdk-8-jdk git postgresql
 
 Tener en cuenta que el nombre de algunos paquetes puede variar en distintas distribuciones Linux, además de que pueden cambiar las versiones explícitas en el nombre del paquete.
 
-##### (2) Instalar el repositorio git en nuestra máquina
+##### (2) Obtener el código fuente
 
 Para poder obtener el código fuente hay 2 alternativas.
 
@@ -83,7 +83,7 @@ El directorio de instalación de DSpace contendrá todo el código de DSpace ya 
 
 ##### (6) Crear y configurar el archivo **local.cfg**
 
-En este archivo se colocan todas las configuraciones propias de la instancia actual de DSpace, por ejemplo: los datos de conexión a la base de datos, la dirección donde levantaremos DSpace, la configuración del servidor de correo para enviar correos desde la aplicación, etc. Este archivo no se encuentra versionado, por lo que debemos hacer los siguiente:
+En este archivo se colocan todas las configuraciones propias de la instancia actual de DSpace, por ejemplo: los datos de conexión a la base de datos, la dirección donde levantaremos DSpace, la configuración del servidor de correo para enviar correos desde la aplicación, etc. Este archivo no se encuentra versionado, por lo que para crearlo debemos hacer los siguiente:
 ```bash
 cd [dspace-source]
 cp local.cfg.EXAMPLE local.cfg
