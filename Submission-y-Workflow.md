@@ -213,11 +213,13 @@ workflow.framework=xmlworkflow
 	   </workflow>
 </wf-config>
 ```
-###### &lt;workflow-map%gt;
+###### &lt;workflow-map&gt;
 
 Acá se definen el mapeo de colecciones a workflows. Al igual que en el Submission, existe un mapeo genérico llamado ```workflow="default"``` que mapea con cualquier colección que no tenga definido un mapeo específico. También se pueden definir mapeos específicos para colecciones particulares, como la de autoarchivo con handle 11746/2. 
 
 ###### &lt;workflow&gt;
+
+En estos elementos se definen los pasos a ejecutar en un workflow y el flujo de ejecución. Un workflow consta de un nombre (atributo *name*) y de una indicación del paso inicial (atributo *start*).
 
 ###### &lt;step&gt;
 
@@ -226,7 +228,17 @@ Dentro de cada workflow se pueden escribir la serie de pasos a ejecutar, y el or
 * **role**: define qué conjunto de usuarios podría ejecutar este paso. Cuando alguno de todo el conjunto de usuarios posibles se le adjudica la ejecución del paso, entonces este paso deja de ser visible para el resto de los usuarios hasta que éste último termine de ejecutarlo.
 * **userSelectionMethod**: define cómo los usuarios derivados del "role" pueden interactuar con el paso actual, por ejemplo, la interacción clásica es la elección del paso por algún usuario desde un taskpool. 
 * **nextStep**: si la ejecución de este paso termina correctamente, este atributo indica el paso siguiente a ejecutar.
-* **&lt;alternativeOutcome&gt;**: desde acá también se puede definir el próximo paso a ejecutarse, pero en esta sección se puede determinar el paso siguiente según el código de salida resultante de la ejecución del paso actual.
+* **&lt;alternativeOutcome&gt;**: desde acá también se puede definir el próximo paso a ejecutarse, pero en esta sección se puede determinar el siguiente paso a ejecutar según el código de salida resultante de la ejecución del paso actual (a través del atributo *status*).
 
 ###### &lt;roles&gt;
 
+```xml
+<role id="Administrador_CIC" name="CIC-ADMIN" scope="repository" description="Rol asigando para las personas encargadas de gestionar el repositorio, principalmente a partir de la carga."/>
+```
+Este elemento indica una correspondencia con algún grupo o entidad en el sistema, quedando determinado a traves del atributo *scope* principalmente, junto a otro atributos más según el tipo de scope. Existen 3 tipos de scope: 
+
+1. **repository**:  se buscará en el sistema un *Grupo* con el mismo nombre que el atributo 'name'. Si existen un grupo con éste nombre, el step se ejecutará dejando la tarea de revisión en el taskpool de los miembros del Grupo seleccionado desde el role.
+2. **collection**: se buscará la entidad/objeto *CollectionRole* asociado a la colección en donde se quiere agregar el ítem. El identificador del CollectionRole a buscar debe ser el mismo que el atributo 'id' configurado en el role. Si existen un CollectionRole con éste identificador, el step se ejecutará dejando la tarea de revisión en el taskpool de los miembros del CollectionRole seleccionado desde el role.
+3. **item**
+
+![CollectionRole explanation](http://i570.photobucket.com/albums/ss142/adornofacundo/CollectionRole_zpszx9tfuh0.png).
