@@ -230,6 +230,10 @@ Dentro de cada workflow se pueden escribir la serie de pasos a ejecutar, y el or
 * **nextStep**: si la ejecución de este paso termina correctamente, este atributo indica el paso siguiente a ejecutar.
 * **&lt;alternativeOutcome&gt;**: desde acá también se puede definir el próximo paso a ejecutarse, pero en esta sección se puede determinar el siguiente paso a ejecutar según el código de salida resultante de la ejecución del paso actual (a través del atributo *status*).
 
+###### &lt;actions&gt;
+
+Son la unidades básicas de ejecución dentro de un paso. Cada acción son realizadas de forma automáticas o mediante un usuario. Una vez que un usuario se adjudica la ejecución de un paso, pasará a ejecutar todas sus acciones  
+
 ###### &lt;roles&gt;
 
 ```xml
