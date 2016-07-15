@@ -31,7 +31,7 @@ CIC-Digital es el repositorio institucional de código abierto de la Comisión d
 *** Estadísticas
 *** Discovery
 *** Embargo
-*** Authority Management
+*** "Authority Management":https://github.com/CICBA/DSpace/wiki/Authority-Management
 *** "i18n":https://github.com/CICBA/DSpace/wiki/Internacionalización-(i18n)
 ** Operaciones comunes
 *** Alta, baja y modificación de un metadato
