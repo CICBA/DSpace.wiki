@@ -27,11 +27,7 @@
     </dc-type>
     ```
 
-###2. Agregar el metadato al documento compartido de metadatos
-Agregar el metadato al documento compartido de metadatos https://docs.google.com/spreadsheet/ccc?key=0AlYOeGyoJD5PdFAycjZrYnB6TlJOUFVzdC1RTWtzX2c#gid=0
-Actualizar las paginas: #
-
-###3. Editar el formulario de submit
+###2. Editar el formulario de submit
  1. Abrir el archivo config/input-forms.xml
  2. Ubicar la página en la que el campo debe mostrarse
  3. Agregar el siguiente fragmento de código, completando u omitiendo según corresponda:
@@ -65,7 +61,7 @@ Actualizar las paginas: #
     </value-pairs>
     ```
 
-###4. Verificar el uso de vocabularios controlados
+###3. Verificar el uso de vocabularios controlados
 
 ####Uso del plugin de DSpace
 
@@ -75,7 +71,7 @@ Si se utiliza un vocabulario controlado usando el plugin de DSpace (elemento <vo
 
 Si el metadato será controlado usando otros plugins (Autores, jerarquias, tesauros, etc), hay que configurarlo en el archivo config/dspace.cfg, en la sección Authority Control Settings
 
-###5. Editar la visualización del ítem
+###4. Editar la visualización del ítem
  1. Abrir el archivo /xmlui/src/main/webapp/themes/cicba/lib/xsl/aspect/artifactbrowser/item-view.xsl
  2. Ubicar el template con nombre itemSummaryView-DIM-fields
  3. Si no se requiere ninguna visualización especial para el metadato, entonces agregar el siguiente fragmento de código en el lugar correspondiente. Ojo de no romper el XSL
@@ -89,15 +85,12 @@ Si el metadato será controlado usando otros plugins (Autores, jerarquias, tesau
     NOTA: si no aplica, puede omitirse el qualifier
  4. Agregar las traducciones necesarias (por lo menos el label del campo)
 
-###6. Editar los crosswalks
+###5. Editar los crosswalks
  Si corresponde, editar los archivos de mapeos ubicados en config/crosswalks para incluir el nuevo metadato en la lista de mapeos.
-//TODO Si alguno quiere agregar algo al respecto. Yo nunca he tocado los crosswalks, por lo cual no tengo nada mas para agregar
 
- En https://docs.google.com/spreadsheet/ccc?key=0AlYOeGyoJD5PdFAycjZrYnB6TlJOUFVzdC1RTWtzX2c#gid=8 estan los mapeos
+###OAI, Google Scholar, Sword, RSS/Atom/OpenSearch,
 
- OAI, Google Scholar, Sword, RSS/Atom/OpenSearch,
-
-###XOAI
+####XOAI
  1. Si es necesario por directrices SNRD:
   1. Actualizar filtros: config/modules/xoai/xoai.xml. Ejemplo 
 
@@ -112,7 +105,7 @@ Si el metadato será controlado usando otros plugins (Autores, jerarquias, tesau
   2. Actualizar referencias al campo desde los transormers en modules/xoai/transformers/*.xsl
  2.Actualizar referencias al campo desde los metadataFormats en modules/xoai/metadataFormats/*.xsl
 
-### Mapeos de feeds RSS/Atom/OpenSearch
+#### Mapeos de feeds RSS/Atom/OpenSearch
 
 Dspace construye los feeds mapeando campos de la siguiente forma
 
@@ -127,13 +120,12 @@ Dspace construye los feeds mapeando campos de la siguiente forma
 |DC-creator	|webui.feed.item.dc.creator    |                        |
 |DC-description	|webui.feed.item.dc.description|                        |	
 
-Probar en http://sedici.unlp.edu.ar/feed/atom_1.0/site
 Atencion: Luego de cambiar el mapeo de feeds, es necesario vaciar la cache de Cocoon desde la admin, no alcanza con reiniciar el servidor.
 
-###Google Scholar
-https://wiki.duraspace.org/display/DSDOC18/Google+Scholar+Metadata+Mappings
+####Google Scholar
+https://wiki.duraspace.org/display/DSDOC6x/Google+Scholar+Metadata+Mappings
 
- 7. Agregar metadato a la base de datos de la instalación en funcionamiento
+###6. Agregar metadato a la base de datos de la instalación en funcionamiento
   1. Loguearse en DSpace como un administrador del sitio
   2. Acceder a la opción Formato de Metadatos del menú de administración
   3. Si el schema a utilizar no existe, crearlo en esta pantalla
@@ -143,7 +135,7 @@ https://wiki.duraspace.org/display/DSDOC18/Google+Scholar+Metadata+Mappings
   7. Click sobre el boton Añadir un nuevo campo de metadato
   8. Verificar que el nuevo metadato se encuentre cargado en el listado
 
- 8. Verificar que todo funcione correctamente 
+###7. Verificar que todo funcione correctamente 
   1. Recompilar, actualizar el directorio de instalación, reiniciar el servidor, y probar:
   2. Que la visualizacion sea correcta
   3. Que el formulario se renderice sin problemas y se comporte como se espera
