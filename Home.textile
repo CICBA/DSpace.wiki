@@ -34,7 +34,7 @@ CIC-Digital es el repositorio institucional de código abierto de la Comisión d
 *** "Authority Management":https://github.com/CICBA/DSpace/wiki/Authority-Management
 *** "i18n":https://github.com/CICBA/DSpace/wiki/Internacionalización-(i18n)
 ** Operaciones comunes
-*** Alta, baja y modificación de un metadato
+*** "Alta, baja y modificación de un metadato":https://github.com/CICBA/DSpace/wiki/Alta,-baja-y-modificaci%C3%B3n-de-un-metadato
 *** Modificación de la vista en XMLUI
 *** Agregar un nuevo aspecto en XMLUI
 *** Gestionar pasos en el Workflow y Submission
