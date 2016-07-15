@@ -40,4 +40,4 @@ CIC-Digital es el repositorio institucional de código abierto de la Comisión d
 *** Gestionar pasos en el Workflow y Submission
 *** Gestionar facets de búsqueda
 *** Línea de comandos
-*** Cómo un nuevo contexto de interoperabilidad OAI
+*** Cómo agregar un nuevo contexto de interoperabilidad OAI
