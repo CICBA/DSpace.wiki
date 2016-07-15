@@ -6,3 +6,6 @@
 Cuando uno habilita Discovery en Dspace, se visualizaran los facets en una sección por defecto, a la derecha de de las opciones de búsqueda. 
 
 ![Facet](https://wiki.duraspace.org/download/thumbnails/45548185/Screen%20shot%202011-08-23%20at%2016.58.00.png?version=1&modificationDate=1314129630119&api=v2)
+
+
+https://wiki.duraspace.org/display/DSDOC6x/Discovery
