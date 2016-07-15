@@ -28,15 +28,16 @@ En cuanto a la búsqueda de recursos la aplicación de gestión de autoridades e
 Dspace@CIC-DIGITAL ofrece un módulo para la gestión de autoridades y un mecanismo para selección de los posibles valores de un metadato basado en dicho módulo.
 
 Las ventajas que se buscan obtener mediante el control de autoridades son:
-Probar que dos valores son idénticos comparando por la clave de las autoridades.
-Ayudar a completar metadatos con valores correctos.
-Mejorar la interoperabilidad compartiendo un nombre de autoridades con otra aplicación.
+* Probar que dos valores son idénticos comparando por la clave de las autoridades.
+* Ayudar a completar metadatos con valores correctos.
+* Mejorar la interoperabilidad compartiendo un nombre de autoridades con otra aplicación.
 
 El control de autoridades:
-No es un reemplazo del valor de los metadatos.
-El texto del metadato no debe ser derivado de la autoridad aun si el control de autoridades es requerido para ese campo.
-Es configurado mediante un campo en la base de datos.
-Su uso puede ser opcional u obligatorio.
+
+* No es un reemplazo del valor de los metadatos.
+* El texto del metadato no debe ser derivado de la autoridad aun si el control de autoridades es requerido para ese campo.
+* Es configurado mediante un campo en la base de datos.
+* Su uso puede ser opcional u obligatorio.
 
 En la base de datos, en la tabla metadatavalue solo es necesario agregar dos columnas. Una para almacenar el valor de la autoridad y otra para representar la fiabilidad de la misma mediante un valor.
 
