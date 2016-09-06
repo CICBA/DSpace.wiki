@@ -1,35 +1,35 @@
 #Pasos para agregar un metadato.
 
+Existen situaciones donde será necesario agregar un nuevo metadato al repositorio, que no se encuentre en la base de datos. Generalmente, un metadato tiene la siguiente forma: `<schema>.<element>.<qualifier>`. El tercer elemento `<qualifier>` puede ser opcional.
+
 ##Descripción de los pasos
 
 ###1. Agregar el metadato a registries. 
 
- 1. Abrir el documento config/registries/cic-types.xml. Si se trata de un schema nuevo, agregar los datos del mismo en la sección del archivo denominada Schemas, usando el siguiente fragmento de xml.
+ 1. Abrir el documento ```config/registries/cic-types.xml```. 
 
-    
+ 2. Si se trata de un schema nuevo, agregar los datos del mismo en una etiqueta `<dc-schema>` similar al siguiente fragmento de XML:
     ```xml
     <dc-schema>
         <name>{nombre_schema}</name>
         <namespace>{url_namespace}</namespace>
     </dc-schema>
     ```
-
- 2. Si se trata de un schema nuevo, agregar los datos del mismo en la seccion del archivo denominada Schemas, usando el siguiente fragmento de xml.
-
- 3. Agregar el metadato en la sección Metadatos usando el siguiente esquema xml.
-
-    ```xml
+ 3. Agregar el metadato en cuestión utilizando una etiqueta `<dc-type>` similar al siguiente fragmento XML:
+    
+```xml
     <dc-type>
         <schema>{nombre_schema}</schema>
-        <element>{element}</element>
-        [<qualifier>{qualifier}</qualifier>]
+        <element>{nombre_element}</element>
+        [<qualifier>{nombre_qualifier}</qualifier>]
         <scope_note>{texto descriptivo del metadato}</scope_note>
     </dc-type>
-    ```
+```
+En éste caso, la presencia de corchetes en el elemento `<qualifier>` indica que, durante el agregado de un metadato, este elemento es optativo.
 
-###2. Editar el formulario de submit
- 1. Abrir el archivo config/input-forms.xml
- 2. Ubicar la página en la que el campo debe mostrarse
+###2. Agregar metadato en el formulario de Submission
+ 1. Abrir el archivo `config/input-forms.xml`.
+ 2. Ubicar la página (etiqueta `<page>`) en la que el campo debe mostrarse.
  3. Agregar el siguiente fragmento de código, completando u omitiendo según corresponda:
 
     ```xml
@@ -38,8 +38,8 @@
         <dc-element>{element}</dc-element>
         [<dc-qualifier>{qualifier}</dc-qualifier>]
         <label>{Label para mostrar en el formulario}</label>
-        <input-type>{tipo de control}</input-type>
-        [<hint>{Texto de ayuda al usuario, para que sepa que debe cargar en este campo}</hint>]
+        <input-type [value-pairs-name="nombre_del_value_pair"]>{tipo de campo en el formulario}</input-type>
+        [<hint>{Texto de ayuda al usuario, para que sepa qué debe cargar en este campo}</hint>]
         [<required>{Texto de error a mostrar si no se completa este campo}</required>]
         [<visibility>{workflow|submit}</visibility>]
         [<vocabulary>{nombre_del_xml_sin_la_extension}</vocabulary>]
@@ -47,11 +47,9 @@
     </field>
     ```
 
- 4. Si el metadato utiliza un value-pairs, agregar el atributo value-pairs-name="{value-pairs-name}" al elemento <input-type>, el cual debe definirse al final del archivo, en la sección <form-value-pairs>, usando la siguiente estructura. Verificar que el {tipo de control} sea dropdown o qualdrop_value.
-
-
+ 4. Si el metadato utiliza un `<value-pairs>`, agregar el atributo `<input-type value-pairs-name="{value-pairs-name}">`. Los <value-pairs> se definen en la sección <form-value-pairs> al final del archivo, usando la siguiente estructura:
     ```xml
-        <value-pairs value-pairs-name="value-pairs-name">
+    <value-pairs value-pairs-name="value-pairs-name">
         <pair>
             <displayed-value>{label a mostrar en el formulario}</displayed-value>
             <stored-value>{valor que se almacenará en el metadato}</stored-value>
@@ -60,6 +58,7 @@
         ...
     </value-pairs>
     ```
+Para utilizar estos elementos es necesario que el metadato en cuestión tenga en la etiqueta `<dc-type>` sea _dropdown_ o _qualdrop_value_.
 
 ###3. Verificar el uso de vocabularios controlados
 
