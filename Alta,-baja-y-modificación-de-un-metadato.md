@@ -58,7 +58,7 @@ En éste caso, la presencia de corchetes en el elemento `<qualifier>` indica que
         ...
     </value-pairs>
     ```
-Para utilizar estos elementos es necesario que el metadato en cuestión este configurado como `<dc-type>dropdown</dc-type>` o `<dc-type>qualdrop-value</dc-type>`.
+Para utilizar estos elementos es necesario que el metadato en cuestión este configurado como `<dc-type value-pairs-name="...">dropdown</dc-type>` o `<dc-type value-pairs-name="...">qualdrop-value</dc-type>`.
 
 ###3. Verificar el uso de vocabularios controlados
 
