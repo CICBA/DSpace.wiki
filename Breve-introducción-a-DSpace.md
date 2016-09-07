@@ -19,4 +19,4 @@ Entre sus funcionalidades y características básicas se encuentran:
 * Generación de Estadísticas.
 * Provee una REST API para manipulación de contenidos.
 
-Para leer más sobre las funcionalidades soportadas por DSpace, leerel capítulo [Functional Overview](https://wiki.duraspace.org/display/DSDOC4x/Functional+Overview) en documentación oficial.
+Para leer más sobre las funcionalidades soportadas por DSpace, leerel capítulo [Functional Overview](https://wiki.duraspace.org/display/DSDOC6x/Functional+Overview) en documentación oficial.
