@@ -25,4 +25,4 @@ Para agregar un campo para el metadato 'thesis.degree' de forma sencilla, es nec
 
 ### Hacer el campo controlado por autoridad
 
-### Permitir lenguaje relativo al metadato
+### Permitir seleccionar lenguaje relativo al metadato
