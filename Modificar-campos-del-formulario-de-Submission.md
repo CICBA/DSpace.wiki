@@ -1,4 +1,4 @@
-Los campos en el formulario de carga pueden ser configurados utilizando distintas opciones, tal como se explica en la sección [fields](https://github.com/CICBA/DSpace/wiki/Submission-y-Workflow#field). Acá ejemplificaremos distintas alternativas utilizando el metadato [thesis.degree](https://sites.google.com/a/ndltd.org/ndltd/standards/metadata#thesis.degree), metadatos específicos para las Tesis que indican el nivel de grado que correspondiente al trabajo, y que, según el estandar, contempla 3 altenativas para su valor: _Undergraduate_, _Masters_, _Doctoral_.
+****Los campos en el formulario de carga pueden ser configurados utilizando distintas opciones, tal como se explica en la sección [fields](https://github.com/CICBA/DSpace/wiki/Submission-y-Workflow#field). Acá ejemplificaremos distintas alternativas utilizando el metadato [thesis.degree](https://sites.google.com/a/ndltd.org/ndltd/standards/metadata#thesis.degree), metadatos específicos para las Tesis que indican el nivel de grado que correspondiente al trabajo, y que, según el estandar, contempla 3 altenativas para su valor: _Undergraduate_, _Masters_, _Doctoral_.
 
 ### Agregar campo
 Para agregar un campo para el metadato 'thesis.degree' de forma sencilla, es necesario configurar el siguiente `<field>`:
@@ -25,4 +25,4 @@ Para agregar un campo para el metadato 'thesis.degree' de forma sencilla, es nec
 
 ### Hacer el campo controlado por autoridad
 
-##
+### Permitir lenguaje relativo al metadato
