@@ -38,6 +38,8 @@ CIC-Digital es el repositorio institucional de código abierto de la Comisión d
 *** Modificación de la vista en XMLUI
 *** Agregar un nuevo aspecto en XMLUI
 *** Gestionar pasos en el Workflow y Submission
+*** Modificar campos del formulario de Submission
 *** Gestionar facets de búsqueda
 *** Línea de comandos
 *** Cómo agregar un nuevo contexto de interoperabilidad OAI
+*** Cómo modificar los mensajes de email
