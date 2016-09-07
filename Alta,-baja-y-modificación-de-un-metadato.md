@@ -171,19 +171,15 @@ Eliminar un metadato implica básicamente 2 acciones a nivel de base de datos:
 Según la forma de eliminación que se utilice, estas acciones se pueden realizar automáticamente o manualmente. 
 
 ## Eliminación manual
-1. Primero se debe saber cuál es el `metadata_field_id` del metadato a eliminar (supongamos 'XY') y luego ejecutar la siguiente eliminación SQL:
-
+ 1 - Primero se debe saber cuál es el `metadata_field_id` del metadato a eliminar (supongamos 'XY') y luego ejecutar la siguiente eliminación SQL:
 ```sql
 DELETE FROM metadatavalue WHERE metadata_field_id  = 'XY';
 ```
-
-2. Luego eliminar el metadato de la tabla `metadatafieldregistry`:
-
+ 2 - Luego eliminar el metadato de la tabla `metadatafieldregistry`:
 ```sql
 DELETE FROM metadatafieldregistry WHERE metadata_field_id  = 'XY';
 ```
-
-3. Luego eliminar cada referencia al metadato en los archivos del sistema correspondientes a: registries, crosswalks, input-forms, y vista de XMLUI.
+ 3 - Luego eliminar cada referencia al metadato en los archivos del sistema correspondientes a: registries, crosswalks, input-forms, y vista de XMLUI.
 
 ## Eliminación automática mediante interfaz web (UI)
 1. Loguearse en DSpace como un administrador del sitio.
@@ -192,4 +188,4 @@ DELETE FROM metadatafieldregistry WHERE metadata_field_id  = 'XY';
 4. Seleccionar el checkbox correspondiente al metadato a eliminar en la tabla inferior y apretar el botón de borrado.
 5. Confirmar la eliminación.
 
-La desventaja de este método es que no realiza las eliminaciones en los archivos del sistemas como se realiza en el _paso 3_ de la eliminación manual. 
+La desventaja de este método es que no realiza las eliminaciones en los archivos del sistema como se realiza en el _paso 3_ de la eliminación manual. 
