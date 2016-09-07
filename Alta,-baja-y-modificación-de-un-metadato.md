@@ -6,7 +6,7 @@ Existen situaciones donde será necesario agregar un nuevo metadato al repositor
 
 ###1. Agregar el metadato a registries. 
 
- 1. Abrir el documento `config/registries/cic-types.xml`. En este documento se encuentran todos los metadatos propios de la instancia de DSpace actual, y se pueden agregar metadatos pertenecientes a cualquier schema (estándararizados o específicos no estandarizados). 
+ 1. Abrir el documento `config/registries/cic-types.xml`. En este documento se pueden agregar todos los metadatos propios de la instancia de DSpace actual, y se pueden agregar metadatos pertenecientes a cualquier schema (estándararizados o específicos no estandarizados). 
 
  2. Si se trata de un schema nuevo, agregar los datos del mismo en una etiqueta `<dc-schema>` similar al siguiente fragmento de XML:
     ```xml
@@ -126,14 +126,26 @@ Atencion: Luego de cambiar el mapeo de feeds, es necesario vaciar la cache de Co
 https://wiki.duraspace.org/display/DSDOC6x/Google+Scholar+Metadata+Mappings
 
 ###6. Agregar metadato a la base de datos de la instalación en funcionamiento
-  1. Loguearse en DSpace como un administrador del sitio
-  2. Acceder a la opción Formato de Metadatos del menú de administración
-  3. Si el schema a utilizar no existe, crearlo en esta pantalla
-  4. Seleccionar el schema a utilizar (haciendo click en su nombre)
-  5. Verificar que el metadato a ingresar no exista previamente en la base de datos
-  6. En el primer formulario que aparece (Añadir nuevos campos de metadatos) ingresar el nombre del elemento y el calificador, y en lo posible un nota descriptiva del metadato (su motivación y dominio)
-  7. Click sobre el boton Añadir un nuevo campo de metadato
-  8. Verificar que el nuevo metadato se encuentre cargado en el listado
+
+#### 1. Mediante línea de comandos
+  Utilizando esta opción es necesario especificar la ruta al archivo XML con el/los nuevos metadatos:
+    
+```bash
+[dspace_install_dir]/bin/dspace registry-loader -metadata ../config/registries/cic-types.xml
+```
+
+#### 2. Mediante la interfaz web (UI)
+  1. Loguearse en DSpace como un administrador del sitio.
+  2. Acceder a la opción *Registros > Metadatos* del menú de administración (URL admin/metadata-registry).
+  3. Si el schema a utilizar no existe, crearlo en esta pantalla.
+  4. Seleccionar el schema a utilizar (haciendo click en su nombre).
+  5. Verificar que el metadato a ingresar no exista previamente en el listado de metadatos de este schema.
+  6. Ingresar el nombre del _element_ y _qualifier_, y en lo posible un nota descriptiva del metadato (su motivación y dominio). Apretar el botón para agregar.
+  7. Verificar que el nuevo metadato se encuentre cargado en el listado.
+
+Este método permite agregar un metadato sin agregarlo a ningún archivo XML dentro de `dspace/resgitries/`.
+
+**ADVERTENCIA:** *Si se agrega el metadato únicamente desde la interfaz web, el metadato sólo existirá en la base de datos de la instancia. Si se instala una nueva instancia de DSpace desde cero o se pierde la base de datos actual, los metadatos agregados mediante esta interfaz se perderán ya que no están configurados en ningún archivo XML.*
 
 ###7. Verificar que todo funcione correctamente 
   1. Recompilar, actualizar el directorio de instalación, reiniciar el servidor, y probar:
