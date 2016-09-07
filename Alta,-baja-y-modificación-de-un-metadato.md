@@ -1,12 +1,12 @@
 #Pasos para agregar un metadato.
 
-Existen situaciones donde será necesario agregar un nuevo metadato al repositorio, que no se encuentre en la base de datos. Generalmente, un metadato tiene la siguiente forma: `<schema>.<element>.<qualifier>`. El tercer elemento `<qualifier>` puede ser opcional.
+Existen situaciones donde será necesario agregar un nuevo metadato al repositorio, y que no se encuentre en la base de datos. Generalmente, un metadato tiene la siguiente forma: `<schema>.<element>.<qualifier>`. El tercer elemento `<qualifier>` puede ser opcional.
 
 ##Descripción de los pasos
 
 ###1. Agregar el metadato a registries. 
 
- 1. Abrir el documento ```config/registries/cic-types.xml```. 
+ 1. Abrir el documento `config/registries/cic-types.xml`. En este documento se encuentran todos los metadatos propios de la instancia de DSpace actual, y se pueden agregar metadatos pertenecientes a cualquier schema (estándararizados o específicos no estandarizados). 
 
  2. Si se trata de un schema nuevo, agregar los datos del mismo en una etiqueta `<dc-schema>` similar al siguiente fragmento de XML:
     ```xml
@@ -47,7 +47,7 @@ En éste caso, la presencia de corchetes en el elemento `<qualifier>` indica que
     </field>
     ```
 
- 4. Si el metadato utiliza un `<value-pairs>`, agregar el atributo `<input-type value-pairs-name="{value-pairs-name}">`. Los <value-pairs> se definen en la sección <form-value-pairs> al final del archivo, usando la siguiente estructura:
+ 4. Si el metadato utiliza un `<value-pairs>`, agregar el atributo `<input-type value-pairs-name="{value-pairs-name}">`. Los `<value-pairs>` se definen en la sección `<form-value-pairs>` al final del archivo, usando la siguiente estructura:
     ```xml
     <value-pairs value-pairs-name="value-pairs-name">
         <pair>
@@ -68,47 +68,48 @@ Si se utiliza un vocabulario controlado usando el plugin de DSpace (elemento <vo
 
 ####Uso de Plungins personalizados
 
-Si el metadato será controlado usando otros plugins (Autores, jerarquias, tesauros, etc), hay que configurarlo en el archivo config/dspace.cfg, en la sección Authority Control Settings
+Si el metadato será controlado usando otros plugins (Autores, jerarquias, tesauros, etc), hay que configurarlo en el archivo `config/dspace.cfg`, en la sección Authority Control Settings
 
 ###4. Editar la visualización del ítem
- 1. Abrir el archivo /xmlui/src/main/webapp/themes/cicba/lib/xsl/aspect/artifactbrowser/item-view.xsl
- 2. Ubicar el template con nombre itemSummaryView-DIM-fields
+ 1. Abrir el archivo `dspace/modules/xmlui/src/main/webapp/themes/cicba/lib/xsl/aspect/artifactbrowser/item-view.xsl`
+ 2. Ubicar el template con nombre itemSummaryView-DIM
  3. Si no se requiere ninguna visualización especial para el metadato, entonces agregar el siguiente fragmento de código en el lugar correspondiente. Ojo de no romper el XSL
 
     ```xml
     <xsl:call-template name="render-normal-field">
         <xsl:with-param name="name" select="'{class-name}'"/>
-        <xsl:with-param name="elements"    select="dim:field[@schema='{schema}' and @element='{element}' and @qualifier='qualifier'] "/>
+        <xsl:with-param name="elements"    select="dim:field[@schema='{schema}' and @element='{element}' and @qualifier='{qualifier}'] "/>
     </xsl:call-template>
     ```
-    NOTA: si no aplica, puede omitirse el qualifier
- 4. Agregar las traducciones necesarias (por lo menos el label del campo)
+    NOTA: si no aplica, puede omitirse el `@qualifier`.
+ 4. Agregar las traducciones necesarias (por lo menos el label del campo) en el archivo `dspace/modules/xmlui/src/main/webapp/i18n/messages[_XX].xml` correspondiente. El 'XX' indica el lenguaje en el que se encuentran los traducciones de un archivo en particular, p.e. 'messages_es.xml' contiene las traducciones en español.
 
-###5. Editar los crosswalks
+###5. Editar los mapeos o crosswalks de metadatos
  Si corresponde, editar los archivos de mapeos ubicados en config/crosswalks para incluir el nuevo metadato en la lista de mapeos.
 
 ###OAI, Google Scholar, Sword, RSS/Atom/OpenSearch,
 
 ####XOAI
  1. Si es necesario por directrices SNRD:
-  1. Actualizar filtros: config/modules/xoai/xoai.xml. Ejemplo 
-
-      ```xml
-      <Filter id="formatExistsFilter">
-          <Class>org.dspace.xoai.filter.DSpaceMetadataExistsFilter</Class>
-          <Parameter key="field">
-              <Value>dc.format</Value>
-          </Parameter>
-      </Filter>
-      ```
+  1. Actualizar filtros: config/modules/xoai/xoai.xml. Por ejemplo:
+         
+    ```xml
+    <Filter id="formatExistsFilter">
+        <Class>org.dspace.xoai.filter.DSpaceMetadataExistsFilter</Class>
+        <Parameter key="field">
+            <Value>dc.format</Value>
+        </Parameter>
+    </Filter>
+    ```
   2. Actualizar referencias al campo desde los transormers en modules/xoai/transformers/*.xsl
- 2.Actualizar referencias al campo desde los metadataFormats en modules/xoai/metadataFormats/*.xsl
+ 
+ 2. Actualizar referencias al campo desde los metadataFormats en modules/xoai/metadataFormats/*.xsl
 
 #### Mapeos de feeds RSS/Atom/OpenSearch
 
 Dspace construye los feeds mapeando campos de la siguiente forma
 
-|Campo del feed | Property en dspace.cfg       | default values         |
+|Campo del feed | Property en `dspace.cfg`       | default values         |
 |---------------|------------------------------|------------------------|
 |title  	|webui.feed.item.title         | dc.title               |
 |publishedDate	|webui.feed.item.date	       |dc.date.issued          |
