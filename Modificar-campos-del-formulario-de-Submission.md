@@ -110,9 +110,72 @@ Si es necesario que un campo sea repetible, hay que utilizar el tag `<repeatable
 </field>
 ```
 
-### Seleccionar valores de una lista desplegable
+### Permitir seleccionar el lenguaje relativo al metadato
+Es común que a veces un metadato almacene texto en un lenguaje distinto al propio, por ejemplo en Portugués. DSpace permite indicar para cada metadato almacenado en la base de datos se agregue el lenguaje correspondiente al mismo. Para permitir la selección del lenguaje, es necesario agregar el tag `<language>` indicando en el mismo el value-pair que tendrá los lenguajes.
+```xml
+<field>
+  <dc-schema>thesis</dc-schema>
+  <dc-element>degree</dc-element>
+  <dc-qualifier>level</dc-qualifier>
+  <label>Nivel de grado de la Tesis</label>
+  <input-type>onebox</input-type>
+  <hint>Indique el nivel de grado de su trabajo de Tesis según los valores especificados en el estándar de NDLTD.</hint>
+  <type-bind>Tesis</type-bind>
+  <repeatable>true</repeatable>
+  <required>¡Este campo no puede estar vacío! Debe indicar el grado correspondiente a la Tesis.</required>
+  <visibility>workflow</visibility>
+  <language value-pairs-name="language_values">true</language>
+</field>
+<!-- ... -->
+<form-value-pairs>
+  <value-pairs value-pairs-name="language_values" dc-term="{cualquier_valor}">
+    <pair>
+      <displayed-value>Español</displayed-value>
+      <stored-value>es</stored-value>
+    </pair>  
+    <pair>
+      <displayed-value>Inglés</displayed-value>
+      <stored-value>en</stored-value>
+    </pair>
+    <pair>
+      <displayed-value>Portugués</displayed-value>
+      <stored-value>pt</stored-value>
+    </pair>
+  </value-pairs>
+</form-value-pairs>
+```
 
+### Seleccionar valores de una lista desplegable
+El estándar NDLTD define 3 valores para este metadato. Con la intención de evitar errores de tipeo o errores por ignorancia, a veces es necesario ofrecer al usuario los valores esperados para este campo, y restringirlo a seleccionar alguno de éstos segun el caso. Podemos configurar el campo para que se visualice como un &lt;select&gt; HTML utilizando un tipo de campo **dropdown** y levante los valores necesarios de un `<value-pairs>`:
+```xml
+<field>
+  <dc-schema>thesis</dc-schema>
+  <dc-element>degree</dc-element>
+  <dc-qualifier>level</dc-qualifier>
+  <label>Nivel de grado de la Tesis</label>
+  <input-type value-pairs-name="thesis_degree_levels">dropdown</input-type>
+  <hint>Indique el nivel de grado de su trabajo de Tesis según los valores especificados en el estándar de NDLTD.</hint>
+  <type-bind>Tesis</type-bind>
+  <required>¡Este campo no puede estar vacío! Debe indicar el grado correspondiente a la Tesis.</required>
+  <visibility>workflow</visibility>
+</field>
+<!-- ... -->
+<form-value-pairs>
+  <value-pairs value-pairs-name="thesis_degree_levels" dc-term="{cualquier_valor}">
+    <pair>
+      <displayed-value>Undergraduate (pre-masters)</displayed-value>
+      <stored-value>0</stored-value>
+    </pair>  
+    <pair>
+      <displayed-value>Masters (pre-doctoral)</displayed-value>
+      <stored-value>1</stored-value>
+    </pair>
+    <pair>
+      <displayed-value>Doctoral (includes post-doctoral)</displayed-value>
+      <stored-value>2</stored-value>
+    </pair>
+  </value-pairs>
+</form-value-pairs>
+```
 
 ### Hacer el campo controlado por autoridad
-
-### Permitir seleccionar lenguaje relativo al metadato
