@@ -111,7 +111,7 @@ Si es necesario que un campo sea repetible, hay que utilizar el tag `<repeatable
 ```
 
 ### Permitir seleccionar el lenguaje relativo al metadato
-Es común que a veces un metadato almacene texto en un lenguaje distinto al propio, por ejemplo en Portugués. DSpace permite indicar para cada metadato almacenado en la base de datos se agregue el lenguaje correspondiente al mismo. Para permitir la selección del lenguaje, es necesario agregar el tag `<language>` indicando en el mismo el value-pair que tendrá los lenguajes.
+Es común que a veces un metadato almacene texto en un lenguaje distinto al propio, por ejemplo en Portugués. DSpace permite indicar para cada metadato almacenado en la base de datos el lenguaje correspondiente al mismo. Para permitir la selección del lenguaje desde el formulario, es necesario agregar el tag `<language>` indicando en el mismo el value-pair que tendrá los lenguajes.
 ```xml
 <field>
   <dc-schema>thesis</dc-schema>
