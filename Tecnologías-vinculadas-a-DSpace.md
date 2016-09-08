@@ -29,5 +29,5 @@ En CIC-Digital se decidió utilizar la siguiente combinación de tecnologías pa
 
 ***
 
-Para saber más acerca de las distintos componentes en DSpace leer el capítulo [Architechture](https://wiki.duraspace.org/display/DSDOC5x/Architecture) en la wiki de DSpace.
+Para saber más acerca de las distintos componentes en DSpace leer el capítulo [Architechture](https://wiki.duraspace.org/display/DSDOC6x/Architecture) en la wiki de DSpace.
 
