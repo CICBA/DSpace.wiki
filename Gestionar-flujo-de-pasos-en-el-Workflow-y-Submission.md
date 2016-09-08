@@ -7,7 +7,7 @@ Ejemplificaremos con una colección ficticia llamada "Videos Institucionales", c
 Tanto para el Submission como para el Workflow, en cada uno de los procesos para la colección "123456789/99" reutilizaremos la mayoría de los pasos, pero realizaremos algunas modificaciones.
 
 #### Submission específico
-**item-submission.xml**
+*item-submission.xml*
 ```xml
 <submission-map>
   <name-map collection-handle="123456789/99" submission-name="videos" />
@@ -59,7 +59,7 @@ Tanto para el Submission como para el Workflow, en cada uno de los procesos para
 El **orden de ejecución** de los pasos en el Submission es estrictamente igual al orden en que son declarados en este archivo.
 
 #### Workflow específico
-**workflow.xml**
+*workflow.xml*
 ```xml
 <workflow-map>
    <name-map collection="123456789/99" workflow="videos"/>
@@ -67,7 +67,7 @@ El **orden de ejecución** de los pasos en el Submission es estrictamente igual 
 
 <workflow start="VIDEO-ADMIN_review" id="videos">
   <roles>
-    <role id="Administrador_Videos_Institucionales" name="VIDEO-ADMIN" scope="repository" description="Rol asigando para las personas encargadas de gestionar los videos institucionales, principalmente a partir de la carga."/>
+    <role id="Administrador_Videos_Institucionales" name="VIDEO-ADMIN" scope="repository" description="Rol asigando para las personas encargadas de gestionar los videos institucionales, principalmente a partir de la carga en la colección de 'Videos Institucionales'."/>
   </roles>
   <step id="VIDEO-ADMIN_review" role="Administrador_Videos_Institucionales" userSelectionMethod="rejectrole">
     <actions>
@@ -76,3 +76,16 @@ El **orden de ejecución** de los pasos en el Submission es estrictamente igual 
   </step>
 </workflow>
 ```
+Esta configuración de workflow para la colección "123456789/99" sólo consta de un único paso encargado de editar los metadatos y aprobar el item enviado para su publicación.
+
+### Agregar nuevos pasos y alterar el flujo
+Supongamos que partimos de un flujo convencional de DSpace como el anterior, y que a éste queremos agregarle `<step>` adicionales que se encarguen de acciones específicas sobre los videos subidos, como la posibilidad de anexarle un archivo de subtítulos, verificación de contenido del video, etc.
+
+Para agregar nuevos pasos y modificar el flujo de ejecución en cada situación hay que tener en cuenta distintas consideraciones en cada caso.
+#### Submission
+En este caso modificaremos el flujo normal para permitir que el usuario pueda subir conjuntamente un video y sus respectivos subtítulos (éstos podrían ser optativos). Si sólo utilizamos XMLUI, será necesario crear un _step XMLUI_ especial que reemplace al `org.dspace.app.xmlui.aspect.submission.submit.UploadStep` declarado más arriba. Para esto habría que crear,p.e., una nueva clase JAVA `org.dspace.app.xmlui.aspect.submission.submit.VideoUploadStep` que permita para los archivos de tipo video la posibilidad de anexarle un archivo de texto [WebVVT](https://en.wikipedia.org/wiki/WebVTT) en distintos idiomas. En este paso, todos estos archivos que están relacionados podrían ser agrupados en un BUNDLE específico.
+
+* **TODO: Seguir completando** *
+
+#### Workflow
+En este caso podemos agregar acciones que permitan: verificar si el contenido de los videos son aptos para ser subidos al sitio (caso contrario rechazarlos) y otra que permita crear/corregir archivos WebVTT para los archivos de video subidos.
