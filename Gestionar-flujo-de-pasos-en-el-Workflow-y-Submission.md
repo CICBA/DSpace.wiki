@@ -85,7 +85,9 @@ Para agregar nuevos pasos y modificar el flujo de ejecución en cada situación 
 #### Submission
 En este caso modificaremos el flujo normal para permitir que el usuario pueda subir conjuntamente un video y sus respectivos subtítulos (éstos podrían ser optativos). Si sólo utilizamos XMLUI, será necesario crear un _step XMLUI_ especial que reemplace al `org.dspace.app.xmlui.aspect.submission.submit.UploadStep` declarado más arriba. Para esto habría que crear,p.e., una nueva clase JAVA `org.dspace.app.xmlui.aspect.submission.submit.VideoUploadStep` que permita para los archivos de tipo video la posibilidad de anexarle un archivo de texto [WebVVT](https://en.wikipedia.org/wiki/WebVTT) en distintos idiomas. En este paso, todos estos archivos que están relacionados podrían ser agrupados en un BUNDLE específico.
 
-* **TODO: Seguir completando** *
+_**TODO: Seguir completando**_
 
 #### Workflow
 En este caso podemos agregar acciones que permitan: verificar si el contenido de los videos son aptos para ser subidos al sitio (caso contrario rechazarlos) y otra que permita crear/corregir archivos WebVTT para los archivos de video subidos.
+
+_**TODO: Seguir completando**_
