@@ -4,7 +4,7 @@ Ejemplificaremos con una colección ficticia llamada "Videos Institucionales", c
 
 
 ### Definir proceso para una colección específica
-Tanto para el Submission como para el Workflow, en cada uno de los procesos para la colección "123456789/99" reutilizaremos la mayoría de los pasos, pero realizaremos algunas modificaciones.
+Tanto para el Submission como para el Workflow, en cada uno de los procesos para la colección "123456789/99" reutilizaremos la mayoría de los pasos que vienen por defecto, pero realizaremos algunas modificaciones.
 
 #### Submission específico
 *item-submission.xml*
@@ -81,9 +81,40 @@ Esta configuración de workflow para la colección "123456789/99" sólo consta d
 ### Agregar nuevos pasos y alterar el flujo
 Supongamos que partimos de un flujo convencional de DSpace como el anterior, y que a éste queremos agregarle `<step>` adicionales que se encarguen de acciones específicas sobre los videos subidos, como la posibilidad de anexarle un archivo de subtítulos, verificación de contenido del video, etc.
 
-Para agregar nuevos pasos y modificar el flujo de ejecución en cada situación hay que tener en cuenta distintas consideraciones en cada caso.
+Para agregar nuevos pasos y modificar el flujo de ejecución hay que tener en cuenta distintas consideraciones en cada situación.
+
 #### Submission
-En este caso modificaremos el flujo normal para permitir que el usuario pueda subir conjuntamente un video y sus respectivos subtítulos (éstos podrían ser optativos). Si sólo utilizamos XMLUI, será necesario crear un _step XMLUI_ especial que reemplace al `org.dspace.app.xmlui.aspect.submission.submit.UploadStep` declarado más arriba. Para esto habría que crear,p.e., una nueva clase JAVA `org.dspace.app.xmlui.aspect.submission.submit.VideoUploadStep` que permita para los archivos de tipo video la posibilidad de anexarle un archivo de texto [WebVVT](https://en.wikipedia.org/wiki/WebVTT) en distintos idiomas. En este paso, todos estos archivos que están relacionados podrían ser agrupados en un BUNDLE específico.
+En este caso modificaremos el flujo normal para permitir que el usuario pueda subir conjuntamente un video y sus respectivos subtítulos (éstos podrían ser optativos). Si sólo utilizamos XMLUI, será necesario crear un _step XMLUI_ especial que reemplace al `org.dspace.app.xmlui.aspect.submission.submit.UploadStep` declarado más arriba. Para esto habría que crear , p.e., una nueva clase JAVA `org.dspace.app.xmlui.aspect.submission.submit.VideoUploadStep` que permita para los archivos de tipo video la posibilidad de anexarle un archivo de texto [WebVVT](https://en.wikipedia.org/wiki/WebVTT) en distintos idiomas. Además debemos crear otra clase JAVA `org.dspace.app.xmlui.aspect.submission.submit.VideoUploadStep` que procese los datos enviados por el usuario, genere los metadatos correspondientes y retorne algún código de estado (código que informa si la ejecución fue exitosa o no). En este paso, todos estos archivos que están relacionados podrían ser conjuntamente identificados nombrándolos de la siguiente forma:
+* el_video_original.mp4
+* el_video_original_es.mp4 (subtítulos en idioma Español) _[se agrega un flag indicando que es el idioma original del video]_
+* el_video_original_en.mp4 (subtítulos en idioma Inglés)
+* ...
+```xml
+<submission-process name="videos">
+  <!-- ... -->  
+
+  <!--This Step will be to Upload the item -->
+  <!-- <step>
+    <heading>submit.progressbar.upload</heading>
+    <processing-class>org.dspace.submit.step.UploadStep</processing-class>
+    <jspui-binding>org.dspace.app.webui.submit.step.JSPUploadStep</jspui-binding>
+    <xmlui-binding>org.dspace.app.xmlui.aspect.submission.submit.UploadStep</xmlui-binding>
+    <workflow-editable>true</workflow-editable>
+  </step>
+  -->  
+
+  <step>
+    <heading>submit.progressbar.upload</heading>
+    <processing-class>org.dspace.submit.step.VideoUploadStep</processing-class>
+    <xmlui-binding>org.dspace.app.xmlui.aspect.submission.submit.VideoUploadStep</xmlui-binding>
+    <workflow-editable>true</workflow-editable>
+  </step>
+
+  <!-- ... -->
+</submission-process>
+```
+En este ejemplo no se específico ninguna clase JSPUI ya que no es necesario si utilizamos la interfaz web XMLUI. Además orden de ejecución de los pasos quedó exactamente igual, ya que simplemente realizamos un reemplazo del paso original poniendo el nuevo paso inmediatamente abajo.
+
 
 _**TODO: Seguir completando**_
 
