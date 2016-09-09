@@ -40,6 +40,7 @@ CIC-Digital es el repositorio institucional de código abierto de la Comisión d
 **** Modificar la vista de resultados de discovery
 **** Modificar el home
 **** Cambiar contenido de páginas estáticas
+**** Cómo visualizar el contenido del DRI
 **** Agregar un nuevo aspecto
 *** "Gestionar flujo de pasos en el Workflow y Submission":https://github.com/CICBA/DSpace/wiki/Gestionar-flujo-de-pasos-en-el-Workflow-y-Submission
 *** "Modificar campos del formulario de Submission":https://github.com/CICBA/DSpace/wiki/Modificar-campos-del-formulario-de-Submission
