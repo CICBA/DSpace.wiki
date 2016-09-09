@@ -126,4 +126,4 @@ Notar que la clase SidebarFacetConfiguration cambió a HierarchicalSidebarFacetC
 </bean>
 ```
 
-https://wiki.duraspace.org/display/DSDOC6x/Discovery
+Para más información, ir a la página de [Discovery](https://wiki.duraspace.org/display/DSDOC6x/Discovery) en el wiki de DSpace.
