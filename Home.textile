@@ -36,7 +36,7 @@ CIC-Digital es el repositorio institucional de código abierto de la Comisión d
 ** Operaciones comunes
 *** "Alta, baja y modificación de un metadato":https://github.com/CICBA/DSpace/wiki/Alta,-baja-y-modificaci%C3%B3n-de-un-metadato
 *** XMLUI
-**** Modificar la vista del item (item-view)
+**** "Modificar la vista del item (item-view)":https://github.com/CICBA/DSpace/wiki/Modificar-la-vista-del-item-(item-view)
 **** Modificar la vista de resultados de discovery
 **** Modificar el home
 **** Cambiar contenido de páginas estáticas
