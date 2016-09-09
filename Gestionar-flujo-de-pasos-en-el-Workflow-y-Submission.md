@@ -170,11 +170,12 @@ Esta acción retornará distintos códigos de estado según la ejecución: "0" s
 Como *segunda acción* se definirá una página que brinde la posibilidad de: reproducir los videos subidos, crear o corregir subtítulos en distintos idiomas, verificar que los subtítulos estén correctamente alineados en el tiempo. Para realizar ésto podríamos usar la librería JavaScript [video.js](http://docs.videojs.com/) para manipular fácilmente video y subtítulos en una página HTML (como se ve en este [ejemplo](http://docs.videojs.com/docs/examples/simple-embed/index.html)).
 
 Para ésto se realizarán las configuraciones necesarias en los archivos correspondientes:
-**workflow-actions-xmlui.xml**
+
+*workflow-actions-xmlui.xml*
 ```xml
   <bean id="addvideosubtitles_xmlui" class="org.dspace.app.xmlui.aspect.xmlworkflow.actions.processingaction.AddVideoSubtitles"/>
 ```
-**workflow-actions.xml**
+*workflow-actions.xml*
 ```xml
     <!-- Decalaramos la clase que implementa la acción de revisión de videos -->
     <bean id="addvideosubtitlesAPI" class="org.dspace.xmlworkflow.state.actions.processingaction.AddVideoSubtitles" scope="prototype"/>
