@@ -246,3 +246,6 @@ Este elemento indica una correspondencia con algún grupo o entidad en el sistem
 3. **item**
 
 ![CollectionRole explanation](http://i570.photobucket.com/albums/ss142/adornofacundo/CollectionRole_zpszx9tfuh0.png).
+
+
+Para más información, ir a la página de [Configurable Workflow](https://wiki.duraspace.org/display/DSDOC6x/Configurable+Workflow) en el wiki de DSpace.
