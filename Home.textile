@@ -39,7 +39,7 @@ CIC-Digital es el repositorio institucional de código abierto de la Comisión d
 *** Agregar un nuevo aspecto en XMLUI
 *** "Gestionar flujo de pasos en el Workflow y Submission":https://github.com/CICBA/DSpace/wiki/Gestionar-flujo-de-pasos-en-el-Workflow-y-Submission
 *** "Modificar campos del formulario de Submission":https://github.com/CICBA/DSpace/wiki/Modificar-campos-del-formulario-de-Submission
-*** Gestionar facets de búsqueda
+*** "Gestionar facets de búsqueda":https://github.com/CICBA/DSpace/wiki/Gestionar-facets-de-b%C3%BAsqueda
 *** Línea de comandos
 *** Cómo agregar un nuevo contexto de interoperabilidad OAI
 *** Cómo modificar los mensajes de email
