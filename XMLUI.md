@@ -37,7 +37,7 @@ El *sitemap* es un conjunto de documentos XML que describen como los componentes
   * Actions: No modifican el contenido del *pipeline*, ni toman decisiones sobre el flujo del mismo. En lugar de eso, realizan operaciones que podrian afectar la toma de futuras decisiones de los *matchers*
   * Readers: Pueden ser tanto el comienzo como el final de un *pipeline*. Normalmente los *pipelines* comienzan con un *generator* y terminan con un *serializer*. Los *readers* combinan estas funcionalidades y son usados tipicamente para contenido binario como imagenes.
 
-**DRI**
+##### DRI
 
 Al principio de los Pipelines, el generador crean un archivo XML base, el cual Cocoon denomina DRI (Digital Repository Interface). Este archivo tiene una estructura predefinida y se debe mantener a traves de todo el Pipeline. Los transformadores modifican el DRI dandole la estructura del requerimiento
 
