@@ -1,0 +1,1 @@
+La página de vista de un item (p.e. http://digital.cic.gba.gob.ar/handle/11746/2176) puede ser modificada mediante la modificación del archivo `dspace/modules/xmlui/src/main/webapp/themes/cicba/lib/xsl/aspect/artifactbrowser/item-view.xsl`.
