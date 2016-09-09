@@ -85,10 +85,10 @@ Para agregar nuevos pasos y modificar el flujo de ejecución hay que tener en cu
 
 #### Submission
 En este caso modificaremos el flujo normal para permitir que el usuario pueda subir conjuntamente un video y sus respectivos subtítulos (éstos podrían ser optativos). Si sólo utilizamos XMLUI, será necesario crear un _step XMLUI_ especial que reemplace al `org.dspace.app.xmlui.aspect.submission.submit.UploadStep` declarado más arriba. Para esto habría que crear , p.e., una nueva clase JAVA `org.dspace.app.xmlui.aspect.submission.submit.VideoUploadStep` que permita para los archivos de tipo video la posibilidad de anexarle un archivo de texto [WebVVT](https://en.wikipedia.org/wiki/WebVTT) en distintos idiomas. Además debemos crear otra clase JAVA `org.dspace.app.xmlui.aspect.submission.submit.VideoUploadStep` que procese los datos enviados por el usuario, genere los metadatos correspondientes y retorne algún código de estado (código que informa si la ejecución fue exitosa o no). En este paso, todos estos archivos que están relacionados podrían ser conjuntamente identificados nombrándolos de la siguiente forma:
-* el_video_original.mp4
-* el_video_original_es.mp4 (subtítulos en idioma Español) _[se agrega un flag indicando que es el idioma original del video]_
-* el_video_original_en.mp4 (subtítulos en idioma Inglés)
-* ...
+* *el_video_original.mp4*
+* *el_video_original_es.mp4* (subtítulos en idioma Español) [se agrega un flag indicando que es el idioma original del video]
+* *el_video_original_en.mp4* (subtítulos en idioma Inglés)
+* etc...
 ```xml
 <submission-process name="videos">
   <!-- ... -->  
@@ -115,10 +115,25 @@ En este caso modificaremos el flujo normal para permitir que el usuario pueda su
 ```
 En este ejemplo no se específico ninguna clase JSPUI ya que no es necesario si utilizamos la interfaz web XMLUI. Además orden de ejecución de los pasos quedó exactamente igual, ya que simplemente realizamos un reemplazo del paso original poniendo el nuevo paso inmediatamente abajo.
 
-
-_**TODO: Seguir completando**_
-
 #### Workflow
-En este caso podemos agregar acciones que permitan: verificar si el contenido de los videos son aptos para ser subidos al sitio (caso contrario rechazarlos) y otra que permita crear/corregir archivos WebVTT para los archivos de video subidos.
+Se agregará pasos con acciones que permitan: verificar si el contenido de los videos son aptos para ser subidos al sitio (caso contrario rechazarlos) y otra que permita crear/corregir archivos WebVTT para los archivos de video subidos. Para hacer ésto se cambiará el orden de ejecución de los pasos.
+
+##### Primer paso
+Como *primer paso* definiremos una evaluación del contenido de los videos, de tal forma de que se rechace el envío si es que no cumple con las políticas de contenido del repositorio. Habrá que agregar una clase JAVA `org.dspace.xmlworkflow.state.actions.processingaction.VideoReviewAction` que implemente la vista, y tendrá que permitir: 
+* visualizar los distintos videos, 
+* agregar botones que permitan "Aceptar contenido/Rechazar contenido/Cancelar revisión".
+
+Agregar la siguiente configuración en el `dspace/config/spring/api/workflow-actions.xml`
+```xml
+    <!-- Decalaramos la clase que implementa la acción de revisión de videos -->
+    <bean id="videoreviewAPI" class="org.dspace.xmlworkflow.state.actions.processingaction.VideoReviewAction" scope="prototype"/>
+  
+    <!-- Instanciamos un WorkflowActionConfig para que "levante" nuestra acción cada vez que es invocada... -->
+    <bean id="videoreview" class="org.dspace.xmlworkflow.state.actions.WorkflowActionConfig" scope="prototype">
+        <constructor-arg type="java.lang.String" value="videoreview"/>
+ 	<property name="processingAction" ref="videoreviewAPI"/>
+ 	<property name="requiresUI" value="true"/>
+    </bean>
+```
 
 _**TODO: Seguir completando**_
