@@ -8,7 +8,112 @@
 ![Facet](https://wiki.duraspace.org/download/thumbnails/45548185/Screen%20shot%202011-08-23%20at%2016.58.00.png?version=1&modificationDate=1314129630119&api=v2)
 
 La configuración de Discovery se encuentra separada en 2 archivos:
- * Configuración General: [dspace-install-dir]/config/modules/discovery.cfg [Ver](https://wiki.duraspace.org/display/DSDOC6x/Discovery#Discovery-GeneralDiscoverysettings(config/modules/discovery.cfg))
- * Configuración de la interfaz: [dspace-install-dir]/config/spring/api/discovery.xml  [Ver](https://wiki.duraspace.org/display/DSDOC6x/Discovery#Discovery-ModifyingtheDiscoveryUserInterface(config/spring/api/discovery.xml))
+ * ***Configuración General:*** [dspace-install-dir]/config/modules/discovery.cfg [Ver](https://wiki.duraspace.org/display/DSDOC6x/Discovery#Discovery-GeneralDiscoverysettings(config/modules/discovery.cfg))
+ * ***Configuración de la interfaz:*** [dspace-install-dir]/config/spring/api/discovery.xml  [Ver](https://wiki.duraspace.org/display/DSDOC6x/Discovery#Discovery-ModifyingtheDiscoveryUserInterface(config/spring/api/discovery.xml))
+
+## Ejemplos de configuraciones en discovery.xml.
+
+### No indexar ciertos metadatos.
+
+Como excluir los metadatos dc.description.provenance para items y dc.rights para comunidades/colecciones:
+
+```xml
+<property name="toIgnoreMetadataFields">
+    <map>
+        <entry>
+            <key><util:constant static-field="org.dspace.core.Constants.COMMUNITY"/></key>
+            <list>
+                <value>dc.rights</value>
+            </list>
+        </entry>
+        <entry>
+            <key><util:constant static-field="org.dspace.core.Constants.COLLECTION"/></key>
+            <list>
+                <value>dc.rights</value>
+            </list>
+        </entry>
+        <entry>
+            <key><util:constant static-field="org.dspace.core.Constants.ITEM"/></key>
+            <list>
+                <value>dc.description.provenance</value>
+            </list>
+        </entry>
+    </map>
+</property>
+```
+
+### Personalizar filtros y facets.
+
+Configurar un filtro de búsqueda que no esta incluido como facet:
+
+```xml
+<bean id="searchFilterTitle" class="org.dspace.discovery.configuration.DiscoverySearchFilter">
+    <property name="indexFieldName" value="title"/>
+    <property name="metadataFields">
+        <list>
+            <value>dc.title</value>
+        </list>
+    </property>
+</bean>
+```
+
+Las siguiente propiedades tienen como objetivo: 
+
+ * ***indexFieldName:*** Nombre del filtro de búsqueda con el que solr indexara el metadato.
+ * ***metadataFields:*** Lista de los metadatos que deben ser incluidos en el facet.
+
+Los facets extienden de los filtros de búsqueda agregando algunas propiedades como se muestra a continuación:
+
+```xml
+<bean id="searchFilterAuthor" class="org.dspace.discovery.configuration.SidebarFacetConfiguration">
+        <property name="indexFieldName" value="author"/>
+        <property name="metadataFields">
+            <list>
+                <value>dc.contributor.author</value>
+                <value>dc.creator</value>
+            </list>
+        </property>
+        <property name="facetLimit" value="10"/>
+        <property name="sortOrder" value="COUNT"/>
+        <property name="type" value="text"/>
+    </bean>
+```
+
+Notar que la clase ha cambiado de DiscoverySearchFilter a SidebarFacetConfiguration.
+
+Propiedades agregadas:
+ * ***facetLimit*** (opcional): Cantidad máxima de valores a mostrar. Por defecto "10".
+ * ***sortOrder*** (opcional): El valor de esta propiedad puede ser COUNT or VALUE.
+  * ***COUNT***: Facets serán ordenados por la cantidad de veces que aparezcan en el repositorio.
+  * ***VALUE***: Facets serán ordenados alfabeticamente.
+ * ***type***(opcional): El valor de esta propiedad puede ser "date" (para fechas) o "text" (para textos), siendo "text" el valor por defecto.
+
+### Facets jerárquicos (basados en taxonomías)
+
+Para implementar esta funcionalidad el valor del metadato debe estar compuesto por los términos divididos por un divisor. Por ejemplo "CARTOGRAPHY::PHOTOGRAMMETRY", donde Cartography y Photogrammetry son términos, dividos por "::". 
+
+El facet mostrará el nivel superior, y al cliquear en él el resto de los facets serán visualizados. 
+
+```xml
+<bean id="searchFilterSubject" class="org.dspace.discovery.configuration.HierarchicalSidebarFacetConfiguration">
+    <property name="indexFieldName" value="subject"/>
+    <property name="metadataFields">
+        <list>
+            <value>dc.subject</value>
+        </list>
+    </property>
+    <property name="sortOrder" value="COUNT"/>
+    <property name="splitter" value="::"/>
+    <property name="skipFirstNodeLevel" value="false"/>
+</bean>
+```
+
+Notar que la clase SidebarFacetConfiguration cambió a HierarchicalSidebarFacetConfiguration.
+
+***Propiedades***:
+
+ * ***splitter***: el divisor utilizado para separar nodos.
+ * ***skipFirstNodeLevel*** (opcional): Toma como valores "true" o "false" para no visualizar el nodo de nivel superior. Por defecto se selecciona "true".
+
 
 https://wiki.duraspace.org/display/DSDOC6x/Discovery
