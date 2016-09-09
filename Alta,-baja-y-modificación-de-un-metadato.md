@@ -88,25 +88,18 @@ Si el metadato será controlado usando otros plugins (Autores, jerarquias, tesau
  4. Agregar las traducciones necesarias (por lo menos el label del campo) en el archivo `dspace/modules/xmlui/src/main/webapp/i18n/messages[_XX].xml` correspondiente. El 'XX' indica el lenguaje en el que se encuentran los traducciones de un archivo en particular, p.e. 'messages_es.xml' contiene las traducciones en español.
 
 ###5. Editar los mapeos o crosswalks de metadatos
- Si corresponde, editar los archivos de mapeos ubicados en config/crosswalks para incluir el nuevo metadato en la lista de mapeos.
-
-###OAI, Google Scholar, Sword, RSS/Atom/OpenSearch,
+ Si corresponde, editar los archivos de mapeos ubicados en config/crosswalks para incluir el nuevo metadato en la lista de mapeos (OAI, Google Scholar, Sword, RSS/Atom/OpenSearch).
 
 ####XOAI
- 1. Si es necesario por directrices SNRD:
-  1. Actualizar filtros: config/modules/xoai/xoai.xml. Por ejemplo:
-         
-    ```xml
-    <Filter id="formatExistsFilter">
-        <Class>org.dspace.xoai.filter.DSpaceMetadataExistsFilter</Class>
-        <Parameter key="field">
-            <Value>dc.format</Value>
-        </Parameter>
-    </Filter>
-    ```
-  2. Actualizar referencias al campo desde los transormers en modules/xoai/transformers/*.xsl
- 
- 2. Actualizar referencias al campo desde los metadataFormats en modules/xoai/metadataFormats/*.xsl
+ 1. Si es necesario realizar las siguientes acciones:
+  1. Actualizar filtros en `config/crosswalks/oai/xoai.xml`
+  2. Aplicar transformaciones necesarias en archivos localizados en `config/crosswalks/oai/transformers/`
+  3. Agregar visualización en `config/crosswalks/oai/metadataFormats/oai_dc.xsl`. Por ejemplo, imaginemos que debemos mapear el metadato 'dcterms.title.subtitle' a 'dc.title':
+```xml
+<xsl:for-each select="doc:metadata/doc:element[@name='dcterms']/doc:element[@name='title']/doc:element[@name='subtitle']/doc:element/doc:field[@name='value']">
+   <dc:title><xsl:value-of select="." /></dc:title>
+</xsl:for-each>
+```
 
 #### Mapeos de feeds RSS/Atom/OpenSearch
 
