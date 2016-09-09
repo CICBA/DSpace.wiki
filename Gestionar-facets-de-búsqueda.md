@@ -8,8 +8,8 @@
 ![Facet](https://wiki.duraspace.org/download/thumbnails/45548185/Screen%20shot%202011-08-23%20at%2016.58.00.png?version=1&modificationDate=1314129630119&api=v2)
 
 La configuración de Discovery se encuentra separada en 2 archivos:
- * ***Configuración General:*** [dspace-install-dir]/config/modules/discovery.cfg [Ver](https://wiki.duraspace.org/display/DSDOC6x/Discovery#Discovery-GeneralDiscoverysettings(config/modules/discovery.cfg))
- * ***Configuración de la interfaz:*** [dspace-install-dir]/config/spring/api/discovery.xml  [Ver](https://wiki.duraspace.org/display/DSDOC6x/Discovery#Discovery-ModifyingtheDiscoveryUserInterface(config/spring/api/discovery.xml))
+ * **Configuración General:** [dspace-install-dir]/config/modules/discovery.cfg [Ver](https://wiki.duraspace.org/display/DSDOC6x/Discovery#Discovery-GeneralDiscoverysettings(config/modules/discovery.cfg))
+ * **Configuración de la interfaz:** [dspace-install-dir]/config/spring/api/discovery.xml  [Ver](https://wiki.duraspace.org/display/DSDOC6x/Discovery#Discovery-ModifyingtheDiscoveryUserInterface(config/spring/api/discovery.xml))
 
 ## Ejemplos de configuraciones en discovery.xml.
 
@@ -110,10 +110,20 @@ El facet mostrará el nivel superior, y al cliquear en él el resto de los facet
 
 Notar que la clase SidebarFacetConfiguration cambió a HierarchicalSidebarFacetConfiguration.
 
-***Propiedades***:
+**Propiedades**:
 
  * ***splitter***: el divisor utilizado para separar nodos.
  * ***skipFirstNodeLevel*** (opcional): Toma como valores "true" o "false" para no visualizar el nodo de nivel superior. Por defecto se selecciona "true".
 
+### Personalizar orden de los resultados de la búsqueda
+
+ **Como configurar para ordenar el metadato dc.title**
+
+```xml
+<bean id="sortTitle" class="org.dspace.discovery.configuration.DiscoverySortFieldConfiguration">
+        <property name="metadataField" value="dc.title"/>
+        <property name="type" value="text"/>
+</bean>
+```
 
 https://wiki.duraspace.org/display/DSDOC6x/Discovery
