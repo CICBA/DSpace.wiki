@@ -69,14 +69,14 @@ El **orden de ejecución** de los pasos en el Submission es estrictamente igual 
   <roles>
     <role id="Administrador_Videos_Institucionales" name="VIDEO-ADMIN" scope="repository" description="Rol asigando para las personas encargadas de gestionar los videos institucionales, principalmente a partir de la carga en la colección de 'Videos Institucionales'."/>
   </roles>
-  <step id="VIDEO-ADMIN_review" role="Administrador_Videos_Institucionales" userSelectionMethod="rejectrole">
+  <step id="VIDEO-ADMIN_review" role="Administrador_Videos_Institucionales" userSelectionMethod="claimaction">
     <actions>
       <action id="editaction"/>
     </actions>
   </step>
 </workflow>
 ```
-Esta configuración de workflow para la colección "123456789/99" sólo consta de un único paso encargado de editar los metadatos y aprobar el item enviado para su publicación.
+Esta configuración de workflow para la colección "123456789/99" sólo consta de un único paso encargado de editar los metadatos y aprobar el item enviado para su publicación. Además, debe crearse un *grupo del sistema* llamado "VIDEO-ADMIN" para que el workflow asigne al conjunto de personas vinculadas a ese grupo la ejecución del mismo. Mediante el uso del `userSelectionMethod="claimaction"` se indica que se asigne las acciones de este paso a cualquier persona perteneciente al grupo "VIDEO-ADMIN".
 
 ### Agregar nuevos pasos y alterar el flujo
 Supongamos que partimos de un flujo convencional de DSpace como el anterior, y que a éste queremos agregarle `<step>` adicionales que se encarguen de acciones específicas sobre los videos subidos, como la posibilidad de anexarle un archivo de subtítulos, verificación de contenido del video, etc.
@@ -116,24 +116,74 @@ En este caso modificaremos el flujo normal para permitir que el usuario pueda su
 En este ejemplo no se específico ninguna clase JSPUI ya que no es necesario si utilizamos la interfaz web XMLUI. Además orden de ejecución de los pasos quedó exactamente igual, ya que simplemente realizamos un reemplazo del paso original poniendo el nuevo paso inmediatamente abajo.
 
 #### Workflow
-Se agregará pasos con acciones que permitan: verificar si el contenido de los videos son aptos para ser subidos al sitio (caso contrario rechazarlos) y otra que permita crear/corregir archivos WebVTT para los archivos de video subidos. Para hacer ésto se cambiará el orden de ejecución de los pasos.
+Se agregará pasos con acciones que permitan: verificar si el contenido de los videos son aptos para ser subidos al sitio (caso contrario rechazarlos) y otra que permita crear/corregir archivos WebVTT para los archivos de video subidos. Para hacer ésto se definirá un flujo específico de ejecución.
 
-##### Primer paso
-Como *primer paso* definiremos una evaluación del contenido de los videos, de tal forma de que se rechace el envío si es que no cumple con las políticas de contenido del repositorio. Habrá que agregar una clase JAVA `org.dspace.xmlworkflow.state.actions.processingaction.VideoReviewAction` que implemente la vista, y tendrá que permitir: 
+*workflow.xml*
+```xml
+<workflow start="VIDEO-ADMIN_review" id="videos">
+  <roles>
+    <role id="Administrador_Videos_Institucionales" name="VIDEO-ADMIN" scope="repository" description="Rol asigando para las personas encargadas de gestionar los videos institucionales, principalmente a partir de la carga en la colección de 'Videos Institucionales'."/>
+  </roles>
+  <step id="VIDEO-ADMIN_review" role="Administrador_Videos_Institucionales" userSelectionMethod="claimaction">
+    <alternativeOutcome>
+        <step status="1234">reject_videos</step>
+    </alternativeOutcome>
+    <actions>
+      <action id="videoreview"/>
+      <action id="addvideosubtitles"/>
+      <action id="editaction"/>
+    </actions>
+  </step>
+
+  <step id="reject_videos" role="Administrador_Videos_Institucionales" userSelectionMethod="claimaction">
+    <actions>
+       <action id="videomarkandreject"/>
+    </actions>
+  </step>
+</workflow>
+```
+
+##### Primer acción `videoreview`
+Como *primer acción* definiremos una evaluación del contenido de los videos, de tal forma de que se rechace el envío si es que no cumple con las políticas de contenido del repositorio. Habrá que agregar una clase JAVA `org.dspace.app.xmlui.aspect.xmlworkflow.actions.processingaction.VideoReviewAction` que implemente la vista, y tendrá que permitir: 
 * visualizar los distintos videos, 
-* agregar botones que permitan "Aceptar contenido/Rechazar contenido/Cancelar revisión".
+* añadir botones que permitan "Aceptar contenido/Rechazar contenido/Cancelar revisión".
 
-Agregar la siguiente configuración en el `dspace/config/spring/api/workflow-actions.xml`
+Agregar la siguiente configuración en el archivo de beans `dspace/config/spring/xmlui/workflow-actions-xmlui.xml`
+```xml
+  <bean id="videoreview_xmlui" class="org.dspace.app.xmlui.aspect.xmlworkflow.actions.processingaction.VideoReviewAction"/>
+```
+Además se tendrá que crear otra clase JAVA `org.dspace.xmlworkflow.state.actions.processingaction.VideoReviewAction` que procese los datos enviados por el revisor. Se añadirá la siguiente configuración en el archivo de beans `dspace/config/spring/api/workflow-actions.xml`
 ```xml
     <!-- Decalaramos la clase que implementa la acción de revisión de videos -->
     <bean id="videoreviewAPI" class="org.dspace.xmlworkflow.state.actions.processingaction.VideoReviewAction" scope="prototype"/>
   
     <!-- Instanciamos un WorkflowActionConfig para que "levante" nuestra acción cada vez que es invocada... -->
     <bean id="videoreview" class="org.dspace.xmlworkflow.state.actions.WorkflowActionConfig" scope="prototype">
-        <constructor-arg type="java.lang.String" value="videoreview"/>
- 	<property name="processingAction" ref="videoreviewAPI"/>
- 	<property name="requiresUI" value="true"/>
+         <constructor-arg type="java.lang.String" value="videoreview"/>
+         <property name="processingAction" ref="videoreviewAPI"/>
+         <property name="requiresUI" value="true"/>
     </bean>
 ```
+Esta acción retornará distintos códigos de estado según la ejecución: "0" si se aprobaron todos los videos, "1234" si se verifica que algunos de los videos no es apto y se debe rechazar.
 
+##### Segunda acción `addvideosubtitles`
+Como *segunda acción* se definirá una página que brinde la posibilidad de: reproducir los videos subidos, crear o corregir subtítulos en distintos idiomas, verificar que los subtítulos estén correctamente alineados en el tiempo. Para realizar ésto podríamos usar la librería JavaScript [video.js](http://docs.videojs.com/) para manipular fácilmente video y subtítulos en una página HTML (como se ve en este [ejemplo](http://docs.videojs.com/docs/examples/simple-embed/index.html)).
+
+Para ésto se realizarán las configuraciones necesarias en los archivos correspondientes:
+**workflow-actions-xmlui.xml**
+```xml
+  <bean id="addvideosubtitles_xmlui" class="org.dspace.app.xmlui.aspect.xmlworkflow.actions.processingaction.AddVideoSubtitles"/>
+```
+**workflow-actions.xml**
+```xml
+    <!-- Decalaramos la clase que implementa la acción de revisión de videos -->
+    <bean id="addvideosubtitlesAPI" class="org.dspace.xmlworkflow.state.actions.processingaction.AddVideoSubtitles" scope="prototype"/>
+  
+    <!-- Instanciamos un WorkflowActionConfig para que "levante" nuestra acción cada vez que es invocada... -->
+    <bean id="addvideosubtitles" class="org.dspace.xmlworkflow.state.actions.WorkflowActionConfig" scope="prototype">
+         <constructor-arg type="java.lang.String" value="addvideosubtitles"/>
+         <property name="processingAction" ref="addvideosubtitlesAPI"/>
+         <property name="requiresUI" value="true"/>
+    </bean>
+```
 _**TODO: Seguir completando**_
