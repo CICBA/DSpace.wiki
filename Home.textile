@@ -35,8 +35,10 @@ CIC-Digital es el repositorio institucional de código abierto de la Comisión d
 *** "i18n":https://github.com/CICBA/DSpace/wiki/Internacionalización-(i18n)
 ** Operaciones comunes
 *** "Alta, baja y modificación de un metadato":https://github.com/CICBA/DSpace/wiki/Alta,-baja-y-modificaci%C3%B3n-de-un-metadato
-*** Modificación de la vista en XMLUI
-*** Agregar un nuevo aspecto en XMLUI
+*** XMLUI
+**** Modificar la vista del item (item-view)
+**** Modificar la vista de resultados de discovery
+**** Agregar un nuevo aspecto
 *** "Gestionar flujo de pasos en el Workflow y Submission":https://github.com/CICBA/DSpace/wiki/Gestionar-flujo-de-pasos-en-el-Workflow-y-Submission
 *** "Modificar campos del formulario de Submission":https://github.com/CICBA/DSpace/wiki/Modificar-campos-del-formulario-de-Submission
 *** "Gestionar facets de búsqueda":https://github.com/CICBA/DSpace/wiki/Gestionar-facets-de-b%C3%BAsqueda
