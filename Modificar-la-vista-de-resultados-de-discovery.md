@@ -1,6 +1,6 @@
 Los resultados de Discovery se visualizan al realizar una búsqueda en **/discovery?query=<término de búsqueda>**.
 
-#### Modificar vista de los resultados
+#### Visualización de los resultados
 Los visualización de los resultados de Discovery es realizada por el archivo [dspace/modules/xmlui/src/main/webapp/themes/cicba/lib/xsl/aspect/artifactbrowser/discovery.xsl](https://github.com/CICBA/DSpace/blob/dspace-cic-6.0-rc2.2/dspace/modules/xmlui/src/main/webapp/themes/cicba/lib/xsl/aspect/artifactbrowser/discovery.xsl).
 
 ![Firebug resultados discovery](http://i570.photobucket.com/albums/ss142/adornofacundo/resultados_discovery_fuente_zpsjphtlz7g.png)
@@ -51,3 +51,30 @@ En el DRI resultante se muestran todos los metadatos de los items que coinciden 
 ![DRI - resultados Discovery](http://i570.photobucket.com/albums/ss142/adornofacundo/discovery_resultados_DRI_zpswovkywrx.png) 
 
 
+##### Agregar un metadato a los resultados
+Para agregar un metadato a los resultados de búsqueda debemos:
+1. Localizar el `<xsl:template name="itemSummaryList">` en el archivo `discovery.xsl` de nuestro tema .
+2. Agregar el campo en cuestión respetando la estructura del *grid-system*.
+
+P.e. agregaremos el metadato **cic.lugarDesarrollo** agregando en el template el siguiente código:
+```xml
+  <xsl:template name="itemSummaryList">
+        <!-- ... --->
+        <div class="col-md-12">
+            	<!-- cic.lugarDesarrollo -->
+            	<div class="row discovery-metadata-cic_lugarDeDesarrollo">
+	                <xsl:if test="dri:list[@n=(concat($handle, ':cic.lugarDesarrollo')) and descendant::text()]">
+	                    <xsl:call-template name="renderDiscoveryField">
+	            	        <xsl:with-param name="value">
+	                            <xsl:value-of select="dri:list[@n=(concat($handle, ':cic.lugarDesarrollo'))]/dri:item[position()=1]/text()" />
+	        	            </xsl:with-param>
+	    	                <xsl:with-param name="classname" select="'metadata-cic_lugarDeDesarrollo'"/>
+		                </xsl:call-template>
+	                </xsl:if>
+                </div>
+            </div>
+   </xsl:template>       
+```
+Tal como se ve en la imagen inferior, el metadato se agregó al final de cada resultado y, mediante algunas modificaciones de CSS, se visualiza con un fondo celeste.
+
+![campo agregado discovery](http://i570.photobucket.com/albums/ss142/adornofacundo/resultados_discovery_modificados_zpsav9nza3a.png)
