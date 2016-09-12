@@ -19,3 +19,5 @@ Y también en inglés en la página 'hello_world_en.xhtml'
     <h4>¡Hello world!</h4>
 </div>
 ```
+
+> **NOTA**: la opción de internacionalización sólo esta disponible en CIC-Digital gracias a las cambios en commit [97b1558921803be92115d4843a55ffb6945f2d3a](https://github.com/CICBA/DSpace/commit/97b1558921803be92115d4843a55ffb6945f2d3a).
