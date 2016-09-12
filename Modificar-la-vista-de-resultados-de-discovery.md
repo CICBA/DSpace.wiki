@@ -51,7 +51,7 @@ En el DRI resultante se muestran todos los metadatos de los items que coinciden 
 ![DRI - resultados Discovery](http://i570.photobucket.com/albums/ss142/adornofacundo/discovery_resultados_DRI_zpswovkywrx.png) 
 
 
-##### Agregar un metadato a los resultados
+#### Agregar un metadato a los resultados
 Para agregar un metadato a los resultados de búsqueda debemos:
 1. Localizar el `<xsl:template name="itemSummaryList">` en el archivo `discovery.xsl` de nuestro tema .
 2. Agregar el campo en cuestión respetando la estructura del *grid-system*.
