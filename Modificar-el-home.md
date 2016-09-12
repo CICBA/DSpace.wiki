@@ -6,6 +6,7 @@ Para modificar la página de inicio o *home* de la aplicación, es necesario:
 
 Por ejemplo, imaginemos que queremos agregar un Carousel de redes sociales utilizando Bootstrap, entonces agregamos el siguiente fragmento de código en el template:
 
+**html-body-content.xsl**
 ```xml
 <xsl:template name="buildHome">
    <!-- ... -->
