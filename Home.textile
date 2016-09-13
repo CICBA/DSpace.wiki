@@ -43,6 +43,9 @@ CIC-Digital es el repositorio institucional de código abierto de la Comisión d
 **** "Cómo visualizar el contenido del DRI":https://github.com/CICBA/DSpace/wiki/Cómo-visualizar-el-contenido-del-DRI
 **** Agregar un nuevo aspecto
 *** "Gestionar flujo de pasos en el Workflow y Submission":https://github.com/CICBA/DSpace/wiki/Gestionar-flujo-de-pasos-en-el-Workflow-y-Submission
+**** Activar/Desactivar Embargo Simple
+**** Activar/Desactivar Embargo Avanzado
+**** Activar/Desactivar uso de Licencias CC
 *** "Modificar campos del formulario de Submission":https://github.com/CICBA/DSpace/wiki/Modificar-campos-del-formulario-de-Submission
 *** "Gestionar facets de búsqueda":https://github.com/CICBA/DSpace/wiki/Gestionar-facets-de-b%C3%BAsqueda
 *** Línea de comandos
