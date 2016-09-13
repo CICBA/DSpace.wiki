@@ -116,7 +116,11 @@ En este caso modificaremos el flujo normal para permitir que el usuario pueda su
 En este ejemplo no se específico ninguna clase JSPUI ya que no es necesario si utilizamos la interfaz web XMLUI. Además orden de ejecución de los pasos quedó exactamente igual, ya que simplemente realizamos un reemplazo del paso original poniendo el nuevo paso inmediatamente abajo.
 
 #### Workflow
-Se agregará pasos con acciones que permitan: verificar si el contenido de los videos son aptos para ser subidos al sitio (caso contrario rechazarlos) y otra que permita crear/corregir archivos WebVTT para los archivos de video subidos. Para hacer ésto se definirá un flujo específico de ejecución.
+Se agregará pasos con acciones que permitan:
+* Verificar si el contenido de los videos son aptos para ser subidos al sitio (caso contrario rechazarlos) 
+* Crear/corregir archivos WebVTT para los archivos de video subidos.
+
+Para hacer ésto se definirá un flujo específico de ejecución.
 
 *workflow.xml*
 ```xml
