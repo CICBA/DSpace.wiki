@@ -13,5 +13,5 @@ policy_id | resource_type_id | resource_id | action_id | start_date | end_date |
 Esta Resource Policy dice lo siguiente:
 > El grupo **Anonymous** (1a93579f-b8dc-XXXX-YYYY-b7fe91083763) tendrá permiso de [LECTURA](https://github.com/CICBA/DSpace/blob/dspace-cic-6.0-rc2.2/dspace-api/src/main/java/org/dspace/core/Constants.java#L75) sobre el DSpaceObject con id '47140beb-2650-AAAA-BBBB-28d0b1ee3b98' a partir del día **2017-06-29**.
 
-Previa a la fecha indicada, el acceso está restringido a cualquier Anonymoys que entre a DSpace.
+Previa a la fecha indicada, el acceso está restringido a cualquier Anonymous que entre a DSpace.
 
