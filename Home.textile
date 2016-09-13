@@ -30,7 +30,7 @@ CIC-Digital es el repositorio institucional de código abierto de la Comisión d
 *** OAI 2.1
 *** Estadísticas
 *** Discovery
-*** Embargo
+*** "Embargo":https://github.com/CICBA/DSpace/wiki/Embargo
 *** "Authority Management":https://github.com/CICBA/DSpace/wiki/Authority-Management
 *** "i18n":https://github.com/CICBA/DSpace/wiki/Internacionalización-(i18n)
 ** Operaciones comunes
