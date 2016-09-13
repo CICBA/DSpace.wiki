@@ -19,15 +19,15 @@ Cocoon esta diseñado alrededor del concepto de SOC (separación de preocupacion
 El principio de SOC es realizado a través de COMPONENTES. Estos son operaciones que unidas forman los PIPELINES. Varios son los componentes utilizados (MATCHERS, GENERATORS, TRANSFORMERS, SERIALIZER, SELECTORS, VIEWS, READERS and ACTIONS). Dichos componentes no interactúan entre sí. Sin embargo su interacción es guiada por su contructor, el cual en la mayoría de los casos es el SITEMAP, el cual define más abajo
 
 
-**Pipelines**
+##### Pipelines
 
 *Pipeline* es el concepto fundamental de Cocoon. Cuando un request ingresa en el *pipeline*, varios componentes transforman el contenido en cada nivel hasta que se alcanza el final del pipeline, donde el contenido es transmitido al usuario.
 
-**Sitemap**
+##### Sitemap
 
 El *sitemap* es un conjunto de documentos XML que describen como los componentes de Cocoon se configuran. El *sitemap* se divide en dos grandes secciones: la sección de definición de componentes, la cual describe cada tipo de componente, y la seccion del *pipeline*, que define como estos componentes se organizan.
 
-**Tipos de contenidos**
+##### Tipos de contenidos
 
   * Generators: crean un flujo de eventos SAX para ser procesados por otros componentes
   * Transformers: Toman un flujo de eventos SAX y lo procesan, a este flujo se le puede añadir o quitar contenido del pipeline. El *transformer* mas comun es XSLT.
@@ -42,14 +42,14 @@ El *sitemap* es un conjunto de documentos XML que describen como los componentes
 Al principio de los Pipelines, el generador crean un archivo XML base, el cual Cocoon denomina DRI (Digital Repository Interface). Este archivo tiene una estructura predefinida y se debe mantener a traves de todo el Pipeline. Los transformadores modifican el DRI dandole la estructura del requerimiento
 
 
-**Themes**
+##### Themes
 
 Los *themes* estilizan el contenido del DRI para mostrarlo de forma que se ajuste al usuario. Los *themes* son implementados como planillas XSL aplicadas a multiples elementos del contenido del pipeline.
 
 (dspace/target/[directorio build]/webapps/xmlui/themes/[tema])
 
 
-**Aspects**
+##### Aspects
 
 Los *aspects* de Cocoon son un arreglo de componentes (*transformers, actions, matchers*, etc) que implementan un conjunto de la funcionalidad del sistema. estos *aspects* se combinan para generar toda la funcionalidad de Mankakin. Estos *aspects* son encadenados entre ellos para cada contenido dentro de la pagina que genera el sistema, cada aspecto tiene la posibilidad de agregar su propio contenido a la pagina.
 
