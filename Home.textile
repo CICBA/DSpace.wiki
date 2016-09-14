@@ -47,6 +47,14 @@ CIC-Digital es el repositorio institucional de código abierto de la Comisión d
 **** Activar/Desactivar Embargo Avanzado
 **** Activar/Desactivar uso de Licencias CC
 *** "Modificar campos del formulario de Submission":https://github.com/CICBA/DSpace/wiki/Modificar-campos-del-formulario-de-Submission
+**** "Agregar un nuevo campo":https://github.com/CICBA/DSpace/wiki/Modificar-campos-del-formulario-de-Submission#agregar-campo
+**** "Restringir por tipología documental":https://github.com/CICBA/DSpace/wiki/Modificar-campos-del-formulario-de-Submission#restringir-a-una-tipolog%C3%ADa-documental-en-particular
+**** "Hacer un campo obligatorio":https://github.com/CICBA/DSpace/wiki/Modificar-campos-del-formulario-de-Submission#configurar-obligatoriedad-del-campo
+**** "Configurar visibilidad durante el Submission y Workflow":https://github.com/CICBA/DSpace/wiki/Modificar-campos-del-formulario-de-Submission#configurar-carga-para-usuario-de-submission-y-workflow
+**** "Hacer un campo repetible":https://github.com/CICBA/DSpace/wiki/Modificar-campos-del-formulario-de-Submission#configurar-campo-para-que-sea-repetible
+**** "Agregar selector de lenguaje":https://github.com/CICBA/DSpace/wiki/Modificar-campos-del-formulario-de-Submission#permitir-seleccionar-el-lenguaje-relativo-al-metadato
+**** "Configurar campo como &lt;select&gt;":https://github.com/CICBA/DSpace/wiki/Modificar-campos-del-formulario-de-Submission#seleccionar-valores-de-una-lista-desplegable
+**** "Configurar authority":https://github.com/CICBA/DSpace/wiki/Modificar-campos-del-formulario-de-Submission#hacer-el-campo-controlado-por-autoridad
 *** "Gestionar facets de búsqueda":https://github.com/CICBA/DSpace/wiki/Gestionar-facets-de-b%C3%BAsqueda
 *** Línea de comandos
 **** Agregar un nuevo usuario
