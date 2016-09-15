@@ -179,3 +179,4 @@ El estándar NDLTD define 3 valores para este metadato. Con la intención de evi
 ```
 
 ### Hacer el campo controlado por autoridad
+--> TODO <-- !!!!
