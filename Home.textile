@@ -29,6 +29,8 @@ CIC-Digital es el repositorio institucional de código abierto de la Comisión d
 **** Workflow en CIC-Digital
 *** OAI 2.1
 *** "Estadísticas":https://github.com/CICBA/DSpace/wiki/Estad%C3%ADsticas
+**** "Google Analytics":https://github.com/CICBA/DSpace/wiki/Estadísticas#google-analytics
+**** "Solr Statistics":https://github.com/CICBA/DSpace/wiki/Estadísticas#estadisticas-de-solr
 *** Discovery
 *** "Embargo":https://github.com/CICBA/DSpace/wiki/Embargo
 *** "Authority Management":https://github.com/CICBA/DSpace/wiki/Authority-Management
