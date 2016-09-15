@@ -66,4 +66,4 @@ CIC-Digital es el repositorio institucional de código abierto de la Comisión d
 **** Testear configuración de email
 **** "Cronjobs [backup AIP, backup BBDD, media-filters, indexación Discovery-OAI, sub-daily, checker, checksum-checker]":https://github.com/CICBA/DSpace/wiki/Cronjobs-(backup-AIP,-backup-BBDD,-media-filters,-indexación-Discovery-OAI,-sub-daily,-checker,-checksum-checker)
 *** Cómo agregar un nuevo contexto de interoperabilidad OAI
-*** Cómo modificar los mensajes de email
+*** "Cómo modificar los mensajes de email":https://github.com/CICBA/DSpace/wiki/Cómo-modificar-los-mensajes-de-email
