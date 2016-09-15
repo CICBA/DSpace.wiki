@@ -59,3 +59,7 @@ Paralelamente se cuenta con un módulo de estadísticas provisto por Apache SOLR
 La forma mas sencilla de utilizarlo es ingresando a la dirección del servidor de SOLR (indicada en la propiedad solr.server del archivo de configuración local.cfg) donde se provee una interfaz relativamente amigable para realizar las consultas
 
 ![](http://i570.photobucket.com/albums/ss142/adornofacundo/solrExample_zpslphhu8ey.png)
+
+DSpace provee una herramienta para interactuar con las estadísticas de SOLR, el uso esta herramienta esta especificado en 
+
+https://wiki.duraspace.org/display/DSDOC4x/Managing+Usage+Statistics
