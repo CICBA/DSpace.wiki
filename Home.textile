@@ -35,6 +35,9 @@ CIC-Digital es el repositorio institucional de código abierto de la Comisión d
 *** "Embargo":https://github.com/CICBA/DSpace/wiki/Embargo
 *** "Authority Management":https://github.com/CICBA/DSpace/wiki/Authority-Management
 *** "i18n":https://github.com/CICBA/DSpace/wiki/Internacionalización-(i18n)
+*** "Groupos":https://github.com/CICBA/DSpace/wiki/Grupos-en-DSpace
+**** "Anonymous y Administrator":https://github.com/CICBA/DSpace/wiki/Grupos-en-DSpace#anonymous-y-administrator
+**** "CIC-ADMIN":https://github.com/CICBA/DSpace/wiki/Grupos-en-DSpace#cic-admin
 ** Operaciones comunes
 *** "Alta, baja y modificación de un metadato":https://github.com/CICBA/DSpace/wiki/Alta,-baja-y-modificaci%C3%B3n-de-un-metadato
 *** XMLUI
