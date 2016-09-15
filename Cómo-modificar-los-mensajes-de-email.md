@@ -30,8 +30,8 @@ CIC-Digital
 ```
 
 ### Personalizar `change_password_es`
-1. Abrir en editor el archivo `dspace/config/emails/change_password_es`
-2. Cambiar el mensaje por el siguiente texto:
+* Abrir en editor el archivo `dspace/config/emails/change_password_es`
+* Cambiar el mensaje por el siguiente texto:
 ```properties
 # Email sent to DSpace users when they forget their password.
 #
@@ -50,4 +50,4 @@ Si usted no ha solicitado un cambio de contraseña, ignore este mensaje. Disculp
 
 CIC-Digital
 ```
-3. Recompilar la aplicación.
+* Recompilar la aplicación.
