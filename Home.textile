@@ -39,6 +39,10 @@ CIC-Digital es el repositorio institucional de código abierto de la Comisión d
 **** "Anonymous y Administrator":https://github.com/CICBA/DSpace/wiki/Grupos-en-DSpace#anonymous-y-administrator
 **** "CIC-ADMIN":https://github.com/CICBA/DSpace/wiki/Grupos-en-DSpace#cic-admin
 ** Operaciones comunes
+*** ACTUALIZAR APLICACIÓN
+**** Recompilación [maven]
+**** Actualización de código [ant]
+**** Eliminar archivos innecesarios [maven &amp; ant]
 *** "Alta, baja y modificación de un metadato":https://github.com/CICBA/DSpace/wiki/Alta,-baja-y-modificaci%C3%B3n-de-un-metadato
 *** XMLUI
 **** "Modificar la vista del item (item-view)":https://github.com/CICBA/DSpace/wiki/Modificar-la-vista-del-item-(item-view)
