@@ -1,3 +1,2 @@
 #Embargo Simple
 
-#Embargo avanzado
