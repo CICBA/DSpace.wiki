@@ -9,8 +9,8 @@ Para habilitar el uso de licencias CC basta con descomentar el step _CCLicenseSt
   <heading>submit.progressbar.CClicense</heading>
   <processing-class>org.dspace.submit.step.CCLicenseStep</processing-class>
   <jspui-binding>org.dspace.app.webui.submit.step.JSPCCLicenseStep</jspui-binding>
-          <xmlui-binding>org.dspace.app.xmlui.aspect.submission.submit.CCLicenseStep</xmlui-binding>
-          <workflow-editable>false</workflow-editable>
+  <xmlui-binding>org.dspace.app.xmlui.aspect.submission.submit.CCLicenseStep</xmlui-binding>
+  <workflow-editable>false</workflow-editable>
 </step>
 ```
 
