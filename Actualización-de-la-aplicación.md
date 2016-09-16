@@ -39,6 +39,7 @@ Luego de una exitosa ejecución, tendremos en nuestro directorio [${dspace.dir}]
 
 #### (Opcional) Liberar espacio luego de la instalación
 Al ejecutar `ant update`, una de las sub-tareas que realiza durante su ejecución es realizar un `backup` de algunos directorios que estaban en el directorio de instalación (lib.bak-*, etc.bak-*, webapps.bak-*, bin.bak-*). A medida que realizamos varias actualizaciones mediante `ant`, se van generando de forma acumulativa ya que corresponden a distintas fechas, y van ocupando un excesivo espacio.
+
 En un **entorno de producción**, los backups son útiles por si algo sale mal durante el proceso de actualización, ya que podemos reutilizarlos para volver hacia atrás y solventar cualquier inconveniente rápidamente. En cambio, en un **entorno de desarrollo**, los backups lo único que hacen es ocupar espacio útil.
 
 Para eliminar estos directorios de backup ejecutar:
