@@ -42,7 +42,7 @@ CIC-Digital es el repositorio institucional de código abierto de la Comisión d
 *** "Actualizar aplicación":https://github.com/CICBA/DSpace/wiki/Actualización-de-la-aplicación
 **** "Recompilación [maven]":https://github.com/CICBA/DSpace/wiki/Actualización-de-la-aplicación#recompilar-c%C3%B3digo-mediante-mvn
 **** "Instalación [ant]":https://github.com/CICBA/DSpace/wiki/Actualización-de-la-aplicación#instalar-el-c%C3%B3digo-de-dspace-mediante-ant
-**** Eliminar archivos innecesarios [maven &amp; ant]
+**** "Liberar espacio":https://github.com/CICBA/DSpace/wiki/Actualización-de-la-aplicación#opcional-liberar-espacio-luego-de-la-instalaci%C3%B3n
 *** "Alta, baja y modificación de un metadato":https://github.com/CICBA/DSpace/wiki/Alta,-baja-y-modificaci%C3%B3n-de-un-metadato
 *** XMLUI
 **** "Modificar la vista del item (item-view)":https://github.com/CICBA/DSpace/wiki/Modificar-la-vista-del-item-(item-view)
