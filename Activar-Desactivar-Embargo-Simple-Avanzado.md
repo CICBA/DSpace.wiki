@@ -41,3 +41,5 @@ Mediante el embargo simple se puede definir un embargo ligado a una fecha espec√
 #Embargo avanzado
 
 El embargo avanzado est√° orientado a usuarios con conocimiento de los grupos de DSpace y como funcionan las Resource Policies. Este embargo le da la posibilidad al usuario de manejar las Policies de forma manual estableciendo politicas de embargo mas refinadas
+
+https://wiki.duraspace.org/display/DSDOC6x/Embargo#Embargo-SimpleEmbargoSettings
