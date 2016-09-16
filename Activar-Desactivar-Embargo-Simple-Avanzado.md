@@ -12,27 +12,26 @@ El embargo se puede aplicar tanto a nivel de ítem (_AccessStep_) como de bitstr
 
 Estas son las secciónes del archivo que son necesarias modificar, descomentando los _step_ que se deseen integrar al workflow
 
- `<!--Step 3 will be to Manage Item access.`
-        `<step>`
-            `<heading>submit.progressbar.access</heading>`
-            `<processing-class>org.dspace.submit.step.AccessStep</processing-class>`
-            `<jspui-binding>org.dspace.app.webui.submit.step.JSPAccessStep</jspui-binding>`
-            `<xmlui-binding>org.dspace.app.xmlui.aspect.submission.submit.AccessStep</xmlui-binding>`
-            `<workflow-editable>true</workflow-editable>`
-        `</step>`
- `-->`
-  
- `<!-- Step 4 Upload Item with Embargo Features (not supported in JSPUI)`
-             `to enable this step, please make sure to comment-out the previous step "UploadStep"`
-        `<step>`
-            `<heading>submit.progressbar.upload</heading>`
-            `<processing-class>org.dspace.submit.step.UploadWithEmbargoStep</processing-class>`
-            `<jspui-binding>org.dspace.app.webui.submit.step.JSPUploadWithEmbargoStep</jspui-binding>`
-            `<xmlui-binding>org.dspace.app.xmlui.aspect.submission.submit.UploadWithEmbargoStep</xmlui-binding>`
-            `<workflow-editable>true</workflow-editable>`
-        `</step>`
- `-->`
-
+```xml
+<!--Step 3 will be to Manage Item access.-->
+<step>
+  <heading>submit.progressbar.access</heading>
+  <processing-class>org.dspace.submit.step.AccessStep</processing-class>
+  <jspui-binding>org.dspace.app.webui.submit.step.JSPAccessStep</jspui-binding>
+  <xmlui-binding>org.dspace.app.xmlui.aspect.submission.submit.AccessStep</xmlui-binding>
+  <workflow-editable>true</workflow-editable>
+</step>
+ 
+<!-- Step 4 Upload Item with Embargo Features (not supported in JSPUI)
+to enable this step, please make sure to comment-out the previous step "UploadStep"-->
+<step>
+  <heading>submit.progressbar.upload</heading>
+  <processing-class>org.dspace.submit.step.UploadWithEmbargoStep</processing-class>
+  <jspui-binding>org.dspace.app.webui.submit.step.JSPUploadWithEmbargoStep</jspui-binding>
+  <xmlui-binding>org.dspace.app.xmlui.aspect.submission.submit.UploadWithEmbargoStep</xmlui-binding>
+  <workflow-editable>true</workflow-editable>
+</step>
+```
 
 #Embargo simple
 
