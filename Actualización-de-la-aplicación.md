@@ -1,0 +1,38 @@
+Como se vió en la sección [Instalación de CIC-Digital de forma local](https://github.com/CICBA/DSpace/wiki/Instalaci%C3%B3n-de-CIC-Digital-de-forma-local), durante el proceso de instalación, `mvn` y `ant` son dos potentes herramientas utilizadas para compilar código, manejar dependencias hacia librerías, crear directorios de instalación, mover archivos, etc. 
+
+Los pasos básicos para compilar toda la aplicación en nuestro **entorno de desarrollo** son los siguientes:
+> **NOTA**: si se utiliza este procedimiento en un _entorno de producción_, previamente debe hacerse un **backup** de la base de datos.
+
+1- Ejecutar `mvn`.
+```
+cd [DSpace-SRC]
+mvn clean package
+```
+2- Ejecutar `ant`.
+```
+cd [DSpace-SRC]/dspace/target/dspace-installer
+ant update
+```
+
+#### Recompilar código mediante `mvn`
+
+Para hacer visible cualquier cambio realizado sobre el proyecto DSpace que vayamos realizando durante el desarrollo, es necesario recompilar la aplicación utilizando la herramiento de linea de comandos llamada `mvn`.
+A grandes rasgos, la forma más sencilla de compilar toda la aplicación es:
+```properties
+#Nos movemos al directorio padre 
+cd [DSpace-SRC]
+mvn clean package
+```
+La ejecución de este comando se encarga, entre otras cosas, de lo siguiente:
+* Verificar la sintaxis de los archivos de cada proyecto.
+* Compilar las clases de cada proyecto en archivos `*.class` bajo el directorio `[proyecto]/target`
+* Generar, en cada proyecto, un paquete `.jar` que contiene todo el proyecto empaquetado. Generalmente, estos paquetes pueden ser utilizados por otros proyectos que tengan como dependencia el código del proyecto actual (p.e. el proyecto _dspace-xmlui_ tiene como dependencia el proyecto _dspace-api_).
+
+#### Instalar el código de DSpace mediante `ant`
+Luego de compilar el código, se creará el directorio `[DSpace-SRC]/dspace/target/dspace-installer` que contiene los archivos necesarios para instalar DSpace en nuestro sistema. En especial, se encuentra el archivo `build.xml` que contiene la definición de las tareas necesarias para que `ant` instale DSpace. Para ésto, debemos ejecutar lo siguiente:
+```properties
+# Movernos al directorio del instalador
+cd [DSpace-SRC]/dspace/target/dspace-installer
+ant update
+```
+Luego de una exitosa ejecución, tendremos en nuestro directorio [${dspace.dir}](https://github.com/CICBA/DSpace/blob/master/dspace/config/dspace.cfg#L21-L23) (generalmente `[DSpace-SRC]/install`) todo el código correctamente instalado.
