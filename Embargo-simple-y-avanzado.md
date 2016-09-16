@@ -10,7 +10,7 @@ Para habilitar el embargo es necesario adaptar el archivo item-submission.xml ub
 
 El embargo se puede aplicar tanto a nivel de ítem (_AccessStep_) como de bitstream (_UploadWithEmbargoStep_) (Si se habilita este _step_ es necesario deshabilitar el _UploadStep_ que esta habilitado por defecto).
 
-Estas son las secciónes del archivo que son necesarias modificar, descomentando los _step_ que se deseen integrar al workflow
+Estas son las secciónes del archivo que son necesarias modificar, descomentando los _step_ que se deseen integrar al submission
 
 ```xml
 <!--Step 3 will be to Manage Item access.-->
