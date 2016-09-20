@@ -44,7 +44,7 @@ Como excluir los metadatos dc.description.provenance para items y dc.rights para
 
 ### Personalizar filtros y facets.
 
-Configurar un filtro de búsqueda que no esta incluido como facet:
+Configurar un filtro de búsqueda que no está incluido como facet:
 
 ```xml
 <bean id="searchFilterTitle" class="org.dspace.discovery.configuration.DiscoverySearchFilter">
