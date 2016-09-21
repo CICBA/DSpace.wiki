@@ -81,14 +81,6 @@ Los facets extienden de los filtros de búsqueda agregando algunas propiedades c
 </bean>
 ```
 
-Notar que la clase ha cambiado de DiscoverySearchFilter a SidebarFacetConfiguration.
-
-Propiedades agregadas:
- * ***facetLimit*** (opcional): Cantidad máxima de valores a mostrar. Por defecto "10".
- * ***sortOrder*** (opcional): El valor de esta propiedad puede ser COUNT or VALUE.
-  * ***COUNT***: Facets serán ordenados por la cantidad de veces que aparezcan en el repositorio.
-  * ***VALUE***: Facets serán ordenados alfabeticamente.
- * ***type***(opcional): El valor de esta propiedad puede ser "date" (para fechas) o "text" (para textos), siendo "text" el valor por defecto.
 
 ### Facets jerárquicos (basados en taxonomías)
 
