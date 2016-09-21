@@ -65,18 +65,20 @@ Las siguiente propiedades tienen como objetivo:
 Los facets extienden de los filtros de búsqueda agregando algunas propiedades como se muestra a continuación:
 
 ```xml
-<bean id="searchFilterAuthor" class="org.dspace.discovery.configuration.SidebarFacetConfiguration">
-        <property name="indexFieldName" value="author"/>
-        <property name="metadataFields">
-            <list>
-                <value>dc.contributor.author</value>
-                <value>dc.creator</value>
-            </list>
-        </property>
-        <property name="facetLimit" value="10"/>
-        <property name="sortOrder" value="COUNT"/>
-        <property name="type" value="text"/>
-    </bean>
+<bean id="searchFilterAuthor" class="org.dspace.discovery.configuration.DiscoverySearchFilterFacet">
+    <property name="indexFieldName" value="author"/>
+    <property name="metadataFields">
+        <list>
+            <value>dcterms.creator.author</value>
+            <value>dcterms.creator.compilator</value>
+            <value>dcterms.creator.corporate</value>
+            <value>dcterms.creator.editor</value>
+        </list>
+    </property>
+    <property name="facetLimit" value="10"/>
+    <property name="sortOrderSidebar" value="COUNT"/>
+    <property name="sortOrderFilterPage" value="COUNT"/>
+</bean>
 ```
 
 Notar que la clase ha cambiado de DiscoverySearchFilter a SidebarFacetConfiguration.
