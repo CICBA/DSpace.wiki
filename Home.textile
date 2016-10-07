@@ -25,6 +25,7 @@ CIC-Digital es el repositorio institucional de código abierto de la Comisión d
 ** Prácticas y formas de trabajo
 ** Módulos principales
 *** "XMLUI":https://github.com/CICBA/DSpace/wiki/XMLUI
+**** "Mirage2":https://github.com/CICBA/DSpace/wiki/Mirage2
 *** "Submission y Workflow":https://github.com/CICBA/DSpace/wiki/Submission-y-Workflow
 **** Workflow en CIC-Digital
 *** OAI 2.1
