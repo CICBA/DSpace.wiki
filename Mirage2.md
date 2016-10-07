@@ -34,7 +34,7 @@ Para habilitar e instalar el tema de Mirage2 hay que configurar el archivo `dspa
 > **ATENCIÓN**: No subir este archivo modificado a Gihthub!
 
 #### Compilación del tema
-Tanto como para la primera compilacion tanto como para posteriores compilaciones debido a cambios en el código, es necesario ejecutar el siguiente comando:
+Tanto como para la primera compilacion como para posteriores compilaciones debido a cambios en el código, es necesario ejecutar el siguiente comando:
 ```xml
 mvn clean package -Dmirage2.on=true -Dmirage2.deps.included=false -P mirage2_dev
 ```
