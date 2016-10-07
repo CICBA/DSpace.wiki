@@ -29,8 +29,9 @@ Para habilitar e instalar el tema de Mirage2 hay que configurar el archivo `dspa
 2. Habilitar Mirage2 **agregando** la siguiente línea en la sección `<theme` de este archivo
 ```xml
 <!-- Mirage2 Theme-->
-<theme name="Mirage 2" regex=".*" path="Mirage2/" />```
-> **+CUIDADO+**: No subir archivo modificado a Gihthub!
+<theme name="Mirage 2" regex=".*" path="Mirage2/" />
+```
+> **+ATENCIÓN+**: No subir este archivo modificado a Gihthub!
 
 #### Compilación del tema
 Tanto como para la primera compilacion tanto como para posteriores compilaciones debido a cambios en el código, es necesario ejecutar el siguiente comando:
