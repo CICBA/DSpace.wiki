@@ -1,7 +1,7 @@
 Pequeña guía sobre la instalacion de dependencias y compilacion del proyecto ```dspace-xmlui-mirage2```. La documentacion completa se encuentra en https://github.com/DSpace/DSpace/tree/master/dspace-xmlui-mirage2#introduction.
 
 ### Dependencias
-**Mirage 2** utiliza 2 importantes dependencias: [Node.js](https://nodejs.org/) y [Ruby](https://www.ruby-lang.org/). Esto se debe a que utiliza un conjunto de librerías que dependen de ellas para el desarrollo de este nuevo tema:
+**Mirage 2** hace uso de dos importantes dependencias: [Node.js](https://nodejs.org/) y [Ruby](https://www.ruby-lang.org/). Esto se debe a que utiliza un conjunto de librerías que dependen de ellas para el desarrollo de este nuevo tema:
 ```
 NodeJS
   |
