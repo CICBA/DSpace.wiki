@@ -25,6 +25,7 @@ Ruby
 
 #### Instalación de Mirage2
 Para habilitar e instalar el tema de Mirage2 hay que configurar el archivo `dspace/config/xmlui.xconf`:
+
 1. Deshabilitar el tema actual mediante su comentado.
 2. Habilitar Mirage2 **agregando** la siguiente línea en la sección `<theme` de este archivo
 ```xml
