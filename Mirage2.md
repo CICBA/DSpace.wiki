@@ -8,6 +8,8 @@ NodeJS
    --> Bower
   |
    --> Grunt
+  |
+   --> HandleBars, Modernizr, etc
 Ruby
   |
    --> Sass
