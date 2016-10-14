@@ -22,7 +22,11 @@ Ruby
 2. Cerrar y abrir nuevamente la terminal
 3. ```nvm install 6.7.0 && nvm alias default 6.7.0```
 4. ```npm install -g bower && npm install -g grunt && npm install -g grunt-cli```
-5. ```curl -sSL https://get.rvm.io | bash -s stable --ruby```
+5. ```curl -sSL https://get.rvm.io | bash -s stable --ruby``` 
+  de aparecer el siguiente error: 
+  ```gpg: Can't check signature: No public key```
+  ejecutar:  ```gpg2 --keyserver hkp://keys.gnupg.net --recv-keys 409B6B1796C275462A1703113804BB82D39DC0E3```
+
 6. ```gem install sass -v 3.3.14 && gem install compass -v 1.0.1```
 
 #### Instalación de Mirage2
