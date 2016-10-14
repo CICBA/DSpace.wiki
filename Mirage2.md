@@ -18,16 +18,24 @@ Ruby
 ```
 
 #### Instalación de dependencias
-1. ```curl -o- https://raw.githubusercontent.com/creationix/nvm/v0.31.7/install.sh | bash```
-2. Cerrar y abrir nuevamente la terminal
-3. ```nvm install 6.7.0 && nvm alias default 6.7.0```
-4. ```npm install -g bower && npm install -g grunt && npm install -g grunt-cli```
-5. ```curl -sSL https://get.rvm.io | bash -s stable --ruby``` 
-  de aparecer el siguiente error: 
+*  ```curl -o- https://raw.githubusercontent.com/creationix/nvm/v0.31.7/install.sh | bash```
+* Cerrar y abrir nuevamente la terminal
+* ```nvm install 6.7.0 && nvm alias default 6.7.0```
+* ```npm install -g bower && npm install -g grunt && npm install -g grunt-cli```
+* ```curl -sSL https://get.rvm.io | bash -s stable --ruby``` 
+
+> Si aparece el siguiente error: 
   ```gpg: Can't check signature: No public key```
   ejecutar:  ```gpg2 --keyserver hkp://keys.gnupg.net --recv-keys 409B6B1796C275462A1703113804BB82D39DC0E3```
+ y luego volver a ejecutar el comando anterior.
 
-6. ```gem install sass -v 3.3.14 && gem install compass -v 1.0.1```
+* Cerrar la termina actual, volver a abrila y ejecutar ```rvm list```. Fijarse que versión de ruby aparece en el output (p.e. imagenemos que diga **ext-ruby-2.2.5-p319**).
+*  Ejecutar el comando ```rvm --default use $ruby_version``` (donde dice ```$ruby_version``` habria que poner la version de ruby que en el paso anterior nos salió en el output).
+
+> Si aparece el siguiente eror:
+```RVM is not a function, selecting rubies with 'rvm use ...' will not work.```, configurar la terminal previamente como una "Login Shell" (fijarse en http://stackoverflow.com/questions/7696633/how-to-set-default-ruby-version-with-rvm#7699906).
+
+* ```gem install sass -v 3.3.14 && gem install compass -v 1.0.1```
 
 #### Instalación de Mirage2
 Para habilitar e instalar el tema de Mirage2 hay que configurar el archivo `dspace/config/xmlui.xconf`:
