@@ -21,6 +21,13 @@ Ruby
 *  ```curl -o- https://raw.githubusercontent.com/creationix/nvm/v0.31.7/install.sh | bash```
 * Cerrar y abrir nuevamente la terminal
 * ```nvm install 6.7.0 && nvm alias default 6.7.0```
+
+> Si aparece el siguiente error:
+```v6.7.0 is already installed.
+nvm is not compatible with the npm config "prefix" option: currently set to "~/.nvm/versions/node/v6.7.0"
+Run `nvm use --delete-prefix v6.7.0` to unset it.```
+ejecutar: ```nvm use --delete-prefix v6.7.0```
+
 * ```npm install -g bower && npm install -g grunt && npm install -g grunt-cli```
 * ```curl -sSL https://get.rvm.io | bash -s stable --ruby``` 
 
