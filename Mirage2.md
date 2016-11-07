@@ -23,8 +23,7 @@ Ruby
 * ```nvm install 6.7.0 && nvm alias default 6.7.0```
 
 > Si aparece el siguiente error:
-```v6.7.0 is already installed.
-nvm is not compatible with the npm config "prefix" option: currently set to "~/.nvm/versions/node/v6.7.0"
+```nvm is not compatible with the npm config "prefix" option: currently set to "~/.nvm/versions/node/v6.7.0"
 Run `nvm use --delete-prefix v6.7.0` to unset it.```
 ejecutar: ```nvm use --delete-prefix v6.7.0```
 
