@@ -23,8 +23,7 @@ Ruby
 * ```nvm install 6.7.0 && nvm alias default 6.7.0```
 
 > Si aparece el siguiente error:
-```nvm is not compatible with the npm config "prefix" option: currently set to "~/.nvm/versions/node/v6.7.0"
-Run `nvm use --delete-prefix v6.7.0` to unset it.```
+```nvm is not compatible with the npm config "prefix" option: currently set to "~/.nvm/versions/node/v6.7.0"```
 ejecutar: ```nvm use --delete-prefix v6.7.0```
 
 * ```npm install -g bower && npm install -g grunt && npm install -g grunt-cli```
