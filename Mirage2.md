@@ -61,7 +61,7 @@ mvn clean package -Dmirage2.on=true -Dmirage2.deps.included=false -P mirage2_dev
 El profile **mirage2_dev** sólo es utilizado para nuestro entorno de desarrollo y **NO debe ejecutarse** este profile en un entorno de producción (es decir, hay que *quitarle* el -P).
 
 
-#### Algunos errores no comunes
+### Algunos errores no comunes
 * ```nvm is not compatible with the npm config "prefix" option: currently set to "~/.nvm/v6.7.0"
 
 Si surge este problema, la causa puede ser que se esté seteando mal la variable ```NVM_DIR``` en al archivo ```~/.bashrc```
