@@ -38,7 +38,7 @@ ejecutar: ```nvm use --delete-prefix v6.7.0```
 *  Ejecutar el comando ```rvm --default use $ruby_version``` (donde dice ```$ruby_version``` habria que poner la version de ruby que en el paso anterior nos salió en el output).
 
 > Si aparece el siguiente eror:
-```RVM is not a function, selecting rubies with 'rvm use ...' will not work.```, configurar la terminal previamente como una "Login Shell" (fijarse en http://stackoverflow.com/questions/7696633/how-to-set-default-ruby-version-with-rvm#7699906). Luego ejecutar el paso anterior nuevamente.
+```RVM is not a function, selecting rubies with 'rvm use ...' will not work.```, configurar la terminal previamente como una "Login Shell" (fijarse en https://rvm.io/integration/gnome-terminal). Luego ejecutar el paso anterior nuevamente.
 
 * ```gem install sass -v 3.3.14 && gem install compass -v 1.0.1```
 
