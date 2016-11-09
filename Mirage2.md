@@ -64,4 +64,8 @@ El profile **mirage2_dev** sólo es utilizado para nuestro entorno de desarrollo
 ### Algunos errores no comunes
 * ```nvm is not compatible with the npm config "prefix" option: currently set to "~/.nvm/v6.7.0"```
 
-Si surge este problema, la causa puede ser que se esté seteando mal la variable ```NVM_DIR``` en al archivo ```~/.bashrc```
+> Si surge este problema, la causa puede ser que se esté seteando mal la variable ```NVM_DIR``` en al archivo ```~/.bashrc```
+
+* Los archivos **\*.json** descargardos por *npm* están **vacíos**, provocando un error durante la compilación de DSpace.
+
+> Si surge este problema es porque algo salió mal durante la instalación de *Nodejs* mediante `nvm`, o durante la instalación del mismo `nvm`. Una posible solución sería (1) desinstalar node mediante `nvm` (2) desinstalar `nvm` eliminando el directorio `~/.nvm`, y (3) reinstalando `nvm` y node mediante `nvm`.
