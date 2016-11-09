@@ -124,7 +124,7 @@ En éste paso se ejecuta la orden <code>ant fresh_install</code> definida en el 
 Como CIC-Digital define algunos metadatos que no vienen con los instalados por defecto por DSpace, es necesario importarlos luego de la instalación de la aplicación, y así evitar futuros errores en la aplicación. Para importarlos, hay que ejecutar lo siguiente:
 ``` bash
 ~$ cd [dspace]/bin
-~$ ./dspace registry-loader -metadata cic-types.xml
+~$ ./dspace registry-loader -metadata ../config/registries/cic-types.xml
 ```
 
 ##### (10) Configurar Tomcat
