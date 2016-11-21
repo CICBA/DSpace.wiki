@@ -162,6 +162,11 @@ Configurar todas las variables de éste archivo, que se encuentra en _[dspace-so
 Para una mejor referencia ir a la [Wiki de DSpace](https://wiki.duraspace.org/display/DSDOC5x/Configuration+Reference#ConfigurationReference-Thebuild.propertiesConfigurationPropertiesFile).
 
 ---------------------
+### Configuraciones especiales en Tomcat
+
+Cuando instalamos Tomcat como un paquete del sistema, es necesario realizar un par de configuraciones previas a utilizar DSpace. Para mśa información leer [Configuración por defecto en Tomcat](https://github.com/CICBA/DSpace/wiki/Configuraci%C3%B3n-por-defecto-en-Tomcat).
+
+---------------------
 
 ### Algunas Configuraciones GIT
 Las siguientes son algunas configuraciones de nuestro repositorio git que pueden servirnos para tener un mejor esquema de trabajo.
