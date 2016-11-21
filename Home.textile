@@ -15,12 +15,13 @@ CIC-Digital es el repositorio institucional de código abierto de la Comisión d
 * *Producción*
 ** Instalación de CIC-Digital en el servidor
 *** "Configuración por defecto en Tomcat":https://github.com/CICBA/DSpace/wiki/Configuración-por-defecto-en-Tomcat
+*** "Configurar Apache HTTPD como proxy reverso":https://github.com/CICBA/DSpace/wiki/Configurar-Apache-HTTPD-como-proxy-reverso
 *** Módulo de autoridades
 ** Políticas de backup
 ** Cronjobs
 ** Servidor Handle
 * *Desarrollo*
-** "Instalación de CIC-Digital de forma local":https://github.com/CICBA/DSpace/wiki/Instalación-de-CIC-Digital-de-forma-local
+** "Instalación de CIC-Digital de forma local":https://github.com/CICBA/DSpace/wiki/Instalación-de-CIC-Digital-de-forma-locahttps://wiki.duraspace.org/display/DSDOC6x/Installing+DSpacel
 ** "Instalación del entorno de desarrollo [IDE]":https://github.com/CICBA/DSpace/wiki/Instalación-del-entorno-de-desarrollo-(IDE)
 ** "Estructura de Proyecto DSpace":https://github.com/CICBA/DSpace/wiki/Estructura-de-Proyecto-DSpace
 ** Prácticas y formas de trabajo
