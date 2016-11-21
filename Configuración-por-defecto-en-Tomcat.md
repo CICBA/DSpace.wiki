@@ -44,3 +44,13 @@ sudo find / -name tomcat8 -and -not -group tomcat8 -exec chown user_example {} \
 ```bash
 sudo service tomcat8 start
 ```
+
+#### Configuración JVM
+
+##### Aumentar memoria máxima de JVM
+
+**1**- Abrir un editor sobre el archivo `/etc/default/tomcat8`
+```bash
+sudo nano /etc/default/tomcat8
+```
+**2**- Cambiar opción [-Xmx128m](http://stackoverflow.com/a/14763095/3406552) por una mayor cantidad de memoria (por ejemplo -Xmx2048m) en la variable `JAVA_OPTS`.
