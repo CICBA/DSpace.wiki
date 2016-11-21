@@ -14,6 +14,7 @@ CIC-Digital es el repositorio institucional de código abierto de la Comisión d
 *** "Tecnologías utilizadas en CIC-Digital":https://github.com/CICBA/DSpace/wiki/Tecnologías-vinculadas-a-DSpace#tecnologías-utilizadas-en-cic-digital
 * *Producción*
 ** Instalación de CIC-Digital en el servidor
+*** "Configuración por defecto en Tomcat":https://github.com/CICBA/DSpace/wiki/Configuración-por-defecto-en-Tomcat
 *** Módulo de autoridades
 ** Políticas de backup
 ** Cronjobs
