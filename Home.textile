@@ -16,6 +16,7 @@ CIC-Digital es el repositorio institucional de código abierto de la Comisión d
 ** Instalación de CIC-Digital en el servidor
 *** "Configuración por defecto en Tomcat":https://github.com/CICBA/DSpace/wiki/Configuración-por-defecto-en-Tomcat
 *** "Configurar Apache HTTPD como proxy reverso":https://github.com/CICBA/DSpace/wiki/Configurar-Apache-HTTPD-como-proxy-reverso
+*** "Configurar SOLR para que sea accesible desde el proxy reverso":https://github.com/CICBA/DSpace/wiki/Configurar-SOLR-para-que-sea-accesible-desde-el-proxy-reverso
 *** Módulo de autoridades
 ** Políticas de backup
 ** Cronjobs
