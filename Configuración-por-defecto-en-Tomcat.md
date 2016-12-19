@@ -27,17 +27,17 @@ sudo nano /etc/default/tomcat8
 
 ```bash
 #Cambiamos los archivos con grupo y usuario igual a tomcat8:tomcat8 por user_example:user_example...
-sudo find / -name tomcat8 -and -group tomcat8 -exec chown user_example:user_example {} \;
+sudo find / -user tomcat8 -and -group tomcat8 -exec chown user_example:user_example {} \;
 ```
 
 ```bash
 #Cambiamos los archivos con grupo :tomcat8 (y con usuario distinto a tomcat8) a :user_example...
-sudo find / -not -name tomcat8 -and -group tomcat8 -exec chown :user_example {} \;
+sudo find / -not -user tomcat8 -and -group tomcat8 -exec chown :user_example {} \;
 ```
 
 ```bash
 #Cambiamos los archivos con usuario tomcat8 (y con grupo distinto a tomcat8)  a user_example...
-sudo find / -name tomcat8 -and -not -group tomcat8 -exec chown user_example {} \;
+sudo find / -user tomcat8 -and -not -group tomcat8 -exec chown user_example {} \;
 ```
 
 **4**- Reiniciamos Tomcat.
