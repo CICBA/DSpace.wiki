@@ -1,47 +1,47 @@
-!https://docs.google.com/uc?id=0B9QjFAZP4JvxU0pDQ2RSVzN3VHM&export=download!:https://docs.google.com/
+!https://camo.githubusercontent.com/7a93ebd7b99edb2bb9ae0d774b74fd03fce7dcdb/68747470733a2f2f646f63732e676f6f676c652e636f6d2f75633f69643d304239516a46415a50344a76785530704451325253567a4e3356484d266578706f72743d646f776e6c6f6164!:https://digital.cic.gba.gob.ar/
 
 *¡Bienvenidos a CIC-Digital!*
 
-CIC-Digital es el repositorio institucional de código abierto de la Comisión de Investigaciones Científicas de la provincia de Buenos Aires. Está basado en el software de repositorios más utilizado en el mundo: "DSpace":http://dspace.org/. 
+CIC-Digital es el repositorio institucional de código abierto de la Comisión de Investigaciones Científicas de la provincia de Buenos Aires. Está basado en el software de repositorios "más utilizado":http://www.opendoar.org/onechart.php?cID=&ctID=&rtID=&clID=&lID=&potID=&rSoftWareName=&search=&groupby=r.rSoftWareName&orderby=Tally%20DESC&charttype=pie&width=600&height=300&caption=Usage%20of%20Open%20Access%20Repository%20Software%20-%20Worldwide en el mundo: "DSpace":http://dspace.org/. 
 
+h2. Introducción
+* "¿Qué es CIC-Digital?":https://github.com/CICBA/DSpace/wiki/¿Qué-es-CIC-Digital%3F
+* "¿Qué es un repositorio institucional?":https://github.com/CICBA/DSpace/wiki/¿Qué-es-un-repositorio-institucional%3F
 
-*Índice*
-* *Introducción*
-** "¿Qué es CIC-Digital?":https://github.com/CICBA/DSpace/wiki/¿Qué-es-CIC-Digital%3F
-** "¿Qué es un repositorio institucional?":https://github.com/CICBA/DSpace/wiki/¿Qué-es-un-repositorio-institucional%3F
+h2. DSpace
 ** "Breve introducción a DSpace":https://github.com/CICBA/DSpace/wiki/Breve-introducción-a-DSpace
 ** "Tecnologías vinculadas a DSpace":https://github.com/CICBA/DSpace/wiki/Tecnologías-vinculadas-a-DSpace
+** "Estructura de Proyecto DSpace":https://github.com/CICBA/DSpace/wiki/Estructura-de-Proyecto-DSpace
 
-* *Producción*
 ** Instalación de CIC-Digital en el servidor
 *** "Configuración por defecto en Tomcat":https://github.com/CICBA/DSpace/wiki/Configuración-por-defecto-en-Tomcat
 *** "Configurar Apache HTTPD como proxy reverso":https://github.com/CICBA/DSpace/wiki/Configurar-Apache-HTTPD-como-proxy-reverso
 *** "Configurar SOLR para que sea accesible desde el proxy reverso":https://github.com/CICBA/DSpace/wiki/Configurar-SOLR-para-que-sea-accesible-desde-el-proxy-reverso
 *** Módulo de autoridades
-** Políticas de backup
-** Cronjobs
-** Servidor Handle
-* *Desarrollo*
+*** Políticas de backup
+*** Cronjobs
+*** Servidor Handle
+
 ** "Instalación de CIC-Digital de forma local":https://github.com/CICBA/DSpace/wiki/Instalación-de-CIC-Digital-de-forma-local
 ** "Instalación del entorno de desarrollo [IDE]":https://github.com/CICBA/DSpace/wiki/Instalación-del-entorno-de-desarrollo-(IDE)
-** "Estructura de Proyecto DSpace":https://github.com/CICBA/DSpace/wiki/Estructura-de-Proyecto-DSpace
-** Prácticas y formas de trabajo
+
 ** Módulos principales
 *** "XMLUI":https://github.com/CICBA/DSpace/wiki/XMLUI
-**** "Mirage2":https://github.com/CICBA/DSpace/wiki/Mirage2
-*** "Submission y Workflow":https://github.com/CICBA/DSpace/wiki/Submission-y-Workflow
-**** Workflow en CIC-Digital
+*** "Mirage2":https://github.com/CICBA/DSpace/wiki/Mirage2
 *** OAI 2.1
+*** "Google Analytics":https://github.com/CICBA/DSpace/wiki/Estadísticas#google-analytics
 *** "Estadísticas":https://github.com/CICBA/DSpace/wiki/Estad%C3%ADsticas
-**** "Google Analytics":https://github.com/CICBA/DSpace/wiki/Estadísticas#google-analytics
 **** "Solr Statistics":https://github.com/CICBA/DSpace/wiki/Estadísticas#estadisticas-de-solr
 *** Discovery
 *** "Embargo":https://github.com/CICBA/DSpace/wiki/Embargo
 *** "Authority Management":https://github.com/CICBA/DSpace/wiki/Authority-Management
 *** "i18n":https://github.com/CICBA/DSpace/wiki/Internacionalización-(i18n)
-*** "Groupos":https://github.com/CICBA/DSpace/wiki/Grupos-en-DSpace
-**** "Anonymous y Administrator":https://github.com/CICBA/DSpace/wiki/Grupos-en-DSpace#anonymous-y-administrator
-**** "CIC-ADMIN":https://github.com/CICBA/DSpace/wiki/Grupos-en-DSpace#cic-admin
+*** "Permisos: grupos y usuarios":https://github.com/CICBA/DSpace/wiki/Grupos-en-DSpace
+
+** Ingesta
+*** "Submission y Workflow":https://github.com/CICBA/DSpace/wiki/Submission-y-Workflow
+*** Workflow en CIC-Digital
+
 ** Operaciones comunes
 *** "Actualizar aplicación":https://github.com/CICBA/DSpace/wiki/Actualización-de-la-aplicación
 **** "Recompilación [maven]":https://github.com/CICBA/DSpace/wiki/Actualización-de-la-aplicación#recompilar-c%C3%B3digo-mediante-mvn
