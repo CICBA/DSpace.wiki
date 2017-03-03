@@ -1,4 +1,4 @@
-- [Agregar metadato](https://github.com/CICBA/DSpace/wiki/Alta%2C-baja-y-modificaci%C3%B3n-de-un-metadato#1-agregar-el-metadato-a-registries)
+- [Agregar metadato](https://github.com/CICBA/DSpace/wiki/Alta%2C-baja-y-modificaci%C3%B3n-de-un-metadato#pasos-para-agregar-un-metadato)
 - [Eliminar metadato](https://github.com/CICBA/DSpace/wiki/Alta%2C-baja-y-modificaci%C3%B3n-de-un-metadato#pasos-para-eliminar-un-metadato)
 
 #Pasos para agregar un metadato.
