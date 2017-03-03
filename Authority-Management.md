@@ -2,13 +2,14 @@
 
 ##Introducción
 
-Una autoridad es una fuente de valores fijos para un dominio determinado, donde cada valor es identificado por una clave.
+Una **autoridad** es una fuente de valores fijos para un dominio determinado, donde cada valor es identificado por una clave.
 
 La necesidad de unificar los puntos de acceso a un determinado catálogo bibliográfico y entidad asociadas, como autores, es el origen del concepto de autoridades. 
 
 ##Herramienta de gestión de autoridades
 
-La gestión de autoridades se realiza sobre una plataforma definida especialmente para CIC-DIGITAL y que se sustenta sobre el software de gestión de contenidos Drupal y varios módulos complementarios. 
+La gestión de autoridades se realiza sobre una plataforma definida especialmente para CIC-DIGITAL y que se sustenta sobre el software de gestión de contenidos **Drupal** y varios módulos complementarios.
+
 Se eligió Drupal como herramienta de gestión dado que permite definir y gestionar de manera simple autoridades y vocabularios controlados, gracias a su soporte de nodos y taxonomías. Esta flexibilidad del modelo subyacente facilita el modelado de relaciones complejas a la vez que permite utilizar otras herramientas que ya existen como módulos de importación, exportación y provisión de un servicio de búsqueda SPARQL a partir de mapeos RDF. Particularmente este último módulo es que provee la funcionalidad necesaria para que sus datos sean accedidos desde DSpace en tripletas RDF. 
 
 ##Casos de uso 
@@ -23,7 +24,7 @@ En cuanto a la búsqueda de recursos la aplicación de gestión de autoridades e
 
 
 
-##Autoridades en dspace (que provee dspace [en modelo, api, helpers de carga], )
+##Autoridades en DSpace
 
 Dspace@CIC-DIGITAL ofrece un módulo para la gestión de autoridades y un mecanismo para selección de los posibles valores de un metadato basado en dicho módulo.
 
