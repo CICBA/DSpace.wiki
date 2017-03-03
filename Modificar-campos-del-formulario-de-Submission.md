@@ -1,3 +1,15 @@
+### Índice
+- [Pasos para agregar un metadato](https://github.com/CICBA/DSpace/wiki/Alta%2C-baja-y-modificaci%C3%B3n-de-un-metadato#pasos-para-agregar-un-metadato)
+- [Restringir metadato a tipología](https://github.com/CICBA/DSpace/wiki/Modificar-campos-del-formulario-de-Submission#restringir-a-una-tipolog%C3%ADa-documental-en-particular)
+- [Configurar obligatoriedad de campo](https://github.com/CICBA/DSpace/wiki/Modificar-campos-del-formulario-de-Submission#configurar-obligatoriedad-del-campo)
+- [Configurar carga de campo para Workflow/Submission](https://github.com/CICBA/DSpace/wiki/Modificar-campos-del-formulario-de-Submission#configurar-carga-para-usuario-de-submission-y-workflow)
+- [Configurar campo para que sea repetible](https://github.com/CICBA/DSpace/wiki/Modificar-campos-del-formulario-de-Submission#configurar-campo-para-que-sea-repetible)
+- [Seleccionar lenguage del metadato](https://github.com/CICBA/DSpace/wiki/Modificar-campos-del-formulario-de-Submission#permitir-seleccionar-el-lenguaje-relativo-al-metadato)
+- [Campo con lista desplegable de valores](https://github.com/CICBA/DSpace/wiki/Modificar-campos-del-formulario-de-Submission#seleccionar-valores-de-una-lista-desplegable)
+- [Campo controlado por autoridad](
+https://github.com/CICBA/DSpace/wiki/Modificar-campos-del-formulario-de-Submission#hacer-el-campo-controlado-por-autoridad)
+
+***
 Los campos en el formulario de carga pueden ser configurados utilizando distintas opciones, tal como se explica en la sección [fields](https://github.com/CICBA/DSpace/wiki/Submission-y-Workflow#field). Acá ejemplificaremos distintas alternativas utilizando el metadato [thesis.degree.level](https://sites.google.com/a/ndltd.org/ndltd/standards/metadata#thesis.degree), metadatos específicos para las Tesis que indican el nivel de grado correspondiente al trabajo de Tesis, y que, según el estandar, contempla 3 altenativas para su valor: _Undergraduate_, _Masters_, _Doctoral_.
 
 ### Agregar campo
