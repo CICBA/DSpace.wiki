@@ -13,25 +13,8 @@ h2. DSpace
 * "Breve introducción a DSpace":https://github.com/CICBA/DSpace/wiki/Breve-introducción-a-DSpace
 * "Tecnologías vinculadas a DSpace":https://github.com/CICBA/DSpace/wiki/Tecnologías-vinculadas-a-DSpace
 * "Estructura de Proyecto DSpace":https://github.com/CICBA/DSpace/wiki/Estructura-de-Proyecto-DSpace
-* Aplicaciones
-** "XMLUI":https://github.com/CICBA/DSpace/wiki/XMLUI
-*** "Mirage2":https://github.com/CICBA/DSpace/wiki/Mirage2
-** OAI
-** Solr
-** Otras: JSPUI, Sword, Rest...
-* Módulos principales
-** "Google Analytics":https://github.com/CICBA/DSpace/wiki/Estadísticas#google-analytics
-** "Estadísticas":https://github.com/CICBA/DSpace/wiki/Estad%C3%ADsticas
-**** "Solr Statistics":https://github.com/CICBA/DSpace/wiki/Estadísticas#estadisticas-de-solr
-*** Discovery
-*** "Embargo":https://github.com/CICBA/DSpace/wiki/Embargo
-*** "Authority Management":https://github.com/CICBA/DSpace/wiki/Authority-Management
-*** "i18n":https://github.com/CICBA/DSpace/wiki/Internacionalización-(i18n)
-*** "Auuthorization: grupos, usuarios y permisos":https://github.com/CICBA/DSpace/wiki/Grupos-en-DSpace
-*** "Submission y Workflow":https://github.com/CICBA/DSpace/wiki/Submission-y-Workflow
-*** Workflow 
 
-h2. Servidor
+h3. Servidor
 * Instalación
 ** "Configuración por defecto en Tomcat":https://github.com/CICBA/DSpace/wiki/Configuración-por-defecto-en-Tomcat
 ** "Configurar Apache HTTPD como proxy reverso":https://github.com/CICBA/DSpace/wiki/Configurar-Apache-HTTPD-como-proxy-reverso
@@ -51,11 +34,28 @@ h2. Servidor
 ** "Re-indexar cores de discovery y oai":https://github.com/CICBA/DSpace/wiki/Linea-de-comandos#re-indexar-cores-discovery-y-oai
 ** "Cargar nuevos metadatos":https://github.com/CICBA/DSpace/wiki/Linea-de-comandos#cargar-nuevos-metadatos-al-sistema
 
-h2. Desarrollo
+h3. Desarrollo
 * "Instalación de CIC-Digital de forma local":https://github.com/CICBA/DSpace/wiki/Instalación-de-CIC-Digital-de-forma-local
 * "Instalación del entorno de desarrollo [IDE]":https://github.com/CICBA/DSpace/wiki/Instalación-del-entorno-de-desarrollo-(IDE)
 * Uso de vm/ct 
 
+* Aplicaciones
+** "XMLUI":https://github.com/CICBA/DSpace/wiki/XMLUI
+*** "Mirage2":https://github.com/CICBA/DSpace/wiki/Mirage2
+** OAI
+** Solr
+** Otras: JSPUI, Sword, Rest...
+* Módulos principales
+** "Google Analytics":https://github.com/CICBA/DSpace/wiki/Estadísticas#google-analytics
+** "Estadísticas":https://github.com/CICBA/DSpace/wiki/Estad%C3%ADsticas
+**** "Solr Statistics":https://github.com/CICBA/DSpace/wiki/Estadísticas#estadisticas-de-solr
+*** Discovery
+*** "Embargo":https://github.com/CICBA/DSpace/wiki/Embargo
+*** "Authority Management":https://github.com/CICBA/DSpace/wiki/Authority-Management
+*** "i18n":https://github.com/CICBA/DSpace/wiki/Internacionalización-(i18n)
+*** "Auuthorization: grupos, usuarios y permisos":https://github.com/CICBA/DSpace/wiki/Grupos-en-DSpace
+*** "Submission y Workflow":https://github.com/CICBA/DSpace/wiki/Submission-y-Workflow
+*** Workflow 
 * Operaciones comunes
 ** "Alta, baja y modificación de un metadato":https://github.com/CICBA/DSpace/wiki/Alta,-baja-y-modificaci%C3%B3n-de-un-metadato
 ** "Gestionar flujo de pasos en el Workflow y Submission":https://github.com/CICBA/DSpace/wiki/Gestionar-flujo-de-pasos-en-el-Workflow-y-Submission
