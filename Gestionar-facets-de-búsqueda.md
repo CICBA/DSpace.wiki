@@ -115,9 +115,9 @@ Notar que la clase SidebarFacetConfiguration cambió a HierarchicalSidebarFacetC
  * ***splitter***: el divisor utilizado para separar nodos.
  * ***skipFirstNodeLevel*** (opcional): Toma como valores "true" o "false" para no visualizar el nodo de nivel superior. Por defecto se selecciona "true".
 
-### Personalizar orden de los resultados de la búsqueda
+### Personalizar orden de los resultados de búsqueda
 
- **Como configurar para ordenar el metadato dc.title**
+ **Agregar opción de ordenamiento basada en el metadato dc.title**
 
 ```xml
 <bean id="sortTitle" class="org.dspace.discovery.configuration.DiscoverySortFieldConfiguration">
