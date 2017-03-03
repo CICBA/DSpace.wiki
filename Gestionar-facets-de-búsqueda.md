@@ -1,11 +1,12 @@
 ### Índice
 * [Qué es un facet de búsqueda](https://github.com/CICBA/DSpace/wiki/Gestionar-facets-de-b%C3%BAsqueda#que-es-un-facet-de-b%C3%BAsqueda)
+* [Archivos de configuración en Discovery](https://github.com/CICBA/DSpace/wiki/Gestionar-facets-de-b%C3%BAsqueda/_edit#archivos-de-configuraci%C3%B3n)
 * [No indexar ciertos metadatos](https://github.com/CICBA/DSpace/wiki/Gestionar-facets-de-b%C3%BAsqueda#no-indexar-ciertos-metadatos)
 * [Personalizar filtros y facets](https://github.com/CICBA/DSpace/wiki/Gestionar-facets-de-b%C3%BAsqueda#personalizar-filtros-y-facets)
 * [Facets jerárquicos](https://github.com/CICBA/DSpace/wiki/Gestionar-facets-de-b%C3%BAsqueda#facets-jer%C3%A1rquicos-basados-en-taxonom%C3%ADas)
 * [Opciones de ordenamiento](https://github.com/CICBA/DSpace/wiki/Gestionar-facets-de-b%C3%BAsqueda#personalizar-orden-de-los-resultados-de-la-b%C3%BAsqueda)
 
-## ¿Que es un facet de búsqueda?
+### ¿Que es un facet de búsqueda?
 
  Desde la perspectiva del usuario, un facet de búsqueda divide el resultado de una búsqueda en múltiples categorías, generalmente mostrando la cantidad de resultados para cada uno, y permite al usuario desglosar o restringir el resultado de la búsqueda basado en esos facets.
 
@@ -13,13 +14,23 @@
 
 ![Facet](https://wiki.duraspace.org/download/thumbnails/45548185/Screen%20shot%202011-08-23%20at%2016.58.00.png?version=1&modificationDate=1314129630119&api=v2)
 
+### Archivos de configuración
+
 La configuración de Discovery se encuentra separada en 2 archivos:
- * **Configuración General:** [dspace-install-dir]/config/modules/discovery.cfg [Ver](https://wiki.duraspace.org/display/DSDOC6x/Discovery#Discovery-GeneralDiscoverysettings(config/modules/discovery.cfg))
- * **Configuración de la interfaz:** [dspace-install-dir]/config/spring/api/discovery.xml  [Ver](https://wiki.duraspace.org/display/DSDOC6x/Discovery#Discovery-ModifyingtheDiscoveryUserInterface(config/spring/api/discovery.xml))
+ * **Configuración General:** [dspace-install-dir/config/modules/discovery.cfg](https://wiki.duraspace.org/display/DSDOC6x/Discovery#Discovery-GeneralDiscoverysettings(config/modules/discovery.cfg))
+ * **Configuración de la interfaz:** [dspace-install-dir/config/spring/api/discovery.xml](https://wiki.duraspace.org/display/DSDOC6x/Discovery#Discovery-ModifyingtheDiscoveryUserInterface(config/spring/api/discovery.xml))
 
-## Ejemplos de configuraciones en discovery.xml.
+#### Default Configuration
 
-### No indexar ciertos metadatos.
+El archivo **discovery.xml** tiene una sección ([aquí](https://github.com/CICBA/DSpace/wiki/Gestionar-facets-de-b%C3%BAsqueda/_edit#archivos-de-configuraci%C3%B3n)) donde se *referencian* los beans que componen el módulo de busqueda:
+* Filters
+* Facets simples y Jerárquicos
+* Sorts
+* Otras configuraciones
+
+### Ejemplos de configuraciones en discovery.xml.
+
+#### No indexar ciertos metadatos.
 
 Como excluir los metadatos dc.description.provenance para items y dc.rights para comunidades/colecciones:
 
@@ -48,7 +59,7 @@ Como excluir los metadatos dc.description.provenance para items y dc.rights para
 </property>
 ```
 
-### Personalizar filtros y facets.
+#### Personalizar filtros y facets.
 
 Configurar un filtro de búsqueda que no está incluido como facet:
 
@@ -88,7 +99,7 @@ Los facets extienden de los filtros de búsqueda agregando algunas propiedades c
 ```
 
 
-### Facets jerárquicos (basados en taxonomías)
+#### Facets jerárquicos (basados en taxonomías)
 
 Para implementar esta funcionalidad el valor del metadato debe estar compuesto por los términos divididos por un divisor. Por ejemplo "CARTOGRAPHY::PHOTOGRAMMETRY", donde Cartography y Photogrammetry son términos, dividos por "::". 
 
@@ -115,7 +126,7 @@ Notar que la clase SidebarFacetConfiguration cambió a HierarchicalSidebarFacetC
  * ***splitter***: el divisor utilizado para separar nodos.
  * ***skipFirstNodeLevel*** (opcional): Toma como valores "true" o "false" para no visualizar el nodo de nivel superior. Por defecto se selecciona "true".
 
-### Personalizar orden de los resultados de búsqueda
+#### Personalizar orden de los resultados de búsqueda
 
  **Agregar opción de ordenamiento basada en el metadato dc.title**
 
