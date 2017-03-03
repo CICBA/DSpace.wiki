@@ -38,7 +38,7 @@ h2. Servidor
 ** "Configurar SOLR para que sea accesible desde el proxy reverso":https://github.com/CICBA/DSpace/wiki/Configurar-SOLR-para-que-sea-accesible-desde-el-proxy-reverso
 ** Módulo de autoridades
 ** Políticas de backup
-** Cronjobs
+** "Cronjobs":https://github.com/CICBA/DSpace/wiki/Cronjobs-(backup-AIP,-backup-BBDD,-media-filters,-indexación-Discovery-OAI,-sub-daily,-checker,-checksum-checker)
 ** Servidor Handle
 * Actualización
 ** "Actualizar aplicación":https://github.com/CICBA/DSpace/wiki/Actualización-de-la-aplicación
@@ -68,5 +68,4 @@ h2. Desarrollo
 *** Línea de comandos
 **** Agregar un nuevo usuario
 **** Testear configuración de email
-**** "Cronjobs [backup AIP, backup BBDD, media-filters, indexación Discovery-OAI, sub-daily, checker, checksum-checker]":https://github.com/CICBA/DSpace/wiki/Cronjobs-(backup-AIP,-backup-BBDD,-media-filters,-indexación-Discovery-OAI,-sub-daily,-checker,-checksum-checker)
 *** "Cómo modificar los mensajes de email":https://github.com/CICBA/DSpace/wiki/Cómo-modificar-los-mensajes-de-email
