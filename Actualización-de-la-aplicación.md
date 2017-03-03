@@ -14,6 +14,8 @@ cd [DSpace-SRC]/dspace/target/dspace-installer
 ant update
 ```
 
+***
+
 #### Recompilar código mediante `mvn`
 
 Para hacer visible cualquier cambio realizado sobre el proyecto DSpace que vayamos realizando durante el desarrollo, es necesario recompilar la aplicación utilizando la herramiento de linea de comandos llamada `mvn`.
