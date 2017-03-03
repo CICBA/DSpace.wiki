@@ -1,11 +1,11 @@
+- [Agregar metadato](https://github.com/CICBA/DSpace/wiki/Alta%2C-baja-y-modificaci%C3%B3n-de-un-metadato#1-agregar-el-metadato-a-registries)
+- [Eliminar metadato](https://github.com/CICBA/DSpace/wiki/Alta%2C-baja-y-modificaci%C3%B3n-de-un-metadato#pasos-para-eliminar-un-metadato)
 
 #Pasos para agregar un metadato.
 
 > **ADVERTENCIA IMPORTANTE**: antes de realizar cualquier acción es importante hacer un _BACKUP_ de la base de datos!!!!!!
 
 Existen situaciones donde será necesario agregar un nuevo metadato al repositorio, y que no se encuentre en la base de datos. Generalmente, un metadato tiene la siguiente forma: `<schema>.<element>.<qualifier>`. El tercer elemento `<qualifier>` puede ser opcional.
-
-##Descripción de los pasos
 
 ###1. Agregar el metadato a registries. 
 
