@@ -45,6 +45,11 @@ h2. Servidor
 *** "Recompilación [maven]":https://github.com/CICBA/DSpace/wiki/Actualización-de-la-aplicación#recompilar-c%C3%B3digo-mediante-mvn
 *** "Instalación [ant]":https://github.com/CICBA/DSpace/wiki/Actualización-de-la-aplicación#instalar-el-c%C3%B3digo-de-dspace-mediante-ant
 *** "Liberar espacio":https://github.com/CICBA/DSpace/wiki/Actualización-de-la-aplicación#opcional-liberar-espacio-luego-de-la-instalaci%C3%B3n
+* Línea de comandos
+** "Agregar un nuevo usuario":https://github.com/CICBA/DSpace/wiki/Linea-de-comandos#agregar-un-nuevo-usuario
+** "Testear configuración de email":https://github.com/CICBA/DSpace/wiki/Linea-de-comandos#testear-configuraci%C3%B3n-de-email
+** "Re-indexar cores de discovery y oai":https://github.com/CICBA/DSpace/wiki/Linea-de-comandos#re-indexar-cores-discovery-y-oai
+** "Cargar nuevos metadatos":https://github.com/CICBA/DSpace/wiki/Linea-de-comandos#cargar-nuevos-metadatos-al-sistema
 
 h2. Desarrollo
 * "Instalación de CIC-Digital de forma local":https://github.com/CICBA/DSpace/wiki/Instalación-de-CIC-Digital-de-forma-local
@@ -65,7 +70,4 @@ h2. Desarrollo
 *** "Cambiar contenido de páginas estáticas":https://github.com/CICBA/DSpace/wiki/Cambiar-contenido-de-páginas-estáticas
 *** "Cómo visualizar el contenido del DRI":https://github.com/CICBA/DSpace/wiki/Cómo-visualizar-el-contenido-del-DRI
 *** Agregar un nuevo aspecto
-** Línea de comandos
-*** Agregar un nuevo usuario
-*** Testear configuración de email
-** "Cómo modificar los mensajes de email":https://github.com/CICBA/DSpace/wiki/Cómo-modificar-los-mensajes-de-email
+** "Modificar los mensajes de email":https://github.com/CICBA/DSpace/wiki/Cómo-modificar-los-mensajes-de-email
