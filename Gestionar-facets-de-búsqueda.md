@@ -1,4 +1,10 @@
-# Gestionar facets de búsqueda
+### Índice
+* [Qué es un facet de búsqueda](https://github.com/CICBA/DSpace/wiki/Gestionar-facets-de-b%C3%BAsqueda#que-es-un-facet-de-b%C3%BAsqueda)
+* [No indexar ciertos metadatos](https://github.com/CICBA/DSpace/wiki/Gestionar-facets-de-b%C3%BAsqueda#no-indexar-ciertos-metadatos)
+* [Personalizar filtros y facets](https://github.com/CICBA/DSpace/wiki/Gestionar-facets-de-b%C3%BAsqueda#personalizar-filtros-y-facets)
+* [Facets jerárquicos](https://github.com/CICBA/DSpace/wiki/Gestionar-facets-de-b%C3%BAsqueda#facets-jer%C3%A1rquicos-basados-en-taxonom%C3%ADas)
+* [Opciones de ordenamiento](https://github.com/CICBA/DSpace/wiki/Gestionar-facets-de-b%C3%BAsqueda#personalizar-orden-de-los-resultados-de-la-b%C3%BAsqueda)
+
 ## ¿Que es un facet de búsqueda?
 
  Desde la perspectiva del usuario, un facet de búsqueda divide el resultado de una búsqueda en múltiples categorías, generalmente mostrando la cantidad de resultados para cada uno, y permite al usuario desglosar o restringir el resultado de la búsqueda basado en esos facets.
