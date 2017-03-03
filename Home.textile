@@ -53,19 +53,19 @@ h2. Desarrollo
 
 * Operaciones comunes
 ** "Alta, baja y modificación de un metadato":https://github.com/CICBA/DSpace/wiki/Alta,-baja-y-modificaci%C3%B3n-de-un-metadato
-*** "Gestionar flujo de pasos en el Workflow y Submission":https://github.com/CICBA/DSpace/wiki/Gestionar-flujo-de-pasos-en-el-Workflow-y-Submission
-**** "Activar/Desactivar Embargo Simple/Avanzado":https://github.com/CICBA/DSpace/wiki/Embargo-simple-y-avanzado
-**** "Activar/Desactivar uso de Licencias CC":https://github.com/CICBA/DSpace/wiki/Activar-Desactivar-uso-de-Licencias-CC
-*** "Configurar campos del formulario de Submission":https://github.com/CICBA/DSpace/wiki/Modificar-campos-del-formulario-de-Submission
-*** "Gestionar facets de búsqueda":https://github.com/CICBA/DSpace/wiki/Gestionar-facets-de-b%C3%BAsqueda
-*** XMLUI
-**** "Modificar la vista del item (item-view)":https://github.com/CICBA/DSpace/wiki/Modificar-la-vista-del-item-(item-view)
-**** "Modificar la vista de resultados de discovery":https://github.com/CICBA/DSpace/wiki/Modificar-la-vista-de-resultados-de-discovery
-**** "Modificar el home":https://github.com/CICBA/DSpace/wiki/Modificar-el-home
-**** "Cambiar contenido de páginas estáticas":https://github.com/CICBA/DSpace/wiki/Cambiar-contenido-de-páginas-estáticas
-**** "Cómo visualizar el contenido del DRI":https://github.com/CICBA/DSpace/wiki/Cómo-visualizar-el-contenido-del-DRI
-**** Agregar un nuevo aspecto
-*** Línea de comandos
-**** Agregar un nuevo usuario
-**** Testear configuración de email
-*** "Cómo modificar los mensajes de email":https://github.com/CICBA/DSpace/wiki/Cómo-modificar-los-mensajes-de-email
+** "Gestionar flujo de pasos en el Workflow y Submission":https://github.com/CICBA/DSpace/wiki/Gestionar-flujo-de-pasos-en-el-Workflow-y-Submission
+*** "Activar/Desactivar Embargo Simple/Avanzado":https://github.com/CICBA/DSpace/wiki/Embargo-simple-y-avanzado
+*** "Activar/Desactivar uso de Licencias CC":https://github.com/CICBA/DSpace/wiki/Activar-Desactivar-uso-de-Licencias-CC
+** "Configurar campos del formulario de Submission":https://github.com/CICBA/DSpace/wiki/Modificar-campos-del-formulario-de-Submission
+** "Gestionar facets de búsqueda":https://github.com/CICBA/DSpace/wiki/Gestionar-facets-de-b%C3%BAsqueda
+** XMLUI
+*** "Modificar la vista del item (item-view)":https://github.com/CICBA/DSpace/wiki/Modificar-la-vista-del-item-(item-view)
+*** "Modificar la vista de resultados de discovery":https://github.com/CICBA/DSpace/wiki/Modificar-la-vista-de-resultados-de-discovery
+*** "Modificar el home":https://github.com/CICBA/DSpace/wiki/Modificar-el-home
+*** "Cambiar contenido de páginas estáticas":https://github.com/CICBA/DSpace/wiki/Cambiar-contenido-de-páginas-estáticas
+*** "Cómo visualizar el contenido del DRI":https://github.com/CICBA/DSpace/wiki/Cómo-visualizar-el-contenido-del-DRI
+*** Agregar un nuevo aspecto
+** Línea de comandos
+*** Agregar un nuevo usuario
+*** Testear configuración de email
+** "Cómo modificar los mensajes de email":https://github.com/CICBA/DSpace/wiki/Cómo-modificar-los-mensajes-de-email
