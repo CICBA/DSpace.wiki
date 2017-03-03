@@ -1,5 +1,5 @@
 ### Índice
-- [Pasos para agregar un metadato](https://github.com/CICBA/DSpace/wiki/Alta%2C-baja-y-modificaci%C3%B3n-de-un-metadato#pasos-para-agregar-un-metadato)
+- [Pasos para agregar un metadato](https://github.com/CICBA/DSpace/wiki/Modificar-campos-del-formulario-de-Submission#agregar-campo)
 - [Restringir metadato a tipología](https://github.com/CICBA/DSpace/wiki/Modificar-campos-del-formulario-de-Submission#restringir-a-una-tipolog%C3%ADa-documental-en-particular)
 - [Configurar obligatoriedad de campo](https://github.com/CICBA/DSpace/wiki/Modificar-campos-del-formulario-de-Submission#configurar-obligatoriedad-del-campo)
 - [Configurar carga de campo para Workflow/Submission](https://github.com/CICBA/DSpace/wiki/Modificar-campos-del-formulario-de-Submission#configurar-carga-para-usuario-de-submission-y-workflow)
