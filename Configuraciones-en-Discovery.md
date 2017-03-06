@@ -3,6 +3,7 @@
 * [Personalizar filtros y facets](https://github.com/CICBA/DSpace/wiki/Gestionar-facets-de-b%C3%BAsqueda#personalizar-filtros-y-facets)
 * [Facets jerárquicos](https://github.com/CICBA/DSpace/wiki/Gestionar-facets-de-b%C3%BAsqueda#facets-jer%C3%A1rquicos-basados-en-taxonom%C3%ADas)
 * [Opciones de ordenamiento](https://github.com/CICBA/DSpace/wiki/Gestionar-facets-de-b%C3%BAsqueda#personalizar-orden-de-los-resultados-de-la-b%C3%BAsqueda)
+* [Configuración específica por colección](https://github.com/CICBA/DSpace/wiki/Gestionar-facets-de-b%C3%BAsqueda#configuraci%C3%B3n-espec%C3%ADfica-por-colecci%C3%B3n)
 
 ### Ejemplos de configuraciones en discovery.xml.
 
@@ -113,5 +114,31 @@ Agregar opción de ordenamiento basada en el metadato dc.title
 </bean>
 ```
 
+#### Configuración específica por colección
+
+DSpace permite configurar una GUI Discovery específica por colección. Para esto, es necesario crear una configuración distinta a la [default](https://github.com/CICBA/DSpace/wiki/Discovery#gui-de-discovery-default-configuration).
+
+```xml
+    <bean id="org.dspace.discovery.configuration.DiscoveryConfigurationService" class="org.dspace.discovery.configuration.DiscoveryConfigurationService">
+        <property name="map">
+            <map>
+                <!--The map containing all the settings,
+                    the key is used to refer to the page (the "site" or a community/collection handle)
+                    the value-ref is a reference to an identifier of the DiscoveryConfiguration format
+                    -->
+                <!--The default entry, DO NOT REMOVE the system requires this-->
+               <entry key="default" value-ref="defaultConfiguration" />
+               <!-- Configuracion para la comunidad/colección 7621 -->
+               <entry key="123456789/7621" value-ref="configuracionEspecífica7621"/>
+            </map>
+       </property>
+   <!-- ... -->
+   </bean>
+
+   <bean id="configuracionEspecífica7621" class="org.dspace.discovery.configuration.DiscoveryConfiguration" scope="prototype">
+        <!-- Poner configuración específica de Discovery para la colección 7621 -->
+   </bean>
+
+```
 
 Para más información, ir a la página de [Discovery](https://wiki.duraspace.org/display/DSDOC6x/Discovery) en el wiki de DSpace.
