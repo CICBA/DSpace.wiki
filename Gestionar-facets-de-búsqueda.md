@@ -1,32 +1,8 @@
 ### Índice
-* [Qué es un facet de búsqueda](https://github.com/CICBA/DSpace/wiki/Gestionar-facets-de-b%C3%BAsqueda#que-es-un-facet-de-b%C3%BAsqueda)
-* [Archivos de configuración en Discovery](https://github.com/CICBA/DSpace/wiki/Gestionar-facets-de-b%C3%BAsqueda/_edit#archivos-de-configuraci%C3%B3n)
 * [No indexar ciertos metadatos](https://github.com/CICBA/DSpace/wiki/Gestionar-facets-de-b%C3%BAsqueda#no-indexar-ciertos-metadatos)
 * [Personalizar filtros y facets](https://github.com/CICBA/DSpace/wiki/Gestionar-facets-de-b%C3%BAsqueda#personalizar-filtros-y-facets)
 * [Facets jerárquicos](https://github.com/CICBA/DSpace/wiki/Gestionar-facets-de-b%C3%BAsqueda#facets-jer%C3%A1rquicos-basados-en-taxonom%C3%ADas)
 * [Opciones de ordenamiento](https://github.com/CICBA/DSpace/wiki/Gestionar-facets-de-b%C3%BAsqueda#personalizar-orden-de-los-resultados-de-la-b%C3%BAsqueda)
-
-### ¿Que es un facet de búsqueda?
-
- Desde la perspectiva del usuario, un facet de búsqueda divide el resultado de una búsqueda en múltiples categorías, generalmente mostrando la cantidad de resultados para cada uno, y permite al usuario desglosar o restringir el resultado de la búsqueda basado en esos facets.
-
- Cuando uno habilita Discovery en Dspace, se visualizaran los facets en una sección por defecto, a la derecha de de las opciones de búsqueda. 
-
-![Facet](https://wiki.duraspace.org/download/thumbnails/45548185/Screen%20shot%202011-08-23%20at%2016.58.00.png?version=1&modificationDate=1314129630119&api=v2)
-
-### Archivos de configuración
-
-La configuración de Discovery se encuentra separada en 2 archivos:
- * **Configuración General:** [dspace-install-dir/config/modules/discovery.cfg](https://wiki.duraspace.org/display/DSDOC6x/Discovery#Discovery-GeneralDiscoverysettings(config/modules/discovery.cfg))
- * **Configuración de la interfaz:** [dspace-install-dir/config/spring/api/discovery.xml](https://wiki.duraspace.org/display/DSDOC6x/Discovery#Discovery-ModifyingtheDiscoveryUserInterface(config/spring/api/discovery.xml))
-
-#### Default Configuration
-
-El archivo **discovery.xml** tiene una sección ([aquí](https://github.com/CICBA/DSpace/wiki/Gestionar-facets-de-b%C3%BAsqueda/_edit#archivos-de-configuraci%C3%B3n)) donde se *referencian* los beans que componen el módulo de busqueda:
-* Filters
-* Facets simples y Jerárquicos
-* Sorts
-* Otras configuraciones
 
 ### Ejemplos de configuraciones en discovery.xml.
 
@@ -121,14 +97,14 @@ El facet mostrará el nivel superior, y al cliquear en él el resto de los facet
 
 Notar que la clase SidebarFacetConfiguration cambió a HierarchicalSidebarFacetConfiguration.
 
-**Propiedades**:
+Propiedades:
 
  * ***splitter***: el divisor utilizado para separar nodos.
  * ***skipFirstNodeLevel*** (opcional): Toma como valores "true" o "false" para no visualizar el nodo de nivel superior. Por defecto se selecciona "true".
 
 #### Personalizar orden de los resultados de búsqueda
 
- **Agregar opción de ordenamiento basada en el metadato dc.title**
+Agregar opción de ordenamiento basada en el metadato dc.title
 
 ```xml
 <bean id="sortTitle" class="org.dspace.discovery.configuration.DiscoverySortFieldConfiguration">
@@ -136,5 +112,6 @@ Notar que la clase SidebarFacetConfiguration cambió a HierarchicalSidebarFacetC
         <property name="type" value="text"/>
 </bean>
 ```
+
 
 Para más información, ir a la página de [Discovery](https://wiki.duraspace.org/display/DSDOC6x/Discovery) en el wiki de DSpace.
