@@ -49,13 +49,12 @@ h3. Desarrollo
 ** "Google Analytics":https://github.com/CICBA/DSpace/wiki/Estadísticas#google-analytics
 ** "Estadísticas":https://github.com/CICBA/DSpace/wiki/Estad%C3%ADsticas
 **** "Solr Statistics":https://github.com/CICBA/DSpace/wiki/Estadísticas#estadisticas-de-solr
-*** Discovery
+*** "Discovery":https://github.com/CICBA/DSpace/wiki/Discovery
 *** "Embargo":https://github.com/CICBA/DSpace/wiki/Embargo
 *** "Authority Management":https://github.com/CICBA/DSpace/wiki/Authority-Management
 *** "i18n":https://github.com/CICBA/DSpace/wiki/Internacionalización-(i18n)
 *** "Auuthorization: grupos, usuarios y permisos":https://github.com/CICBA/DSpace/wiki/Grupos-en-DSpace
 *** "Submission y Workflow":https://github.com/CICBA/DSpace/wiki/Submission-y-Workflow
-*** Workflow 
 * Operaciones comunes
 ** "Alta, baja y modificación de un metadato":https://github.com/CICBA/DSpace/wiki/Alta,-baja-y-modificaci%C3%B3n-de-un-metadato
 ** "Gestionar flujo de pasos en el Workflow y Submission":https://github.com/CICBA/DSpace/wiki/Gestionar-flujo-de-pasos-en-el-Workflow-y-Submission
