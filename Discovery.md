@@ -18,12 +18,28 @@ La configuración de Discovery se encuentra separada en 2 archivos:
 
 Discovery se inicializa mediante una serie de beans definidos en el archivo **discovery.xml**; este archivo tiene una sección ([aquí](https://github.com/CICBA/DSpace/wiki/Gestionar-facets-de-b%C3%BAsqueda/_edit#archivos-de-configuraci%C3%B3n)) donde se *referencian* los beans que componen el módulo de busqueda:
 * [Search Filters](https://github.com/CICBA/DSpace/wiki/Discovery#search-filters)
-* Facets simples y Jerárquicos
-* Sorts
+* [Facets](https://github.com/CICBA/DSpace/wiki/Discovery#facets)
+* [Sorts](https://github.com/CICBA/DSpace/wiki/Discovery#sorts)
 * Otras configuraciones
 
 Posteriormente, la vista será renderizada por la interfaz web seleccionada (XMLUI o JSPUI) a partir de estos componentes.
 
+Para una mayor referencia, leer la [documentación oficial](https://wiki.duraspace.org/display/DSDOC6x/Discovery#Discovery-Defaultsettings) sobre la configuración de Discovery.
+
 #### Search Filters
+
 Uno puede refinar el conjunto de búsqueda mediante la aplicación de filtros. Un filtro permite seleccionar contenidos a partir de un metadato específico; en el ejemplo se filtra por título.
 ![Filtro de búsqueda en DSpace](https://cloud.githubusercontent.com/assets/6214284/23619155/7f554e1c-0271-11e7-9e9a-66ba04b8c674.png)
+
+#### Facets
+
+Desde la perspectiva del usuario, un facet de búsqueda divide el resultado de una búsqueda en múltiples categorías, generalmente mostrando la cantidad de resultados para cada uno, y permite al usuario desglosar o restringir el resultado de la búsqueda basado en esos facets.
+
+ Cuando uno habilita Discovery en Dspace, se visualizaran los facets en una sección por defecto, a la derecha de de las opciones de búsqueda. 
+
+![Facet](https://cloud.githubusercontent.com/assets/6214284/23619850/c0eda3ea-0273-11e7-9aeb-a24b2c65a842.png)
+
+#### Sorts
+
+Los resultados pueden ordenarse mediante algún criterio específico. Además de las opciones de ordenamiento, se pueden específicar la cantidad de resultados a mostrar por página de resultado.
+![Opciones de ordenamiento DSpace](https://cloud.githubusercontent.com/assets/6214284/23620500/df3affe4-0275-11e7-9770-be5f65cde0ac.png)
