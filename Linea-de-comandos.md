@@ -23,6 +23,7 @@
 ./bin/dspace oai import -co
 ```
 ## Cargar nuevos metadatos al sistema
+Para modificar la [registry de metadatos](https://wiki.duraspace.org/display/DSDOC6x/Metadata+and+Bitstream+Format+Registries) en DSpace
 ```bash
 ./bin/dspace registry-loader -metadata /path/to/new-metadata.xml
 ```
