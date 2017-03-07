@@ -37,7 +37,7 @@ Luego de compilar el código, se creará el directorio `[DSpace-SRC]/dspace/targ
 cd [DSpace-SRC]/dspace/target/dspace-installer
 ant update
 ```
-Luego de una exitosa ejecución, tendremos en nuestro directorio [${dspace.dir}](https://github.com/CICBA/DSpace/blob/master/dspace/config/dspace.cfg#L21-L23) (generalmente `[DSpace-SRC]/install`) todo el código correctamente instalado.
+Luego de una exitosa ejecución, tendremos en nuestro directorio [${dspace.dir}](https://github.com/CICBA/DSpace/blob/15f6e06892a14f6647c887e1b4b8676ddb4469f9/dspace/config/local.cfg.EXAMPLE#L31) (generalmente `[DSpace-SRC]/install`) todo el código correctamente instalado.
 
 #### (Opcional) Liberar espacio luego de la instalación
 Al ejecutar `ant update`, una de las sub-tareas que realiza durante su ejecución es realizar un `backup` de algunos directorios que estaban en el directorio de instalación (lib.bak-*, etc.bak-*, webapps.bak-*, bin.bak-*). A medida que realizamos varias actualizaciones mediante `ant`, se van generando de forma acumulativa ya que corresponden a distintas fechas, y van ocupando un excesivo espacio.
