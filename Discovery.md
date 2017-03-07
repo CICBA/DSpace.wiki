@@ -28,7 +28,7 @@ La configuración de Discovery se encuentra separada en 2 archivos:
 
 ### GUI de Discovery (Default Configuration)
 
-Discovery se inicializa mediante una serie de beans definidos en el archivo **discovery.xml**; este archivo tiene una sección ([aquí](https://github.com/CICBA/DSpace/wiki/Gestionar-facets-de-b%C3%BAsqueda/_edit#archivos-de-configuraci%C3%B3n)) donde se *referencian* los beans que componen el módulo de busqueda:
+Discovery se inicializa mediante una serie de beans definidos en el archivo **discovery.xml**; este archivo tiene una sección ([aquí](https://github.com/CICBA/DSpace/blob/15f6e06892a14f6647c887e1b4b8676ddb4469f9/dspace/config/spring/api/discovery.xml#L93-L218) donde se *referencian* los beans que componen el módulo de busqueda:
 * [Search Filters](https://github.com/CICBA/DSpace/wiki/Discovery#search-filters)
 * [Facets](https://github.com/CICBA/DSpace/wiki/Discovery#facets)
 * [Sorts](https://github.com/CICBA/DSpace/wiki/Discovery#sorts)
