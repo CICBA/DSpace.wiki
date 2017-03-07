@@ -17,7 +17,7 @@ Se llama **Discovery** al módulo de búsqueda de contenido en el repositorio. E
 ##### Browse o Exploración del repositorio
 ![Exploración en el DSpace](https://cloud.githubusercontent.com/assets/6214284/23617879/4b33bde8-026d-11e7-93c1-d04efaeb247c.png)
 
-##### Búsqueda en Discovery
+##### Búsqueda facetada en Discovery
 ![Modulo de busqueda en DSpace](https://cloud.githubusercontent.com/assets/6214284/23612271/920e165a-0259-11e7-9469-b9800ccc0dc8.png)
 
 ### Archivos de configuración
