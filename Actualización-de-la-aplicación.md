@@ -1,7 +1,7 @@
 Como se vió en la sección [Instalación de CIC-Digital de forma local](https://github.com/CICBA/DSpace/wiki/Instalaci%C3%B3n-de-CIC-Digital-de-forma-local), durante el proceso de instalación, `mvn` y `ant` son dos potentes herramientas utilizadas para compilar código, manejar dependencias hacia librerías, crear directorios de instalación, mover archivos, etc. 
 
 Los pasos básicos para compilar toda la aplicación en nuestro **entorno de desarrollo** son los siguientes:
-> **NOTA**: si se utiliza este procedimiento en un _entorno de producción_, previamente debe hacerse un **backup** de la base de datos.
+> **NOTA**: si se utiliza este procedimiento en un _entorno de producción_, previamente debe hacerse un **backup** de la base de datos, y además de cualquier archivo de configuración no versionado.
 
 1- Ejecutar `mvn`.
 ```
