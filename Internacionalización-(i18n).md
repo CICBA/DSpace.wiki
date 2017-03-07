@@ -15,6 +15,7 @@ La [localización](https://es.wikipedia.org/wiki/Internacionalización_y_localiz
 
 ### i18n en XMLUI
 
+
 ### Idioma para metadatos
 
 #### I18n en input-forms.xml
