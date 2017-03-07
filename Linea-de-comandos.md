@@ -14,13 +14,23 @@
 ./bin/dspace test-email
 ```
 ## Re-indexar cores discovery y oai
-- Discovery
+#### Discovery
+Ante cambios en la configuración de Discovery, es necesario reconstruir todo el índice...
 ```bash
 ./bin/dspace index-discovery -bos
 ```
-- OAI
+Sino simplemente basta con actualizarlo (sin parámetros `-bos`)
+```bash
+./bin/dspace index-discovery
+```
+#### OAI
+Ante cambios en el código de la aplicación OAI, es necesario reconstruir todo el índice...
 ```bash
 ./bin/dspace oai import -co
+```
+Sino simplemente basta con actualizarlo (sin los parámetros `-co`)
+```bash
+./bin/dspace oai import
 ```
 ## Cargar nuevos metadatos al sistema
 Para modificar la [registry de metadatos](https://wiki.duraspace.org/display/DSDOC6x/Metadata+and+Bitstream+Format+Registries) en DSpace
