@@ -42,7 +42,7 @@ h3. Desarrollo
 * Aplicaciones
 ** "XMLUI":https://github.com/CICBA/DSpace/wiki/XMLUI
 *** "Mirage2":https://github.com/CICBA/DSpace/wiki/Mirage2
-** OAI
+** "OAI":https://github.com/CICBA/DSpace/wiki/OAI
 ** Solr
 ** Otras: JSPUI, Sword, Rest...
 * Módulos principales
