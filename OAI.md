@@ -49,5 +49,23 @@ Los Contexts pueden ser vistos como sets (Definidos en el protocolo OAI-PMH).
 
 Esta implementación facilita el hecho de que uno pueda necesitar un metadata format específico para un determinado contexto. Los requerimientos para Driver difieren ligeramente a los de OpenAIRE. Entonces para cada contexto uno puede implementar un transformer específico.
 
+OAI 2.0 permite configurar un data source. Por defecto los metadatos requeridos se encuentran en el indice de  Solr (separado en el core "oai").
 
+## OAI Manager (Solr Data Source)
+
+OAI manager es una utilidad que permite realizar ciertas operaciones administrativas con OAI. Se puede acceder a él a través de la linea de comandos de la siguiente manera:
+
+###Sintaxis.
+    [dspace]/bin/dspace oai <acción> [parametros]
+
+###Acciones
+
+    import  Importa items DSpace al índice OAI Solr (tambien limpia la cache de OAI)
+    clean-cache  Limpia la cache de OAI
+
+###Parametros
+    -o Optimiza indices despues de indexar
+    -c Limpia el indice de Solr antes de indexar (importa todos los items otra vez)
+    -v Verbose output
+    -h Ayuda
 
