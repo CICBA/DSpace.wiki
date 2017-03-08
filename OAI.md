@@ -7,6 +7,7 @@ Data Providers son repositorios que exponen metadatos estructurados via OAI-PMH 
 
 OAI-PMH esta compuesto por un conjunto de seis verbos o servicios que son invocados via HTTP.
 
+Para mas información ver: [https://www.openarchives.org/OAI/2.0/openarchivesprotocol.htm](https://www.openarchives.org/OAI/2.0/openarchivesprotocol.htm)
 
 ## Activación del Servidor OAI-PMH
 
@@ -44,3 +45,6 @@ Los Contexts pueden ser visto como distintas interfaces virtuales OAI, pudiendo 
 
 Esta solución puede satisfacer los requerimientos tanto de Driver, OpenAIRE u otros requerimientos como los que exige [SNRD](http://repositorios.mincyt.gob.ar/).
 
+Contexts pueden ser vistos como sets (Definidos en el protocolo OAI-PMH). The magic of XOAI happens when one need specific metadata format to be shown in each context. Metadata requirements by Driver slightly differs from the OpenAIRE ones. So for each context one must define its specific transformer. So, contexts could be seen as an extension to the concept of sets.
+To implement an OAI interface from the XOAI core library, one just need to implement the datasource interface.
+OAI
