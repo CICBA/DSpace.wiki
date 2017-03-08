@@ -45,6 +45,9 @@ Los Contexts pueden ser visto como distintas interfaces virtuales OAI, pudiendo 
 
 Esta solución puede satisfacer los requerimientos tanto de Driver, OpenAIRE u otros requerimientos como los que exige [SNRD](http://repositorios.mincyt.gob.ar/).
 
-Contexts pueden ser vistos como sets (Definidos en el protocolo OAI-PMH). The magic of XOAI happens when one need specific metadata format to be shown in each context. Metadata requirements by Driver slightly differs from the OpenAIRE ones. So for each context one must define its specific transformer. So, contexts could be seen as an extension to the concept of sets.
-To implement an OAI interface from the XOAI core library, one just need to implement the datasource interface.
-OAI
+Los Contexts pueden ser vistos como sets (Definidos en el protocolo OAI-PMH). 
+
+Esta implementación facilita el hecho de que uno pueda necesitar un metadata format específico para un determinado contexto. Los requerimientos para Driver difieren ligeramente a los de OpenAIRE. Entonces para cada contexto uno puede implementar un transformer específico.
+
+
+
