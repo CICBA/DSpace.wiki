@@ -58,7 +58,7 @@ Para customizar/modificar mensajes i18n en una aplicación DSpace, hay que:
 
 ## Idioma para metadatos
 
-Durante la carga de metadatos durante el proceso de Submission, los metadatos se guardarán en el idioma por defecto configurado en `locale.default`. Por ejemplo:
+Durante la carga de metadatos en el Submission, los metadatos se guardarán en el idioma por defecto configurado en `locale.default`. Por ejemplo:
 
 metadato|valor|autoridad|idioma
 ---|---|---|---
