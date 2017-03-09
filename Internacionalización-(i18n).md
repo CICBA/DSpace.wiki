@@ -85,7 +85,7 @@ Imaginemos que queremos que el metadato `dc.title` permita seleccionar su idioma
 </field>
 ```
 
-Los idiomas posibles a seleccionar serán cargados desde el [<value-pairs>](https://github.com/CICBA/DSpace/blob/dc16340e6198ab5dc1897697cb84c0cb2390502a/dspace/config/input-forms.xml#L691-L716) con el nombre **${value-pair-name}**.
+Los idiomas posibles a seleccionar serán cargados desde el [&lt;value-pairs&gt;](https://github.com/CICBA/DSpace/blob/dc16340e6198ab5dc1897697cb84c0cb2390502a/dspace/config/input-forms.xml#L691-L716) con el nombre **${value-pair-name}**.
 
 Para que ésto funcione, además hay que "hardcodear" el nombre del `value-pairs` en la variable estática [DCInput#LanguageName](https://github.com/CICBA/DSpace/blob/0a25cfc9c4755315faf846d4a7999e92cb8cdccf/dspace-api/src/main/java/org/dspace/app/util/DCInput.java#L41). En el futuro se mejorará este aspecto.
 
