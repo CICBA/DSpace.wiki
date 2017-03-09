@@ -1,9 +1,17 @@
-Como se vió en la sección [Submission y Workflow](https://github.com/CICBA/DSpace/wiki/Submission-y-Workflow), los archivos que definen la configuración son archivos XML, pudiendo definir un proceso de Workflow o Submission para una colección en particular o de forma genérica para cualquier colección que no tenga un proceso específicado.
+**Índice**
+* [Definir submission y workflow para una colección específica](https://github.com/CICBA/DSpace/wiki/Gestionar-flujo-de-pasos-en-el-Workflow-y-Submission#definir-submission-y-workflow-para-una-colecci%C3%B3n-espec%C3%ADfica).
+* [Agregar nuevos pasos y alterar el flujo de ejecución](https://github.com/CICBA/DSpace/wiki/Gestionar-flujo-de-pasos-en-el-Workflow-y-Submission#agregar-nuevos-pasos-y-alterar-el-flujo-de-ejecuci%C3%B3n)
 
-Ejemplificaremos con una colección ficticia llamada "Videos Institucionales", cuyo handle es "123456789/99".
+***
+
+Definiremos un [Workflow y Submission](https://github.com/CICBA/DSpace/wiki/Submission-y-Workflow) específicos para una colección en particular, ejemplificando con una colección ficticia llamada "Videos Institucionales", cuyo handle es "123456789/99".
+
+Se realizarán:
+* **cambios en el Submission**: agregar paso que permita subir los subtítulos correspondientes al video que está subiendo.
+* **cambios en el Workflow**: agregar paso que permita revisar y añadir/editar subtítulos de los videos subidos. 
 
 
-### Definir proceso para una colección específica
+### Definir submission y workflow para una colección específica
 Tanto para el Submission como para el Workflow, en cada uno de los procesos para la colección "123456789/99" reutilizaremos la mayoría de los pasos que vienen por defecto, pero realizaremos algunas modificaciones.
 
 #### Submission específico
@@ -78,7 +86,7 @@ El **orden de ejecución** de los pasos en el Submission es estrictamente igual 
 ```
 Esta configuración de workflow para la colección "123456789/99" sólo consta de un único paso encargado de editar los metadatos y aprobar el item enviado para su publicación. Además, debe crearse un *grupo del sistema* llamado "VIDEO-ADMIN" para que el workflow asigne al conjunto de personas vinculadas a ese grupo la ejecución del mismo. Mediante el uso del `userSelectionMethod="claimaction"` se indica que se asigne las acciones de este paso a cualquier persona perteneciente al grupo "VIDEO-ADMIN".
 
-### Agregar nuevos pasos y alterar el flujo
+### Agregar nuevos pasos y alterar el flujo de ejecución
 Supongamos que partimos de un flujo convencional de DSpace como el anterior, y que a éste queremos agregarle `<step>` adicionales que se encarguen de acciones específicas sobre los videos subidos, como la posibilidad de anexarle un archivo de subtítulos, verificación de contenido del video, etc.
 
 Para agregar nuevos pasos y modificar el flujo de ejecución hay que tener en cuenta distintas consideraciones en cada situación.
@@ -191,4 +199,12 @@ Para ésto se realizarán las configuraciones necesarias en los archivos corresp
          <property name="requiresUI" value="true"/>
     </bean>
 ```
-_**TODO: Seguir completando**_
+
+##### Tercer acción `editaction`
+
+Si los dos pasos anteriores se ejecutaron sin problemas, sigue el paso de editar el item. Esta es una acción nativa en DSpace y permite:
+* *editar* los metadatos del item,
+* *aprobar* el item para continuar con el workflow,
+* ó *rechazar* el item por algún motivo.
+
+Luego de la exitosa ejecución de este paso, el item se archivará en el repositorio y quedará accesible al público.
