@@ -1,18 +1,23 @@
-#Manejo de Autoridades en CIC-Digital
+**Índice**
+* [Qué es un autoridad](https://github.com/CICBA/DSpace/wiki/Authority-Management#qu%C3%A9-es-un-autoridad)
+* [Herramienta de gestión de autoridades](https://github.com/CICBA/DSpace/wiki/Authority-Management#herramienta-de-gesti%C3%B3n-de-autoridades)
+* [Casos de uso](https://github.com/CICBA/DSpace/wiki/Authority-Management#casos-de-uso)
+* [Autoridades en DSpace](https://github.com/CICBA/DSpace/wiki/Authority-Management#autoridades-en-dspace)
+* [Implementación](https://github.com/CICBA/DSpace/wiki/Authority-Management#implementaci%C3%B3n-para-dspacecic-digital)
 
-##Introducción
+## ¿Qué es un autoridad?
 
 Una **autoridad** es una fuente de valores fijos para un dominio determinado, donde cada valor es identificado por una clave.
 
 La necesidad de unificar los puntos de acceso a un determinado catálogo bibliográfico y entidad asociadas, como autores, es el origen del concepto de autoridades. 
 
-##Herramienta de gestión de autoridades
+## Herramienta de gestión de autoridades
 
 La gestión de autoridades se realiza sobre una plataforma definida especialmente para CIC-DIGITAL y que se sustenta sobre el software de gestión de contenidos **Drupal** y varios módulos complementarios.
 
 Se eligió Drupal como herramienta de gestión dado que permite definir y gestionar de manera simple autoridades y vocabularios controlados, gracias a su soporte de nodos y taxonomías. Esta flexibilidad del modelo subyacente facilita el modelado de relaciones complejas a la vez que permite utilizar otras herramientas que ya existen como módulos de importación, exportación y provisión de un servicio de búsqueda SPARQL a partir de mapeos RDF. Particularmente este último módulo es que provee la funcionalidad necesaria para que sus datos sean accedidos desde DSpace en tripletas RDF. 
 
-##Casos de uso 
+## Casos de uso 
 
 En CIC-DIGITAL independientemente de cual sea el valor de un metadato, este puede estar haciendo referencia al mismo recurso que otro metadato con distinto valor. Es por eso que se implementa una base de datos con autoridades con la cual se controla el vocabulario asociado para algunos metadatos.
 
