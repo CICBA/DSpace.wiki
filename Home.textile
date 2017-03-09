@@ -1,4 +1,4 @@
-!https://camo.githubusercontent.com/7a93ebd7b99edb2bb9ae0d774b74fd03fce7dcdb/68747470733a2f2f646f63732e676f6f676c652e636f6d2f75633f69643d304239516a46415a50344a76785530704451325253567a4e3356484d266578706f72743d646f776e6c6f6164!:https://digital.cic.gba.gob.ar/
+!https://cloud.githubusercontent.com/assets/6214284/23753979/225ff8ce-04ba-11e7-9a33-d83c43e3b239.png!:https://digital.cic.gba.gob.ar/
 
 *¡Bienvenidos a CIC-Digital!*
 
@@ -53,7 +53,7 @@ h3. Desarrollo
 *** "Embargo":https://github.com/CICBA/DSpace/wiki/Embargo
 *** "Authority Management":https://github.com/CICBA/DSpace/wiki/Authority-Management
 *** "i18n":https://github.com/CICBA/DSpace/wiki/Internacionalización-(i18n)
-*** "Auuthorization: grupos, usuarios y permisos":https://github.com/CICBA/DSpace/wiki/Grupos-en-DSpace
+*** "Authorization: grupos, usuarios y permisos":https://github.com/CICBA/DSpace/wiki/Grupos-en-DSpace
 *** "Submission y Workflow":https://github.com/CICBA/DSpace/wiki/Submission-y-Workflow
 * Operaciones comunes
 ** "Alta, baja y modificación de un metadato":https://github.com/CICBA/DSpace/wiki/Alta,-baja-y-modificaci%C3%B3n-de-un-metadato
