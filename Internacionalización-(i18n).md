@@ -6,7 +6,7 @@ DSpace cuenta con una interfaz completamente internacionalizable. Además de pro
 * [i18n en XMLUI](https://github.com/CICBA/DSpace/wiki/Internacionalizaci%C3%B3n-%28i18n%29#i18n-en-xmlui)
 * [Customización de mensajes](https://github.com/CICBA/DSpace/wiki/Internacionalizaci%C3%B3n-%28i18n%29#customizaci%C3%B3n-de-mensajes-i18n)
 * [Idioma de metadatos](https://github.com/CICBA/DSpace/wiki/Internacionalizaci%C3%B3n-%28i18n%29#idioma-para-metadatos)
-* [i18n en input-forms.xml](https://github.com/CICBA/DSpace/wiki/Internacionalizaci%C3%B3n-%28i18n%29/_edit#i18n-en-input-formsxml)
+* [i18n en input-forms.xml](https://github.com/CICBA/DSpace/wiki/Internacionalizaci%C3%B3n-%28i18n%29#i18n-en-input-formsxml)
 
 ## Configuración de idioma
 
