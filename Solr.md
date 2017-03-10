@@ -15,23 +15,32 @@ Dspace contiene una instalación multicore de Solr. Esto significa que existen m
 Las intancias de Solr en Dspace Discovery son llamadas "search" and "statistics". 
  * search: contiene datos, acerca de comunidades, colecciones, items, y bistreams.
  * statistics: contiene datos acerca de búsquedas, accesos de usuarios, IPs etc.
+ * oai: se indexan metadatos que serán utilizados por la aplicación OAI.
+ * authority: contiene información acerca de los authorities definidos en Dspace.
 
 Estas instancias son accesibles siguiendo las siguientes URLs (relativas al servidor Dspace):
 
     http://localhost:8080/solr/search/
     http://localhost:8080/solr/statistics/
+    http://localhost:8080/solr/oai/
+    http://localhost:8080/solr/authority/
 
 ### Interface de administración de Solr
 
 Ambos cores tienen diferentes interfaces de administración que permiten visualizar sus respectivos esquemas, configuraciones y enviar consultas. Ver:
+
     http://localhost:8080/solr/search/admin/
     http://localhost:8080/solr/statistics/admin/
+    http://localhost:8080/solr/oai/admin/
+    http://localhost:8080/solr/authority/admin/
 
 ### Consultas Solr
 La URL base para el manejador de busquedas en Solr es:
 
     http://localhost:8080/solr/search/search
     http://localhost:8080/solr/statistics/search
+    http://localhost:8080/solr/statistics/oai
+    http://localhost:8080/solr/statistics/authority
 
 Conociendo algunos campos desde Solr Admin se pueden realizar consultas.
 Ver: 
