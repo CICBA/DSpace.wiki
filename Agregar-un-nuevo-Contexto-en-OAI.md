@@ -6,13 +6,13 @@ lo siguiente
 
 <Context baseurl="snrd" name="srnd context">
     <Transformer ref="snrdTransformer"/>
-	<Filter ref="snrdFilter"/>
-    	<Set ref="snrdSet"/>
-    	<Format ref="oaidc"/>
-    	<Format ref="xoai"/>
+    <Filter ref="snrdFilter"/>
+    <Set ref="snrdSet"/>
+    <Format ref="oaidc"/>
+    <Format ref="xoai"/>
     	
-    	<Description>
-    		This context complies with SNRD rules.
-    	</Description>
+    <Description>
+    	This context complies with SNRD rules.
+    </Description>
 </Context>
 ```
