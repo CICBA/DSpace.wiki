@@ -69,4 +69,6 @@ h3. Desarrollo
 *** "Cambiar contenido de páginas estáticas":https://github.com/CICBA/DSpace/wiki/Cambiar-contenido-de-páginas-estáticas
 *** "Cómo visualizar el contenido del DRI":https://github.com/CICBA/DSpace/wiki/Cómo-visualizar-el-contenido-del-DRI
 *** Agregar un nuevo aspecto
+** OAI
+*** "Agregar un nuevo Contexto en OAI":https://github.com/CICBA/DSpace/wiki/Agregar-un-nuevo-Contexto-en-OAI
 ** "Modificar los mensajes de email":https://github.com/CICBA/DSpace/wiki/Cómo-modificar-los-mensajes-de-email
