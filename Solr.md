@@ -37,7 +37,9 @@ Conociendo algunos campos desde Solr Admin se pueden realizar consultas.
 Ver: 
 
 [CommonQueryParameters](https://wiki.apache.org/solr/CommonQueryParameters)
+
 [SolrQuerySyntax](https://wiki.apache.org/solr/SolrQuerySyntax)
+
 [Tutorial Solr](http://www.solrtutorial.com/solr-query-syntax.html)
 
 También se puede ver el archivo de log de Solr. Para ver las consultas generadas por XMLUI en tiempo real: 
