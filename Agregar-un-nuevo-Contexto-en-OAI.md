@@ -1,7 +1,8 @@
 # Agregar un nuevo Contexto en OAI
 
-Para agregar un nuevo contexto en OAI es necesario agregar en el archivo [dspace]/config/crosswalks/oai/xoai.xml
+Para agregar un nuevo contexto en OAI es necesario agregar en el archivo **[dspace]/config/crosswalks/oai/xoai.xml**
 lo siguiente
+```xml
 
     <Context baseurl="snrd" name="srnd context">
         <Transformer ref="snrdTransformer"/>
@@ -14,4 +15,4 @@ lo siguiente
     		This context complies with SNRD rules.
     	</Description>
     </Context>
-
+```
