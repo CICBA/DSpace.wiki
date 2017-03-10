@@ -71,5 +71,5 @@ h3. Desarrollo
 *** Agregar un nuevo aspecto
 ** OAI
 *** "Agregar un nuevo Contexto en OAI":https://github.com/CICBA/DSpace/wiki/Agregar-un-nuevo-Contexto-en-OAI
-*** "Agregar un formato en OAI"https://github.com/CICBA/DSpace/wiki/Agregar-un-formato-en-OAI
+*** "Agregar un formato en OAI":https://github.com/CICBA/DSpace/wiki/Agregar-un-formato-en-OAI
 ** "Modificar los mensajes de email":https://github.com/CICBA/DSpace/wiki/Cómo-modificar-los-mensajes-de-email
