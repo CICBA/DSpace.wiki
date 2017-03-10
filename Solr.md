@@ -45,4 +45,5 @@ También se puede ver el archivo de log de Solr. Para ver las consultas generada
     tail -f /dspace/log/solr.log
 
 
+
    
