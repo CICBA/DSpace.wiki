@@ -1,6 +1,6 @@
 # Agregar un formato en OAI
 
-Para agregar un nuevo formato en OAI es necesario agregar en en ** [dspace]/config/crosswalks/oai/metadataFormats ** lo siguiente.
+Para agregar un nuevo formato en OAI es necesario agregar en en **[dspace]/config/crosswalks/oai/metadataFormats** lo siguiente.
 
 ```xml
 <Format id="[IDENTIFICADOR]">
@@ -18,7 +18,7 @@ Para agregar un nuevo formato en OAI es necesario agregar en en ** [dspace]/conf
 | NAMESPACE  | XML Namespace del schema creado |
 | SCHEMA_LOCATION  | URI del XSD del schema  |
 
-** Ejemplo: **
+**Ejemplo:**
 
 ```xml
         <Format id="xoai">
