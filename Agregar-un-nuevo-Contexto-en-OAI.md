@@ -4,9 +4,9 @@ Para agregar un nuevo contexto en OAI es necesario agregar en el archivo **[dspa
 lo siguiente
 ```xml
 
-    <Context baseurl="snrd" name="srnd context">
-        <Transformer ref="snrdTransformer"/>
-    	<Filter ref="snrdFilter"/>
+<Context baseurl="snrd" name="srnd context">
+    <Transformer ref="snrdTransformer"/>
+	<Filter ref="snrdFilter"/>
     	<Set ref="snrdSet"/>
     	<Format ref="oaidc"/>
     	<Format ref="xoai"/>
@@ -14,5 +14,5 @@ lo siguiente
     	<Description>
     		This context complies with SNRD rules.
     	</Description>
-    </Context>
+</Context>
 ```
