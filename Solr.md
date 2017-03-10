@@ -46,6 +46,24 @@ También se puede ver el archivo de log de Solr. Para ver las consultas generada
 
     tail -f /dspace/log/solr.log
 
+## Ejemplos
+
+Fecha de los últimos items depositados.
+
+Para obtener todos los items (search.resourcetype:2) ordenados por fecha de acceso (dc.date.accessioned_dt) en orden de nuevos a mas viejos (desc; %20 es un caracter de espacio):
+
+    http://localhost:8080/solr/search/select?q=search.resourcetype:2&sort=dc.date.accessioned_dt%20desc
+
+> Nota:
+
+>  search.resourcetype:2 -> items
+
+>  search.resourcetype:3 -> communities
+
+>  search.resourcetype:4 -> collections
 
 
-   
+Para obtener solo el item  mas nuevo sin el header de respuesta de Solr (omitHeader=true):
+
+    http://localhost:8080/solr/search/select?q=search.resourcetype:2&sort=dc.date.accessioned_dt%20desc&rows=1&omitHeader=true
+
