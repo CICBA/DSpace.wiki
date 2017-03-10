@@ -61,7 +61,7 @@ h3. Desarrollo
 *** "Activar/Desactivar Embargo Simple/Avanzado":https://github.com/CICBA/DSpace/wiki/Embargo-simple-y-avanzado
 *** "Activar/Desactivar uso de Licencias CC":https://github.com/CICBA/DSpace/wiki/Activar-Desactivar-uso-de-Licencias-CC
 ** "Configurar campos del formulario de Submission":https://github.com/CICBA/DSpace/wiki/Modificar-campos-del-formulario-de-Submission
-** "Gestionar facets de búsqueda":https://github.com/CICBA/DSpace/wiki/Gestionar-facets-de-b%C3%BAsqueda
+** "Gestionar facets de búsqueda":https://github.com/CICBA/DSpace/wiki/Configuraciones-en-Discovery
 ** XMLUI
 *** "Modificar la vista del item (item-view)":https://github.com/CICBA/DSpace/wiki/Modificar-la-vista-del-item-(item-view)
 *** "Modificar la vista de resultados de discovery":https://github.com/CICBA/DSpace/wiki/Modificar-la-vista-de-resultados-de-discovery
