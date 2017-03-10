@@ -1,9 +1,9 @@
 ### Índice
-* [No indexar ciertos metadatos](https://github.com/CICBA/DSpace/wiki/Gestionar-facets-de-b%C3%BAsqueda#no-indexar-ciertos-metadatos)
-* [Personalizar filtros y facets](https://github.com/CICBA/DSpace/wiki/Gestionar-facets-de-b%C3%BAsqueda#personalizar-filtros-y-facets)
-* [Facets jerárquicos](https://github.com/CICBA/DSpace/wiki/Gestionar-facets-de-b%C3%BAsqueda#facets-jer%C3%A1rquicos-basados-en-taxonom%C3%ADas)
-* [Opciones de ordenamiento](https://github.com/CICBA/DSpace/wiki/Gestionar-facets-de-b%C3%BAsqueda#personalizar-orden-de-los-resultados-de-la-b%C3%BAsqueda)
-* [Configuración específica por colección](https://github.com/CICBA/DSpace/wiki/Gestionar-facets-de-b%C3%BAsqueda#configuraci%C3%B3n-espec%C3%ADfica-por-colecci%C3%B3n)
+* [No indexar ciertos metadatos](https://github.com/CICBA/DSpace/wiki/Configuraciones-en-Discovery#no-indexar-ciertos-metadatos)
+* [Personalizar filtros y facets](https://github.com/CICBA/DSpace/wiki/Configuraciones-en-Discovery#personalizar-filtros-y-facets)
+* [Facets jerárquicos](https://github.com/CICBA/DSpace/wiki/Configuraciones-en-Discovery#facets-jer%C3%A1rquicos-basados-en-taxonom%C3%ADas)
+* [Opciones de ordenamiento](https://github.com/CICBA/DSpace/wiki/Configuraciones-en-Discovery#personalizar-orden-de-los-resultados-de-la-b%C3%BAsqueda)
+* [Configuración específica por colección](https://github.com/CICBA/DSpace/wiki/Configuraciones-en-Discovery#configuraci%C3%B3n-espec%C3%ADfica-por-colecci%C3%B3n)
 
 ### Ejemplos de configuraciones en discovery.xml.
 
