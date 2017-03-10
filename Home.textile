@@ -43,7 +43,7 @@ h3. Desarrollo
 ** "XMLUI":https://github.com/CICBA/DSpace/wiki/XMLUI
 *** "Mirage2":https://github.com/CICBA/DSpace/wiki/Mirage2
 ** "OAI":https://github.com/CICBA/DSpace/wiki/OAI
-** Solr
+** "Solr":https://github.com/CICBA/DSpace/wiki/Solr
 ** Otras: JSPUI, Sword, Rest...
 * Módulos principales
 ** "Google Analytics":https://github.com/CICBA/DSpace/wiki/Estadísticas#google-analytics
