@@ -1,5 +1,4 @@
-# OAI
-
+## Algunas cuestiones de OAI
 
 Open Archives Initiative Protocol for Metadata Harvesting (OAI-PMH) es un mecanismo de interoperabilidad entre repositorios. 
 
