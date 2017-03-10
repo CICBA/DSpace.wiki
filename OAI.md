@@ -22,7 +22,7 @@ Luego de activar el servidor OAI-PMMH, es necesario asegurarse de que el indice 
 
 Puede verse en como se programa en el archivo [/etc/cron.d/cron.d-dspace](https://github.com/CICBA/DSpace/blob/dspace-cic-6.0-rc2.2/dspace/config/cron.d-dspace#L96)
 
-Para mas información sobre cronjobs, ver [Cronjobs](https://github.com/CICBA/DSpace/wiki/Cronjobs-(backup-AIP,-backup-BBDD,-media-filters,-indexaci%C3%B3n-Discovery-OAI,-sub-daily,-checker,-checksum-checker))
+Para mas información sobre cronjobs, ver [Cronjobs](https://github.com/CICBA/DSpace/wiki/Cronjobs)
 
 ## Sobre OAI 2.0
 
