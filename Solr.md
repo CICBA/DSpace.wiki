@@ -1,7 +1,15 @@
-# Solr
+**Índice**
+* [Solr en DSpace](https://github.com/CICBA/DSpace/wiki/Solr#solr-en-dspace)
+* [Conectando a Solr](https://github.com/CICBA/DSpace/wiki/Solr#conectando-a-solr)
+* [Solr cores](https://github.com/CICBA/DSpace/wiki/Solr#solr-cores)
+* [Interface de administración de Solr](https://github.com/CICBA/DSpace/wiki/Solr#interface-de-administraci%C3%B3n-de-solr)
+* [Consultas Solr](https://github.com/CICBA/DSpace/wiki/Solr#consultas-solr)
+* [Ejemplos](https://github.com/CICBA/DSpace/wiki/Solr#ejemplos)
 
-Dspace utiliza Solr como una parte de Discovery como índice para aumentar la velocidad de acceso a metadatos e información de acceso a Dspace (para estadísticas). También provee faceting, filtrado de resultados de búsqueda y 
-Si Discovery esta habilitado, el campo de búsqueda de Dspace puede interpretar consultas Solr.
+
+## Solr en DSpace
+
+Dspace utiliza Solr como una parte de Discovery como índice para aumentar la velocidad de acceso a metadatos e información de acceso a Dspace (para estadísticas). También provee faceting, filtrado de resultados de búsqueda, además de [hit highlighting](https://cwiki.apache.org/confluence/display/solr/Highlighting) y [more like this](https://cwiki.apache.org/confluence/display/solr/MoreLikeThis), dependiendo de su configuración. Si Discovery esta habilitado, el campo de búsqueda de Dspace puede interpretar consultas Solr.
 
 ## Conectando a Solr
 
