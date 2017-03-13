@@ -21,7 +21,7 @@ h3. Servidor
 ** "Configurar SOLR para que sea accesible desde el proxy reverso":https://github.com/CICBA/DSpace/wiki/Configurar-SOLR-para-que-sea-accesible-desde-el-proxy-reverso
 ** Módulo de autoridades
 ** Políticas de backup
-** "Cronjobs":https://github.com/CICBA/DSpace/wiki/Cronjobs-(backup-AIP,-backup-BBDD,-media-filters,-indexación-Discovery-OAI,-sub-daily,-checker,-checksum-checker)
+** "Cronjobs":https://github.com/CICBA/DSpace/wiki/Cronjobs
 ** Servidor Handle
 * Actualización
 ** "Actualizar aplicación":https://github.com/CICBA/DSpace/wiki/Actualización-de-la-aplicación
