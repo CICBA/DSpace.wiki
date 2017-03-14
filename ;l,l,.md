@@ -1,7 +1,7 @@
 ```xml
-<asd:asd>
+<asd>
 asdsad
-</asd:asd><asd>
+</asd><asd>
 asdsad
 </asd>
 ```
