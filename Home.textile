@@ -33,7 +33,8 @@ h3. Servidor
 ** "Testear configuración de email":https://github.com/CICBA/DSpace/wiki/Linea-de-comandos#testear-configuraci%C3%B3n-de-email
 ** "Re-indexar cores de discovery y oai":https://github.com/CICBA/DSpace/wiki/Linea-de-comandos#re-indexar-cores-discovery-y-oai
 ** "Cargar nuevos metadatos":https://github.com/CICBA/DSpace/wiki/Linea-de-comandos#cargar-nuevos-metadatos-al-sistema
-** Acceder al log:""
+** Acceder al log
+
 h3. Desarrollo
 * "Instalación de CIC-Digital de forma local":https://github.com/CICBA/DSpace/wiki/Instalación-de-CIC-Digital-de-forma-local
 * "Instalación del entorno de desarrollo [IDE]":https://github.com/CICBA/DSpace/wiki/Instalación-del-entorno-de-desarrollo-(IDE)
