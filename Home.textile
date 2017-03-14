@@ -12,7 +12,7 @@ h2. DSpace
 
 * "Breve introducción a DSpace":https://github.com/CICBA/DSpace/wiki/Breve-introducción-a-DSpace
 * "Tecnologías vinculadas a DSpace":https://github.com/CICBA/DSpace/wiki/Tecnologías-vinculadas-a-DSpace
-* "Estructura de Proyecto DSpace":https://github.com/CICBA/DSpace/wiki/Estructura-de-Proyecto-DSpace
+* "Estructura de proyectos maven en DSpace":https://github.com/CICBA/DSpace/wiki/Estructura-de-proyectos-Maven-en-DSpace
 
 h3. Servidor
 * Instalación
