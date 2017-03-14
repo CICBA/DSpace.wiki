@@ -1,5 +1,3 @@
-# Agregar un formato en OAI
-
 Para agregar un nuevo formato en OAI es necesario agregar en en **[dspace]/config/crosswalks/oai/metadataFormats** lo siguiente.
 
 ```xml
