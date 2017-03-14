@@ -1,5 +1,3 @@
-# Acceder al log
-
 * DSpace log: 
   * **[dspace]/log/dspace.log** (generalmente)
 * Solr log: 
