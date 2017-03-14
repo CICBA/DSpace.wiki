@@ -54,15 +54,15 @@ OAI 2.0 permite configurar un data source. Por defecto los metadatos requeridos 
 
 OAI manager es una utilidad que permite realizar ciertas operaciones administrativas con OAI. Se puede acceder a él a través de la linea de comandos de la siguiente manera:
 
-###Sintaxis.
+### Sintaxis.
     [dspace]/bin/dspace oai <acción> [parametros]
 
-###Acciones
+### Acciones
 
     import  Importa items DSpace al índice OAI Solr (tambien limpia la cache de OAI)
     clean-cache  Limpia la cache de OAI
 
-###Parametros
+### Parametros
     -o Optimiza indices despues de indexar
     -c Limpia el indice de Solr antes de indexar (importa todos los items otra vez)
     -v Verbose output
