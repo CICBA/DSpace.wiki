@@ -17,8 +17,6 @@ tail -F /var/logs/dspace.log
 que dará una salida similar a 
 
 ```
-
- 
 2009-05-18 12:52:45,935 WARN  org.dspace.app.webui.servlet.DSpaceServlet @ name\
 @place:session_id=F32DD4066DD475B8841A2A2204961B9A:ip_addr=1.2\
 .3.4:database_error:org.postgresql.util.PSQLException: ERROR: duplicate key \
