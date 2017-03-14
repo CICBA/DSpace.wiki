@@ -1,5 +1,3 @@
-# Agregar un nuevo Contexto en OAI
-
 Para agregar un nuevo contexto en OAI es necesario agregar en el archivo **[dspace]/config/crosswalks/oai/xoai.xml**
 lo siguiente
 ```xml
