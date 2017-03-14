@@ -1,13 +1,13 @@
 - [Agregar metadato](https://github.com/CICBA/DSpace/wiki/Alta%2C-baja-y-modificaci%C3%B3n-de-un-metadato#pasos-para-agregar-un-metadato)
 - [Eliminar metadato](https://github.com/CICBA/DSpace/wiki/Alta%2C-baja-y-modificaci%C3%B3n-de-un-metadato#pasos-para-eliminar-un-metadato)
 
-#Pasos para agregar un metadato.
+# Pasos para agregar un metadato.
 
 > **ADVERTENCIA IMPORTANTE**: antes de realizar cualquier acción es importante hacer un _BACKUP_ de la base de datos!!!!!!
 
 Existen situaciones donde será necesario agregar un nuevo metadato al repositorio, y que no se encuentre en la base de datos. Generalmente, un metadato tiene la siguiente forma: `<schema>.<element>.<qualifier>`. El tercer elemento `<qualifier>` puede ser opcional.
 
-###1. Agregar el metadato a registries. 
+### 1. Agregar el metadato a registries. 
 
  1. Abrir el documento `config/registries/cic-types.xml`. En este documento se pueden agregar todos los metadatos propios de la instancia de DSpace actual, y se pueden agregar metadatos pertenecientes a cualquier schema (estándararizados o específicos no estandarizados). 
 
@@ -30,7 +30,7 @@ Existen situaciones donde será necesario agregar un nuevo metadato al repositor
 ```
 En éste caso, la presencia de corchetes en el elemento `<qualifier>` indica que, durante el agregado de un metadato, este elemento es optativo.
 
-###2. Agregar metadato en el formulario de Submission
+### 2. Agregar metadato en el formulario de Submission
  1. Abrir el archivo `config/input-forms.xml`.
  2. Ubicar la página (etiqueta `<page>`) en la que el campo debe mostrarse.
  3. Agregar el siguiente fragmento de código, completando u omitiendo según corresponda:
@@ -63,17 +63,17 @@ En éste caso, la presencia de corchetes en el elemento `<qualifier>` indica que
     ```
 Para utilizar estos elementos es necesario que el metadato en cuestión este configurado como `<dc-type value-pairs-name="...">dropdown</dc-type>` o `<dc-type value-pairs-name="...">qualdrop-value</dc-type>`.
 
-###3. Verificar el uso de vocabularios controlados
+### 3. Verificar el uso de vocabularios controlados
 
-####Uso del plugin de DSpace
+#### Uso del plugin de DSpace
 
 Si se utiliza un vocabulario controlado usando el plugin de DSpace (elemento <vocabulary>), asegurarse de que exista el xml en el directorio config/controlled-vocabularies, con la estructura correspondiente.
 
-####Uso de Plungins personalizados
+#### Uso de Plungins personalizados
 
 Si el metadato será controlado usando otros plugins (Autores, jerarquias, tesauros, etc), hay que configurarlo en el archivo `config/dspace.cfg`, en la sección Authority Control Settings
 
-###4. Editar la visualización del ítem
+### 4. Editar la visualización del ítem
  1. Abrir el archivo `dspace/modules/xmlui/src/main/webapp/themes/cicba/lib/xsl/aspect/artifactbrowser/item-view.xsl`
  2. Ubicar el template con nombre itemSummaryView-DIM
  3. Si no se requiere ninguna visualización especial para el metadato, entonces agregar el siguiente fragmento de código en el lugar correspondiente. Ojo de no romper el XSL
@@ -87,10 +87,10 @@ Si el metadato será controlado usando otros plugins (Autores, jerarquias, tesau
     NOTA: si no aplica, puede omitirse el `@qualifier`.
  4. Agregar las traducciones necesarias (por lo menos el label del campo) en el archivo `dspace/modules/xmlui/src/main/webapp/i18n/messages[_XX].xml` correspondiente. El 'XX' indica el lenguaje en el que se encuentran los traducciones de un archivo en particular, p.e. 'messages_es.xml' contiene las traducciones en español.
 
-###5. Editar los mapeos o crosswalks de metadatos
+### 5. Editar los mapeos o crosswalks de metadatos
  Si corresponde, editar los archivos de mapeos ubicados en config/crosswalks para incluir el nuevo metadato en la lista de mapeos (OAI, Google Scholar, Sword, RSS/Atom/OpenSearch).
 
-####XOAI
+#### XOAI
  1. Si es necesario realizar las siguientes acciones:
   1. Actualizar filtros en `config/crosswalks/oai/xoai.xml`
   2. Aplicar transformaciones necesarias en archivos localizados en `config/crosswalks/oai/transformers/`
