@@ -1,6 +1,4 @@
-#Estadísticas
-
-##Google analytics
+## Google analytics
 
 para utilizar google analytics se deben seguir los siguientes pasos:
 
