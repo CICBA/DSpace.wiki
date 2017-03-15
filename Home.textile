@@ -63,6 +63,7 @@ h3. Desarrollo
 *** "Activar/Desactivar uso de Licencias CC":https://github.com/CICBA/DSpace/wiki/Activar-Desactivar-uso-de-Licencias-CC
 ** "Configurar campos del formulario de Submission":https://github.com/CICBA/DSpace/wiki/Modificar-campos-del-formulario-de-Submission
 ** "Gestionar facets de búsqueda":https://github.com/CICBA/DSpace/wiki/Configuraciones-en-Discovery
+** "Modificar los mensajes de email":https://github.com/CICBA/DSpace/wiki/Cómo-modificar-los-mensajes-de-email
 ** XMLUI
 *** "Modificar la vista del item (item-view)":https://github.com/CICBA/DSpace/wiki/Modificar-la-vista-del-item-(item-view)
 *** "Modificar la vista de resultados de discovery":https://github.com/CICBA/DSpace/wiki/Modificar-la-vista-de-resultados-de-discovery
@@ -74,4 +75,3 @@ h3. Desarrollo
 *** "Mapear un metadato":https://github.com/CICBA/DSpace/wiki/Mapear-un-campo-en-OAI
 *** "Agregar un nuevo Contexto en OAI":https://github.com/CICBA/DSpace/wiki/Agregar-un-nuevo-Contexto-en-OAI
 *** "Agregar un formato en OAI":https://github.com/CICBA/DSpace/wiki/Agregar-un-formato-en-OAI
-** "Modificar los mensajes de email":https://github.com/CICBA/DSpace/wiki/Cómo-modificar-los-mensajes-de-email
