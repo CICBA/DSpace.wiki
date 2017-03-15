@@ -1,6 +1,6 @@
 ## Google analytics
 
-para utilizar google analytics se deben seguir los siguientes pasos:
+Para utilizar google analytics se deben seguir los siguientes pasos:
 
 * Registrar una cuenta cuenta de Google analytics desde https://analytics.google.com/analytics
 * Una vez completados los datos obtenemos el ID de seguimiento (UA-XXXXXXXX-X)
@@ -17,7 +17,7 @@ para utilizar google analytics se deben seguir los siguientes pasos:
   * Seleccionar el tipo de clave P12 y descargar el archivo generado
   * Es importante anotar la clave que nos provee ya que es la clave de acceso del archivo que descargamos
 
-##Configuración
+## Configuración
 
 En el archivo {dspace.dir}/config/modules/google-analytics.cfg asegurarse de que las siguientes configuraciones esten descomentadas
 
@@ -41,7 +41,7 @@ El email que se genera automáticamente cuando se crea el proyecto en https://co
 * authorization.admin.usage = true
 
 
-###links útiles
+### Links útiles
 
 https://wiki.duraspace.org/display/DSDOC5x/DSpace+Google+Analytics+Statistics
 https://developers.google.com/analytics/devguides/reporting/core/v3/
@@ -50,7 +50,7 @@ https://console.developers.google.com/iam-admin/projects
 https://www.google.com/analytics
 
 
-##Estadisticas de SOLR
+## Estadisticas de SOLR
 
 Paralelamente se cuenta con un módulo de estadísticas provisto por Apache SOLR que registra datos crudos de todos los accesos realizados al sistema. Para utilizar este modulo es necesario tener un mínimo conocimiento del lenguaje de consultas de SOLR
 
