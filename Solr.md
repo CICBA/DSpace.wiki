@@ -15,9 +15,17 @@ Dspace utiliza Solr como una parte de Discovery como índice para aumentar la ve
 
 Por defecto, el servidor Solr esta configurado para escuchar localmente en el puerto 8080 (a no ser que ser que se configutre otro puerto en la configuración de Tomcat y en [dspace]/config/modules/discovery.cfg).
 
+## Configuración
+La ruta principal al *servidor Solr* debe configurarse en la propiedad (solr.server)[https://github.com/CICBA/DSpace/blob/69efe46b1f5cb70e830d940fe0146281e5b55045/dspace/config/dspace.cfg#L56] en el archivo dspace.cfg.
 
-##Accediendo a Solr
-###Solr cores
+Los *archivos de configuración* de las aplicaciones que utilizan Solr son los siguientes:
+* (discovery.cfg)[https://github.com/CICBA/DSpace/blob/master/dspace/config/modules/discovery.cfg]
+* (oai.cfg)[https://github.com/CICBA/DSpace/blob/master/dspace/config/modules/oai.cfg]
+* (solr-statistics.cfg)[https://github.com/CICBA/DSpace/blob/master/dspace/config/modules/solr-statistics.cfg]
+
+## Accediendo a Solr
+
+### Solr cores
 
 Dspace contiene una instalación multicore de Solr. Esto significa que existen múltiples índices Solr.
 Las intancias de Solr en Dspace Discovery son llamadas "search" and "statistics". 
