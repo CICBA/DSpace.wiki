@@ -1,6 +1,7 @@
 **Índice**
 * [Solr en DSpace](https://github.com/CICBA/DSpace/wiki/Solr#solr-en-dspace)
 * [Conectando a Solr](https://github.com/CICBA/DSpace/wiki/Solr#conectando-a-solr)
+* [Configuración](https://github.com/CICBA/DSpace/wiki/Solr/#configuraci%C3%B3n)
 * [Solr cores](https://github.com/CICBA/DSpace/wiki/Solr#solr-cores)
 * [Interface de administración de Solr](https://github.com/CICBA/DSpace/wiki/Solr#interface-de-administraci%C3%B3n-de-solr)
 * [Consultas Solr](https://github.com/CICBA/DSpace/wiki/Solr#consultas-solr)
@@ -16,12 +17,14 @@ Dspace utiliza Solr como una parte de Discovery como índice para aumentar la ve
 Por defecto, el servidor Solr esta configurado para escuchar localmente en el puerto 8080 (a no ser que ser que se configutre otro puerto en la configuración de Tomcat y en [dspace]/config/modules/discovery.cfg).
 
 ## Configuración
-La ruta principal al *servidor Solr* debe configurarse en la propiedad (solr.server)[https://github.com/CICBA/DSpace/blob/69efe46b1f5cb70e830d940fe0146281e5b55045/dspace/config/dspace.cfg#L56] en el archivo dspace.cfg.
+La ruta principal al *servidor Solr* debe configurarse en la propiedad [solr.server](https://github.com/CICBA/DSpace/blob/69efe46b1f5cb70e830d940fe0146281e5b55045/dspace/config/dspace.cfg#L56) en el archivo dspace.cfg.
 
 Los *archivos de configuración* de las aplicaciones que utilizan Solr son los siguientes:
-* (discovery.cfg)[https://github.com/CICBA/DSpace/blob/master/dspace/config/modules/discovery.cfg]
-* (oai.cfg)[https://github.com/CICBA/DSpace/blob/master/dspace/config/modules/oai.cfg]
-* (solr-statistics.cfg)[https://github.com/CICBA/DSpace/blob/master/dspace/config/modules/solr-statistics.cfg]
+* [discovery.cfg](https://github.com/CICBA/DSpace/blob/master/dspace/config/modules/discovery.cfg)
+* [oai.cfg](https://github.com/CICBA/DSpace/blob/master/dspace/config/modules/oai.cfg)
+* [solr-statistics.cfg](https://github.com/CICBA/DSpace/blob/master/dspace/config/modules/solr-statistics.cfg)
+
+Para una configuración mas en profundidad de los cores de Solr (discovery, oai, statistics, etc.), hay que editar los archivos bajo el directorio conf/ para cada core ubicado en el directorio [{DSpace_SRC}/dspace/solr](https://github.com/CICBA/DSpace/tree/69efe46b1f5cb70e830d940fe0146281e5b55045/dspace/solr) del source.
 
 ## Accediendo a Solr
 
