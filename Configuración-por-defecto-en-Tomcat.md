@@ -40,7 +40,37 @@ sudo find / -not -user tomcat8 -and -group tomcat8 -exec chown :user_example {} 
 sudo find / -user tomcat8 -and -not -group tomcat8 -exec chown user_example {} \;
 ```
 
-**4**- Reiniciamos Tomcat.
+**4**- Actualizar tareas de rotación y cronjobs
+
+Actualizar todas las referencias al usuario:grupo **tomcat8:tomcat8**  en las cronjobs definidas en el sistema (en /etc/cron.d por ejemplo) y las tareas de rotación de logs (en /etc/logrotate.d/tomcat8 por ejemplo):
+
+**/etc/logrotate.d/tomcat8**
+
+```bash
+/var/log/tomcat8/catalina.out {
+  copytruncate
+  weekly
+  rotate 52
+  compress
+  missingok
+  create 640 tomcat8 adm
+}
+```
+
+**PASAR A**
+
+```bash
+/var/log/tomcat8/catalina.out {
+  copytruncate
+  weekly
+  rotate 52
+  compress
+  missingok
+  create 640 user_example adm
+}
+``` 
+
+**5**- Reiniciamos Tomcat.
 ```bash
 sudo service tomcat8 start
 ```
