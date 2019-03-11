@@ -8,21 +8,6 @@ h2. Introducción
 * "¿Qué es CIC-Digital?":https://github.com/CICBA/DSpace/wiki/¿Qué-es-CIC-Digital%3F
 * "¿Qué es un repositorio institucional?":https://github.com/CICBA/DSpace/wiki/¿Qué-es-un-repositorio-institucional%3F
 
-h2. DSpace
-
-* "Breve introducción a DSpace":https://github.com/CICBA/DSpace/wiki/Breve-introducción-a-DSpace
-* "Tecnologías vinculadas a DSpace":https://github.com/CICBA/DSpace/wiki/Tecnologías-vinculadas-a-DSpace
-* "Estructura de proyectos maven en DSpace":https://github.com/CICBA/DSpace/wiki/Estructura-de-proyectos-Maven-en-DSpace
-
-h3. Servidor
-* Instalación
-** "Configuración por defecto en Tomcat":https://github.com/CICBA/DSpace/wiki/Configuración-por-defecto-en-Tomcat
-** "Configurar Apache HTTPD como proxy reverso":https://github.com/CICBA/DSpace/wiki/Configurar-Apache-HTTPD-como-proxy-reverso
-** "Configurar SOLR para que sea accesible desde el proxy reverso":https://github.com/CICBA/DSpace/wiki/Configurar-SOLR-para-que-sea-accesible-desde-el-proxy-reverso
-** Módulo de autoridades
-** Políticas de backup
-** "Cronjobs":https://github.com/CICBA/DSpace/wiki/Cronjobs
-** Servidor Handle
 * Actualización
 ** "Actualizar aplicación":https://github.com/CICBA/DSpace/wiki/Actualización-de-la-aplicación
 *** "Recompilación [maven]":https://github.com/CICBA/DSpace/wiki/Actualización-de-la-aplicación#recompilar-c%C3%B3digo-mediante-mvn
