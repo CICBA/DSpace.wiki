@@ -1,1 +1,0 @@
-Leer en la documentación de DSpace la sección [Using SSL on Apache HTTPD in front of Tomcat (running on ports 80 and 443)](https://wiki.duraspace.org/display/DSDOC6x/Installing+DSpace#InstallingDSpace-UsingSSLonApacheHTTPDinfrontofTomcat(runningonports80and443)).
