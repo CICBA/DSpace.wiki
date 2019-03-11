@@ -4,4 +4,74 @@
 
 CIC-Digital es el repositorio institucional de código abierto de la Comisión de Investigaciones Científicas de la provincia de Buenos Aires. Está basado en el software de repositorios "más utilizado":http://www.opendoar.org/onechart.php?cID=&ctID=&rtID=&clID=&lID=&potID=&rSoftWareName=&search=&groupby=r.rSoftWareName&orderby=Tally%20DESC&charttype=pie&width=600&height=300&caption=Usage%20of%20Open%20Access%20Repository%20Software%20-%20Worldwide en el mundo: "DSpace":http://dspace.org/. 
 
-Para mas información puede consultar la "wiki en SEDICI":https://github.com/sedici/DSpace/wiki
+h2. Introducción
+* "¿Qué es CIC-Digital?":https://github.com/CICBA/DSpace/wiki/¿Qué-es-CIC-Digital%3F
+* "¿Qué es un repositorio institucional?":https://github.com/CICBA/DSpace/wiki/¿Qué-es-un-repositorio-institucional%3F
+
+h2. DSpace
+
+* "Breve introducción a DSpace":https://github.com/CICBA/DSpace/wiki/Breve-introducción-a-DSpace
+* "Tecnologías vinculadas a DSpace":https://github.com/CICBA/DSpace/wiki/Tecnologías-vinculadas-a-DSpace
+* "Estructura de proyectos maven en DSpace":https://github.com/CICBA/DSpace/wiki/Estructura-de-proyectos-Maven-en-DSpace
+
+h3. Servidor
+* Instalación
+** "Configuración por defecto en Tomcat":https://github.com/CICBA/DSpace/wiki/Configuración-por-defecto-en-Tomcat
+** "Configurar Apache HTTPD como proxy reverso":https://github.com/CICBA/DSpace/wiki/Configurar-Apache-HTTPD-como-proxy-reverso
+** "Configurar SOLR para que sea accesible desde el proxy reverso":https://github.com/CICBA/DSpace/wiki/Configurar-SOLR-para-que-sea-accesible-desde-el-proxy-reverso
+** Módulo de autoridades
+** Políticas de backup
+** "Cronjobs":https://github.com/CICBA/DSpace/wiki/Cronjobs
+** Servidor Handle
+* Actualización
+** "Actualizar aplicación":https://github.com/CICBA/DSpace/wiki/Actualización-de-la-aplicación
+*** "Recompilación [maven]":https://github.com/CICBA/DSpace/wiki/Actualización-de-la-aplicación#recompilar-c%C3%B3digo-mediante-mvn
+*** "Instalación [ant]":https://github.com/CICBA/DSpace/wiki/Actualización-de-la-aplicación#instalar-el-c%C3%B3digo-de-dspace-mediante-ant
+*** "Liberar espacio":https://github.com/CICBA/DSpace/wiki/Actualización-de-la-aplicación#opcional-liberar-espacio-luego-de-la-instalaci%C3%B3n
+* Línea de comandos
+** "Agregar un nuevo usuario":https://github.com/CICBA/DSpace/wiki/Linea-de-comandos#agregar-un-nuevo-usuario
+** "Testear configuración de email":https://github.com/CICBA/DSpace/wiki/Linea-de-comandos#testear-configuraci%C3%B3n-de-email
+** "Re-indexar cores de discovery y oai":https://github.com/CICBA/DSpace/wiki/Linea-de-comandos#re-indexar-cores-discovery-y-oai
+** "Cargar nuevos metadatos":https://github.com/CICBA/DSpace/wiki/Linea-de-comandos#cargar-nuevos-metadatos-al-sistema
+** "Errores y accesos al log":https://github.com/CICBA/DSpace/wiki/Errores-y-accesos-al-log
+
+h3. Desarrollo
+* "Instalación de CIC-Digital de forma local":https://github.com/CICBA/DSpace/wiki/Instalación-de-CIC-Digital-de-forma-local
+* "Instalación del entorno de desarrollo [IDE]":https://github.com/CICBA/DSpace/wiki/Instalación-del-entorno-de-desarrollo-(IDE)
+* Uso de vm/ct 
+
+* Aplicaciones
+** "XMLUI":https://github.com/CICBA/DSpace/wiki/XMLUI
+*** "Mirage2":https://github.com/CICBA/DSpace/wiki/Mirage2
+** "OAI":https://github.com/CICBA/DSpace/wiki/OAI
+** "Solr":https://github.com/CICBA/DSpace/wiki/Solr
+** Otras: JSPUI, Sword, Rest...
+* Módulos principales
+** "Google Analytics":https://github.com/CICBA/DSpace/wiki/Estadísticas#google-analytics
+** "Estadísticas":https://github.com/CICBA/DSpace/wiki/Estad%C3%ADsticas
+**** "Solr Statistics":https://github.com/CICBA/DSpace/wiki/Estadísticas#estadisticas-de-solr
+*** "Discovery":https://github.com/CICBA/DSpace/wiki/Discovery
+*** "Embargo":https://github.com/CICBA/DSpace/wiki/Embargo
+*** "Authority Management":https://github.com/CICBA/DSpace/wiki/Authority-Management
+*** "i18n":https://github.com/CICBA/DSpace/wiki/Internacionalización-(i18n)
+*** "Authorization: grupos, usuarios y permisos":https://github.com/CICBA/DSpace/wiki/Grupos-en-DSpace
+*** "Submission y Workflow":https://github.com/CICBA/DSpace/wiki/Submission-y-Workflow
+* Operaciones comunes
+** "Alta, baja y modificación de un metadato":https://github.com/CICBA/DSpace/wiki/Alta,-baja-y-modificaci%C3%B3n-de-un-metadato
+** "Gestionar flujo de pasos en el Workflow y Submission":https://github.com/CICBA/DSpace/wiki/Gestionar-flujo-de-pasos-en-el-Workflow-y-Submission
+*** "Activar/Desactivar Embargo Simple/Avanzado":https://github.com/CICBA/DSpace/wiki/Embargo-simple-y-avanzado
+*** "Activar/Desactivar uso de Licencias CC":https://github.com/CICBA/DSpace/wiki/Activar-Desactivar-uso-de-Licencias-CC
+** "Configurar campos del formulario de Submission":https://github.com/CICBA/DSpace/wiki/Modificar-campos-del-formulario-de-Submission
+** "Gestionar facets de búsqueda":https://github.com/CICBA/DSpace/wiki/Configuraciones-en-Discovery
+** "Modificar los mensajes de email":https://github.com/CICBA/DSpace/wiki/Cómo-modificar-los-mensajes-de-email
+** XMLUI
+*** "Modificar la vista del item (item-view)":https://github.com/CICBA/DSpace/wiki/Modificar-la-vista-del-item-(item-view)
+*** "Modificar la vista de resultados de discovery":https://github.com/CICBA/DSpace/wiki/Modificar-la-vista-de-resultados-de-discovery
+*** "Modificar el home":https://github.com/CICBA/DSpace/wiki/Modificar-el-home
+*** "Cambiar contenido de páginas estáticas":https://github.com/CICBA/DSpace/wiki/Cambiar-contenido-de-páginas-estáticas
+*** "Cómo visualizar el contenido del DRI":https://github.com/CICBA/DSpace/wiki/Cómo-visualizar-el-contenido-del-DRI
+*** Agregar un nuevo aspecto
+** OAI
+*** "Mapear un metadato":https://github.com/CICBA/DSpace/wiki/Mapear-un-campo-en-OAI
+*** "Agregar un nuevo Contexto en OAI":https://github.com/CICBA/DSpace/wiki/Agregar-un-nuevo-Contexto-en-OAI
+*** "Agregar un formato en OAI":https://github.com/CICBA/DSpace/wiki/Agregar-un-formato-en-OAI
