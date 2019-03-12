@@ -15,9 +15,6 @@ h2. Introducción
 *** "Liberar espacio":https://github.com/CICBA/DSpace/wiki/Actualización-de-la-aplicación#opcional-liberar-espacio-luego-de-la-instalaci%C3%B3n
 
 h3. Desarrollo
-* "Instalación de CIC-Digital de forma local":https://github.com/CICBA/DSpace/wiki/Instalación-de-CIC-Digital-de-forma-local
-* "Instalación del entorno de desarrollo [IDE]":https://github.com/CICBA/DSpace/wiki/Instalación-del-entorno-de-desarrollo-(IDE)
-* Uso de vm/ct 
 
 * Aplicaciones
 ** "XMLUI":https://github.com/CICBA/DSpace/wiki/XMLUI
