@@ -15,13 +15,11 @@
 
 Todos los materiales depositados en el repositorio serán preservados a largo plazo y difundidos de forma libre y gratuita en Internet bajo el modelo de Acceso Abierto.
 
+Para más información ver la wiki redactada en [SEDICI](https://github.com/sedici/DSpace/wiki/)
+
 * Operaciones comunes
 ** "Alta, baja y modificación de un metadato":https://github.com/CICBA/DSpace/wiki/Alta,-baja-y-modificaci%C3%B3n-de-un-metadato
-** "Gestionar flujo de pasos en el Workflow y Submission":https://github.com/CICBA/DSpace/wiki/Gestionar-flujo-de-pasos-en-el-Workflow-y-Submission
-*** "Activar/Desactivar Embargo Simple/Avanzado":https://github.com/CICBA/DSpace/wiki/Embargo-simple-y-avanzado
-*** "Activar/Desactivar uso de Licencias CC":https://github.com/CICBA/DSpace/wiki/Activar-Desactivar-uso-de-Licencias-CC
 ** "Configurar campos del formulario de Submission":https://github.com/CICBA/DSpace/wiki/Modificar-campos-del-formulario-de-Submission
-** "Gestionar facets de búsqueda":https://github.com/CICBA/DSpace/wiki/Configuraciones-en-Discovery
 ** "Modificar los mensajes de email":https://github.com/CICBA/DSpace/wiki/Cómo-modificar-los-mensajes-de-email
 ** XMLUI
 *** "Modificar la vista del item (item-view)":https://github.com/CICBA/DSpace/wiki/Modificar-la-vista-del-item-(item-view)
