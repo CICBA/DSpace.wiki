@@ -8,11 +8,6 @@ h2. Introducción
 * "¿Qué es CIC-Digital?":https://github.com/CICBA/DSpace/wiki/¿Qué-es-CIC-Digital%3F
 * "¿Qué es un repositorio institucional?":https://github.com/CICBA/DSpace/wiki/¿Qué-es-un-repositorio-institucional%3F
 
-* Actualización
-** "Actualizar aplicación":https://github.com/CICBA/DSpace/wiki/Actualización-de-la-aplicación
-*** "Recompilación [maven]":https://github.com/CICBA/DSpace/wiki/Actualización-de-la-aplicación#recompilar-c%C3%B3digo-mediante-mvn
-*** "Instalación [ant]":https://github.com/CICBA/DSpace/wiki/Actualización-de-la-aplicación#instalar-el-c%C3%B3digo-de-dspace-mediante-ant
-*** "Liberar espacio":https://github.com/CICBA/DSpace/wiki/Actualización-de-la-aplicación#opcional-liberar-espacio-luego-de-la-instalaci%C3%B3n
 
 h3. Desarrollo
 
