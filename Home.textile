@@ -17,18 +17,3 @@ Todos los materiales depositados en el repositorio serán preservados a largo pl
 
 Para más información ver la wiki redactada en "SEDICI":https://github.com/sedici/DSpace/wiki/
 
-* Operaciones comunes
-** "Alta, baja y modificación de un metadato":https://github.com/CICBA/DSpace/wiki/Alta,-baja-y-modificaci%C3%B3n-de-un-metadato
-** "Configurar campos del formulario de Submission":https://github.com/CICBA/DSpace/wiki/Modificar-campos-del-formulario-de-Submission
-** "Modificar los mensajes de email":https://github.com/CICBA/DSpace/wiki/Cómo-modificar-los-mensajes-de-email
-** XMLUI
-*** "Modificar la vista del item (item-view)":https://github.com/CICBA/DSpace/wiki/Modificar-la-vista-del-item-(item-view)
-*** "Modificar la vista de resultados de discovery":https://github.com/CICBA/DSpace/wiki/Modificar-la-vista-de-resultados-de-discovery
-*** "Modificar el home":https://github.com/CICBA/DSpace/wiki/Modificar-el-home
-*** "Cambiar contenido de páginas estáticas":https://github.com/CICBA/DSpace/wiki/Cambiar-contenido-de-páginas-estáticas
-*** "Cómo visualizar el contenido del DRI":https://github.com/CICBA/DSpace/wiki/Cómo-visualizar-el-contenido-del-DRI
-*** Agregar un nuevo aspecto
-** OAI
-*** "Mapear un metadato":https://github.com/CICBA/DSpace/wiki/Mapear-un-campo-en-OAI
-*** "Agregar un nuevo Contexto en OAI":https://github.com/CICBA/DSpace/wiki/Agregar-un-nuevo-Contexto-en-OAI
-*** "Agregar un formato en OAI":https://github.com/CICBA/DSpace/wiki/Agregar-un-formato-en-OAI
